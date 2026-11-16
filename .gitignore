@@ -1,0 +1,23 @@
+# Keys and run settings: never committed
+.env
+*.env
+!*.env.example
+
+# Evaluation outputs
+/jobs/
+/runs/
+
+# Downloaded assets and task sets (they live on Hugging Face, not in git)
+/.cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Website build
+/website/node_modules/
+/website/dist/
+
+# OS
+.DS_Store

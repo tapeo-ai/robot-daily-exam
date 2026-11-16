@@ -1,0 +1,41 @@
+schema_version = "1.3"
+multi_step_reward_strategy = "mean"
+
+[task]
+name = "onthejob/venue-home-d1"
+description = "On the Job: 1 days as the robot of one world; reward = share of the day's requests done (world state)"
+keywords = ["embodied", "robot", "multi-day", "self-improvement"]
+
+[metadata]
+world = "world.yaml"
+memory = "keep"
+days = 1
+task_version = "e70095cee8cc"
+render = "blender"
+
+[environment]
+build_timeout_sec = 1800
+allow_internet = true
+
+[agent]
+timeout_sec = 7500
+
+[verifier]
+timeout_sec = 300
+
+[[verifier.collect]]
+command = "python -m onthejob.worldd end-day"
+service = "world"
+timeout_sec = 1800
+
+[[steps]]
+name = "d1"
+artifacts = [
+  {source = "/world_logs/d1", service = "world", destination = "world/d1"},
+  {source = "/home/robot", destination = "workspace"},
+  {source = "/llm_logs", service = "llm", destination = "llm"},
+  {source = "/world_logs/life.json", service = "world", destination = "world/life.json"}
+]
+
+[steps.agent]
+timeout_sec = 7500
