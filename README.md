@@ -41,7 +41,7 @@ All scenes use one robot, a Galaxea R1 Pro: an omnidirectional base, a torso tha
 | [DESIGN.md](DESIGN.md) | Design, direction and roadmap (in Chinese) |
 | [envs/](envs/) | Environments as Harbor tasks. The full set will be published on Hugging Face; [envs/examples/](envs/examples/) holds examples |
 | [evals/](evals/) | Evaluation suites: one command to run a model on the benchmark (planned) |
-| [website/](website/) | The project website: introduction, leaderboard, task browser, replays (planned) |
+| [website/](website/) | The project website ([tapeo-ai.github.io/robot-daily-exam](https://tapeo-ai.github.io/robot-daily-exam/)): introduction, leaderboard, 6-venue task & trajectory browser, 5-day multi-camera replays |
 
 ## License
 

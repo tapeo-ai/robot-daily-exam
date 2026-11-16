@@ -1,16 +1,28 @@
 # Website
 
-**Status: planned. Nothing here is built yet.**
+This folder holds the static project website for **Robot Daily Exam (RDE)**, deployed automatically to GitHub Pages via [`.github/workflows/pages.yml`](../.github/workflows/pages.yml).
 
-This folder will hold the project website, a static site deployed to GitHub Pages with GitHub Actions.
+- **Live Website:** [https://tapeo-ai.github.io/robot-daily-exam/](https://tapeo-ai.github.io/robot-daily-exam/)
+- **Full-Screen Replay Viewer:** [https://tapeo-ai.github.io/robot-daily-exam/replay.html](https://tapeo-ai.github.io/robot-daily-exam/replay.html)
 
-| Page | What it shows |
+## Directory Layout
+
+| Path | What it holds |
 |---|---|
-| Home | What the benchmark is, with a short video of a robot's day |
-| Leaderboard | Scores by model and harness: the total, each scene, each kind of hidden rule, and the cost |
-| Tasks | The six scenes and their sub-tasks |
-| Replays | A day played back: what the robot saw, what it did, what people said, how each sub-task was judged |
+| [`index.html`](index.html) | Main benchmark page: overview, 6-venue explorer with interactive 2D floor plans & ground-truth trajectories, 60 daily tasks, 42 unwritten latent rules, Harbor sandbox architecture, leaderboard, and embedded 5-day replay studio |
+| [`replay.html`](replay.html) | Standalone full-screen multi-day replay viewer |
+| [`css/`](css/) | Stylesheets (`main.css` for the project page, `replay.css` for the standalone replay viewer) |
+| [`js/`](js/) | Interactive client scripts (`main.js` and `replay.js`) |
+| [`data/venues.json`](data/venues.json) | Structured definitions of the 6 scenes (`home`, `office`, `hospital`, `library`, `restaurant`, `supermarket`), 10 daily requests each, 42 latent rules, spatial maps, and verified 1.0 ground-truth trajectories |
+| [`data/leaderboard.json`](data/leaderboard.json) | Leaderboard scores, reference upper/lower bounds, multi-day learning curves, and v0.1 model evaluation slots (updated via pull request) |
+| [`data/index.json`](data/index.json) | Episode index and rollout telemetry (`20261106_home_hy4_cc_hy4_hao_d1..d5.json`) for the 5-day multi-camera replay |
+| [`media/`](media/) | Synchronized multi-camera videos (`director`, `head`, `wrist`, and Blender HD `hd_chase` / `hd_head`) and active robot camera frames (`*_see/*.jpg`) |
 
-Leaderboard data will be kept in this folder as plain files and changed by pull request, so every number on the site has a commit behind it.
+## Local Preview
 
-Why the folder is called `website/` is explained in [DESIGN.md](../DESIGN.md), section 11.
+Serve this folder with any static HTTP server:
+
+```bash
+python3 -m http.server 8080 --directory website
+```
+Then open `http://localhost:8080`.

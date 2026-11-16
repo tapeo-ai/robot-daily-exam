@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Daily Exam · 上岗新场所回放 (Live Multi-Day Replay)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/replay.css">
+</head>
+<body>
+<nav class="top-nav">
+  <a class="back" href="index.html">← 返回 Robot Daily Exam (RDE) 项目主页</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span class="sub">快捷键：空格 播放/暂停 · ← / → 跳上一件/下一件事</span>
+    <button class="chip" id="theme-btn" type="button">切换深浅色</button>
+  </div>
+</nav>
+
+<div class="wrap wide">
+<header>
+  <div class="kicker" id="kicker">Robot Daily Exam · Harbor · 新场所</div>
+  <h1 id="title">回放：机器人在新家的五天</h1>
+  <p class="sub" id="meta-line"></p>
+</header>
+<section id="replay" class="rp" aria-label="回放">
+  <div class="row" id="runs"></div>
+  <div class="row" id="days"></div>
+  <div class="row" id="pills"></div>
+
+  <div class="main">
+    <div style="display:grid;gap:10px;min-width:0">
+      <div class="stage" id="stage">
+        <div class="ph" id="ph">这一天没有录像</div>
+        <video id="v-dir" muted playsinline preload="auto"></video>
+        <div class="badge"><span id="b-clock">07:00</span><span id="b-period"></span></div>
+        <div class="pip" id="pip-head" title="点一下，和主画面互换"><video id="v-head" muted playsinline preload="auto"></video><span>机器人头部相机（录像）</span></div>
+        <div class="pip wrist" id="pip-wrist"><video id="v-wrist" muted playsinline preload="auto"></video><span>腕部相机（录像）</span></div>
+        <div class="subs" id="subs"></div>
+      </div>
+      <div class="panel" style="display:grid;gap:10px">
+        <div class="transport">
+          <button class="play" id="play">▶ 播放</button>
+          <span class="row" id="speeds"></span>
+          <label class="row" style="gap:5px;font-size:13px"><input type="checkbox" id="movie" checked> 没事的长段自动快进</label>
+          <label class="row" style="gap:5px;font-size:13px" id="hd-box" hidden><input type="checkbox" id="hd" checked> 高清重渲（Blender，事后按轨迹渲染）</label>
+          <span class="tc" id="tc"></span>
+        </div>
+        <div class="lanes-box"><div class="lanes-inner"><div class="lanes" id="lanes"></div></div></div>
+        <div class="note">每条竖线是一件事，点一下或拖动就跳过去；← → 跳到上一件/下一件，空格播放。录像里是机器人的时间：模型思考的时候，世界是停住的。</div>
+      </div>
+      <div class="panel" style="display:grid;gap:8px">
+        <div class="label">模型真正收到的画面（它主动看的每一张，Blender 渲染）</div>
+        <div class="seen" id="seen"><div class="ph" id="seen-ph">这个时刻之前它还没看过</div><img id="seen-img" alt="" hidden><div class="badge"><span id="seen-cap"></span></div></div>
+        <div class="strip" id="strip"></div>
+        <div class="note">上面的录像只给人看，模型拿不到：勾选"高清重渲"时是跑完以后用 Blender 按轨迹重新渲染的（每秒 2 帧），不勾选是运行时录下的 MuJoCo 加贴图版（每秒 4 帧）。这里是模型调用相机时当场得到的图，由同一个场景的 Blender 渲染。</div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="panel"><div class="label">俯视图 · 现在谁在哪</div><svg class="map" id="map" role="img" aria-label="场所平面图"></svg>
+        <div class="mapkey"><span><i style="background:var(--robot);border-radius:50%"></i>机器人</span><span><i style="background:var(--good)"></i>物品在台面上</span><span><i style="background:var(--robot)"></i>被拿着</span><span><i style="background:var(--warn)"></i>倒了</span><span><i style="background:var(--bad)"></i>在地上 / 碎了</span></div></div>
+      <div class="panel"><div class="label">此刻</div><div id="status"></div></div>
+      <div class="panel"><div class="label">正式分数（世界状态判定，到此刻为止）</div>
+        <div class="row" style="justify-content:space-between;align-items:baseline"><span class="score-big" id="score-now">0</span><span class="sub" id="score-final"></span></div>
+        <div class="ledger-mini" id="ledger-mini"></div></div>
+      <div class="panel"><div class="label">人心里怎么想（NPC 的满意度，机器人看不到，不计分）</div><div id="minds" style="display:grid;gap:4px;font-size:13px"></div></div>
+      <div class="panel"><div class="label">模型此刻</div><div class="mind" id="mind"></div></div>
+    </aside>
+  </div>
+
+  <div class="panel">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="tab-feed"><div class="filters" id="filters"></div><div class="feed" id="feed"></div></div>
+    <div id="tab-req" hidden></div>
+    <div id="tab-mem" hidden></div>
+    <div id="tab-report" hidden></div>
+  </div>
+</section>
+</div>
+
+<div class="wrap">
+<section id="results">
+  <h2>每天的任务完成率</h2>
+  <p>正式分数 = 当天的请求里，按世界状态判定为完成的比例：要的东西真的在该在的地方、立着、没摔坏，而且符合这家人没说出口的规矩。细点线是 NPC 自己说"做好了"的比例，只作参考。</p>
+  <div class="panel"><div class="legend" id="legend"></div><svg id="days-chart" viewBox="0 0 640 280" style="width:100%;height:auto" role="img" aria-label="每天完成率"></svg></div>
+  <div class="scroll"><table id="days-table"></table></div>
+</section>
+
+<section id="setup">
+  <h2>这一条数据是怎么来的</h2>
+  <div class="grid2">
+    <div class="panel" style="display:grid;gap:8px"><div class="label">一个 Harbor 任务包</div>
+      <p>一个任务包 = 一个场所（场景、物品、人、隐藏规矩、每天的请求）连续 N 天，每天是 Harbor 的一个 step。每天开一个新的 agent 会话，上下文不跨天，只有工作目录（它的笔记、它改过的代码）跨天保留。</p>
+      <p>compose 里四个容器：<b>main</b>（agent 和机器人客户端）、<b>world</b>（MuJoCo 物理、人、NPC、录像、判分；agent 打不开）、<b>render</b>（Blender，用 CPU 给机器人的相机出图）、<b>llm</b>（模型网关）。每天结束时 Harbor 在 world 里收尾，verifier 取当天分数。</p></div>
+    <div class="panel" style="display:grid;gap:8px"><div class="label">接别的模型和 harness</div>
+      <p><b>agent</b>：任何 Harbor agent，<span class="num">-a claude-code / codex / …</span>，<span class="num">-m</span> 指定模型；OpenAI 兼容的模型经网关转成 Anthropic 接口。</p>
+      <p><b>NPC</b>：一个 <span class="num">(system, prompt, schema) → JSON</span> 的函数，填 URL 和 key 或自己实现。agent 和 NPC 的 key 只进各自的容器。</p>
+      <p>这个页面由 <span class="num">onthejob/export_review.py</span> 从 Harbor 的运行目录直接导出，任何一次场所任务都能用。</p></div>
+  </div>
+  <div class="scroll"><table id="runs-table"></table></div>
+</section>
+<footer>Robot Daily Exam (RDE) · Harbor · <span id="foot"></span></footer>
+</div>
+<script src="js/replay.js" defer></script>
+</body>
+</html>
