@@ -25,7 +25,7 @@ chores()                        GET  /v1/chores
 chore_begin(id)                 POST /v1/chore/begin
 chore_done(id)                  POST /v1/chore/done   -> what the person who asked says (when they can look)
 clock()                         GET  /v1/clock     day, weekday, period, time, robot seconds left in this period
-wait()                          POST /v1/wait      end this period now (unless someone comes to you first)
+wait()                          POST /v1/wait      let the time pass until the next request, or else until the period ends
 messages(since)                 GET  /v1/messages?since=<id>   what people said (requests, feedback, replies)
 tell(to, text)                  POST /v1/tell      talk to a person by name (or "all"): in person if they are
                                                    near, otherwise through the app; -> their reply
@@ -53,7 +53,7 @@ class EnvError(Exception):
 
 
 class Env:
-    def __init__(self, url: str = DEFAULT_URL, timeout: float = 180.0):
+    def __init__(self, url: str = DEFAULT_URL, timeout: float = 600.0):
         self.url = url.rstrip("/")
         self.timeout = timeout
 
@@ -115,6 +115,15 @@ class Env:
 
     def localize(self) -> dict:
         return self._call("GET", "/v1/localize")
+
+    def go_to(self, to, yaw_deg=None, keep_arms: bool = False) -> dict:
+        """(nav mode only) The base to a point or area of map.json, or [x, y] / [x, y, yaw_deg] on the map."""
+        return self._call("POST", "/v1/go_to", {"to": to, "yaw_deg": yaw_deg, "keep_arms": bool(keep_arms)})
+
+    def move_eef(self, xyz, side: str = "right", approach: str = "top", frame: str = "robot", speed=None) -> dict:
+        """(nav mode only) One hand's grasp centre to xyz (metres), fingers down ("top") or level ("front")."""
+        return self._call("POST", "/v1/move_eef", {"xyz": [float(v) for v in xyz], "side": side, "approach": approach,
+                                                   "frame": frame, "speed": speed})
 
     def chores(self) -> list:
         return self._call("GET", "/v1/chores")

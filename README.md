@@ -4,7 +4,25 @@ Robot Daily Exam (RDE) is a benchmark for LLM agents that control a robot. An ag
 
 The first release will have six scenes with about ten sub-tasks each. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks.
 
-> **Status: pre-release.** This repository holds the structure, the design and one example environment. The example cannot be run from this repository alone yet: the simulator images and the scene assets are not published. See [DESIGN.md](DESIGN.md) (in Chinese) for the design and the roadmap.
+> **Status: pre-release.** The six scenes, their ten requests a day and the simulator images are fixed (v1). The images file and the exam packages are not on a public host yet.
+
+## Running the exams
+
+[evals/README.md](evals/README.md) (in Chinese) takes a machine from nothing to a score, step by step. In short:
+
+```bash
+bash setup.sh                 # once: loads the prebuilt images, unpacks the exam packages (no network)
+harbor run -p envs/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <name> -y
+python evals/leaderboard.py   # when the runs are done: one row per run, one cell per day
+```
+
+| You bring | In which API | How |
+|---|---|---|
+| Your model, run by Claude Code | Anthropic Messages | `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY`, `-a claude-code -m <model>` |
+| Your model, run by Codex | OpenAI Responses | `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `-a codex -m <model>` |
+| The model that plays the people (deepseek-v4.1-flash, the same for everybody) | OpenAI chat completions | `RDE_NPC_BASE_URL`, `RDE_NPC_API_KEY`, `RDE_NPC_MODEL` |
+
+A model's full score is six runs, one per scene, ten days each. Every day is reported; there is no average.
 
 ## What an exam looks like
 
@@ -38,9 +56,11 @@ All scenes use one robot, a Galaxea R1 Pro: an omnidirectional base, a torso tha
 
 | Path | What it holds |
 |---|---|
-| [DESIGN.md](DESIGN.md) | Design, direction and roadmap (in Chinese) |
-| [envs/](envs/) | Environments as Harbor tasks. The full set will be published on Hugging Face; [envs/examples/](envs/examples/) holds examples |
-| [evals/](evals/) | Evaluation suites: one command to run a model on the benchmark (planned) |
+| [evals/](evals/) | How to run the exams, step by step (in Chinese), and `leaderboard.py`, the table of all runs |
+| [setup.sh](setup.sh) | Loads the prebuilt images and unpacks the exam packages |
+| [envs/](envs/) | The exams as Harbor tasks. [envs/examples/](envs/examples/) holds a one-request exam; the full set is unpacked here by `setup.sh` and is not in git |
+| [runs/](runs/) | Where every run writes its results (not in git) |
+| [DESIGN.md](DESIGN.md) | The design document of 2026-11-16 (in Chinese), with a note on what v1 does differently |
 | [website/](website/) | The project website ([tapeo-ai.github.io/robot-daily-exam](https://tapeo-ai.github.io/robot-daily-exam/)): introduction, leaderboard, 6-venue task & trajectory browser, 5-day multi-camera replays |
 
 ## License

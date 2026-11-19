@@ -1,0 +1,3 @@
+#!/bin/sh
+python3 /opt/rde/check/gate.py codex "$@" || exit 3
+exec /opt/rde/bin/codex "$@"

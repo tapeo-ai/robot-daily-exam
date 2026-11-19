@@ -3,9 +3,15 @@
 *.env
 !*.env.example
 
-# Evaluation outputs
+# Evaluation outputs: every run writes into runs/; only its README is in git
 /jobs/
-/runs/
+/runs/*
+!/runs/README.md
+
+# The images file and the exam packages: downloaded, not in git (envs/examples/ is)
+/rde-images-*.tar
+/rde-envs-*.tgz
+/envs/rdev3-*/
 
 # Downloaded assets and task sets (they live on Hugging Face, not in git)
 /.cache/
