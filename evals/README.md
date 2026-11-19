@@ -57,7 +57,7 @@ bash setup.sh /路径/rde-images-v1.tar /路径/rde-envs-v1.tgz
 |---|---|
 | 已经自己 `docker load -i rde-images-v1.tar` 过了 | 照样运行 `bash setup.sh`，它发现镜像已在就不再加载 |
 | 不小心把镜像文件解压了 | 解压出来的东西用不上，删掉，用原来的 tar 文件 |
-| 多台机器挂载同一个共享目录 | 仓库、任务包、`runs/` 可以共用；但镜像在每台机器自己的 Docker 里，每台机器都要运行一次 `bash setup.sh` |
+| 用的是共享目录上别人准备好的那份仓库 | 任务包已经解在 `envs/` 里，**不用再解压**；镜像文件也在仓库目录里。你只需要在自己的机器上运行一次 `bash setup.sh`，把镜像加载进这台机器的 Docker（镜像装在每台机器自己的 Docker 里，没法共享）。之后大家的结果都写进同一个 `runs/` |
 
 成功时会列出三个镜像（`rde-world:v1`、`rde-render:v1`、`rde-agent:v1`）和任务包的个数（17 个），最后打印 `done`。
 
