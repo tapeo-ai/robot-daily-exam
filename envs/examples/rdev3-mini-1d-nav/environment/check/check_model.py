@@ -25,17 +25,18 @@ PARAMS = {"type": "object", "properties": {"x": {"type": "integer"}}, "required"
 
 
 def request(api, model, tools):
+    # (room for a model that thinks before it answers: with a small limit its thinking can use all of it)
     ask = "Call the function `ping` with x = 1." if tools else "Say OK."
     if api == "chat":
-        b = {"model": model, "stream": True, "max_tokens": 200, "messages": [{"role": "user", "content": ask}]}
+        b = {"model": model, "stream": True, "max_tokens": 4000, "messages": [{"role": "user", "content": ask}]}
         if tools:
             b["tools"] = [{"type": "function", "function": {"name": "ping", "description": "ping", "parameters": PARAMS}}]
     elif api == "responses":
-        b = {"model": model, "stream": True, "max_output_tokens": 200, "input": ask}
+        b = {"model": model, "stream": True, "max_output_tokens": 4000, "input": ask}
         if tools:
             b["tools"] = [{"type": "function", "name": "ping", "description": "ping", "parameters": PARAMS}]
     else:
-        b = {"model": model, "stream": True, "max_tokens": 200, "messages": [{"role": "user", "content": ask}]}
+        b = {"model": model, "stream": True, "max_tokens": 4000, "messages": [{"role": "user", "content": ask}]}
         if tools:
             b["tools"] = [{"name": "ping", "description": "ping", "input_schema": PARAMS}]
     return b
