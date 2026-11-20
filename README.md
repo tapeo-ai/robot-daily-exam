@@ -4,7 +4,7 @@ Robot Daily Exam (RDE) is a benchmark for LLM agents that control a robot. An ag
 
 The first release will have six scenes with about ten sub-tasks each. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks.
 
-> **Status: pre-release.** The six scenes, their ten requests a day and the simulator images are fixed (v1). The images file and the exam packages are not on a public host yet.
+> **Status: pre-release.** The six scenes, their ten requests a day and the simulator images are fixed (v1.1). The images file and the exam packages are not on a public host yet.
 
 ## Running the exams
 
@@ -58,10 +58,9 @@ All scenes use one robot, a Galaxea R1 Pro: an omnidirectional base, a torso tha
 |---|---|
 | [evals/](evals/) | How to run the exams, step by step (in Chinese), and `leaderboard.py`, the table of all runs |
 | [setup.sh](setup.sh) | Loads the prebuilt images and unpacks the exam packages |
-| [images/](images/) | `world-v1.1/`: the one file that turns `rde-world:v1` into `rde-world:v1.1`, for machines that have the older images file |
 | [envs/](envs/) | The exams as Harbor tasks. [envs/examples/](envs/examples/) holds a one-request exam; the full set is unpacked here by `setup.sh` and is not in git |
 | [runs/](runs/) | Where every run writes its results (not in git) |
-| [DESIGN.md](DESIGN.md) | The design document of 2026-11-16 (in Chinese), with a note on what v1 does differently |
+| [DESIGN.md](DESIGN.md) | The design document of 2026-11-16 (in Chinese), with a note on what the released exams do differently |
 | [website/](website/) | The project website ([tapeo-ai.github.io/robot-daily-exam](https://tapeo-ai.github.io/robot-daily-exam/)): introduction, leaderboard, 6-venue task & trajectory browser, 5-day multi-camera replays |
 
 ## License
