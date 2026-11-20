@@ -40,5 +40,5 @@ elif [ -f "$TGZ" ]; then
 else
   say "no exam packages yet: only envs/examples/ can be run. bash setup.sh <path to rde-envs-v1.1.tgz> adds the exams"
 fi
-say "packages: $(ls -d envs/rdev3-* envs/examples/rdev3-* 2>/dev/null | wc -l | tr -d ' ')"
+say "packages in envs/: $(ls -d envs/rdev3-* 2>/dev/null | wc -l | tr -d ' ')"
 say "done. Next: evals/README.md, step 4 (the ground-truth robot on the one-request exam, about 14 minutes)"
