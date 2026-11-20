@@ -119,4 +119,17 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # A model may now and then answer the one small question without calling the function, and a busy server may
+    # answer 429 or time out: such an answer is asked for again (4 tries) before the exam is stopped for it.
+    import time
+    for attempt in range(4):
+        try:
+            main()
+            break
+        except SystemExit as e:
+            soft = isinstance(e.code, str) and any(w in e.code for w in ("did not call the function", "HTTP 429",
+                                                                         "HTTP 5", "no usable answer"))
+            if not soft or attempt == 3:
+                raise
+            print(f"{e.code.splitlines()[0]}  (try {attempt + 1} of 4, asking again)", flush=True)
+            time.sleep(5 * (attempt + 1))
