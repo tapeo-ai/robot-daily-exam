@@ -17,10 +17,10 @@ Packages and images belong together: the v1.1 packages run on the v1.1 images fi
 | Part | Values |
 |---|---|
 | scene | `home` `office` `library` `hospital` `restaurant` `supermarket`, and `mini` |
-| days | `10` for the exams. The same ten requests every day; things go back to their places overnight, the agent's own files and the people's memory stay |
+| days | `10` for the exams (`1` for `mini`). The same ten requests every day; things go back to their places overnight, the agent's own files and the people's memory stay |
 | mode | `nav`: the agent is given `go_to()`, `move_eef()` and `localize()`. `motors`: motors and sensors only |
 
-That makes 12 exams (six scenes, two modes). `mini` is a one-request exam cut from day 1 of the home scene, for a first try and for checking a machine or a model endpoint: `rdev3-mini-1d-*` and `rdev3-mini-10d-*`. Its scores do not count.
+That makes 12 exams (six scenes, two modes). `mini` is a one-request, one-day exam cut from day 1 of the home scene, for a first try and for checking a machine or a model endpoint: `rdev3-mini-1d-nav` and `rdev3-mini-1d-motors`. Its scores do not count.
 
 ## What a package holds
 
