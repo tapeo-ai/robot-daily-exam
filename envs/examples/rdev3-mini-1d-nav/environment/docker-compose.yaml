@@ -2,6 +2,7 @@ services:
   main:                   # the examinee: its harness calls the model's API itself, as Harbor runs it (no gateway)
     environment:
       RDE_DIRECT: "1"       # (the rde-agent:v1 image's claude / codex: use the endpoint Harbor was given)
+      RDE_CODEX_NATIVE: ${RDE_CODEX_NATIVE:-}   # 1: Codex exactly as Harbor configures it (check/bin/codex)
     depends_on:
       world:
         condition: service_healthy

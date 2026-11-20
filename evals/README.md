@@ -95,6 +95,8 @@ cat runs/gt_mini/*/steps/d1/verifier/reward.json
 
 考生模型的名字走命令行的 `-m`。考生模型必须支持工具调用（function calling）。
 
+**用 Codex 时的一处处理**：Harbor 默认把你的地址当作 OpenAI 官方来配置 Codex，Codex 就会使用只有官方服务器才有的"远程压缩历史"功能，在别的服务上会报 `Error running remote compact task`，一天跑到约一小时就断掉。任务包里已经处理：地址不是 `api.openai.com` 时，把它声明成 Codex 的一个自定义提供方（Codex 改用本地压缩），并把请求失败的重试次数调到 20。想用 Harbor 的原样配置，设 `RDE_CODEX_NATIVE=1`。
+
 考生拿到的相机图片是 640×480：彩色图是 JPEG（质量 90），深度图是 16 位 PNG（毫米）。图片不会自动进入模型的上下文，看哪些、看多少由考生自己决定。
 
 **地址怎么写**：都写到接口路径之前。以阿里云 DashScope 为例，同一个 key 三种接口都有：

@@ -1,3 +1,12 @@
 #!/bin/sh
 python3 /opt/rde/check/gate.py codex "$@" || exit 3
-exec /opt/rde/bin/codex "$@"
+# A Responses endpoint that is not OpenAI's own: Harbor points Codex's built-in OpenAI provider at it, and Codex then
+# uses what only OpenAI's servers have. Its remote history compaction fails there ("Error running remote compact
+# task", the turn ends, about an hour into a day). Declared as a provider of its own, Codex compacts locally; it also
+# gets more patience with a server that answers 429. RDE_CODEX_NATIVE=1: Harbor's way, unchanged.
+case "${OPENAI_BASE_URL:-}" in ""|*api.openai.com*) exec /opt/rde/bin/codex "$@" ;; esac
+[ "${RDE_CODEX_NATIVE:-}" = 1 ] && exec /opt/rde/bin/codex "$@"
+exec /opt/rde/bin/codex -c 'model_provider="rde"' -c 'model_providers.rde.name="rde"' \
+  -c "model_providers.rde.base_url=\"$OPENAI_BASE_URL\"" -c 'model_providers.rde.env_key="OPENAI_API_KEY"' \
+  -c 'model_providers.rde.wire_api="responses"' -c model_providers.rde.request_max_retries=20 \
+  -c model_providers.rde.stream_max_retries=20 "$@"
