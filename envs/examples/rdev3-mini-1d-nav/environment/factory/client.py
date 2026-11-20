@@ -5,7 +5,7 @@
     info = env.info()                             # joints and ranges, cameras, venue, dock, budgets
     st = env.step(base=[0.3, 0, 0], ticks=20)     # drive forward 1 s; torso and arms hold their targets
     st = env.step(joints={"right_arm_joint4": -1.2}, grippers={"right": {"open": 0.08, "force": 40}}, ticks=10)
-    o = env.observe(images=["head", "head_depth"])           # base64 PNG; depth is 16-bit millimetres
+    o = env.observe(images=["head", "head_depth"])           # base64: colour JPEG; depth PNG, 16-bit millimetres
     env.detect("head", "bottle")
     env.localize()                                # {"x", "y", "yaw"} in the map frame (noisy)
 
@@ -151,15 +151,21 @@ class Env:
 
     # ---- helpers -------------------------------------------------------------------------
     @staticmethod
-    def image_bytes(b64png: str) -> bytes:
-        return base64.b64decode(b64png)
+    def image_bytes(b64: str) -> bytes:
+        return base64.b64decode(b64)
 
     @staticmethod
-    def save_image(b64png: str, path: str) -> str:
+    def save_image(b64: str, path: str) -> str:
+        """Write an image from observe() to a file -> the path written. The extension follows what the image is
+        (colour cameras: .jpg, depth: .png), so "views/a.png" for a colour image is written as "views/a.jpg"."""
+        data = base64.b64decode(b64)
+        ext = ".jpg" if data[:2] == b"\xff\xd8" else ".png"
+        root, old = os.path.splitext(path)
+        if old.lower() in (".png", ".jpg", ".jpeg") and old.lower() != ext and not (ext == ".jpg" and old.lower() == ".jpeg"):
+            path = root + ext
         with open(path, "wb") as f:
-            f.write(base64.b64decode(b64png))
+            f.write(data)
         return path
-
 
 if __name__ == "__main__":
     print(json.dumps(Env().info(), indent=2))

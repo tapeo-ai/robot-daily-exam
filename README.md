@@ -58,6 +58,7 @@ All scenes use one robot, a Galaxea R1 Pro: an omnidirectional base, a torso tha
 |---|---|
 | [evals/](evals/) | How to run the exams, step by step (in Chinese), and `leaderboard.py`, the table of all runs |
 | [setup.sh](setup.sh) | Loads the prebuilt images and unpacks the exam packages |
+| [images/](images/) | `world-v1.1/`: the one file that turns `rde-world:v1` into `rde-world:v1.1`, for machines that have the older images file |
 | [envs/](envs/) | The exams as Harbor tasks. [envs/examples/](envs/examples/) holds a one-request exam; the full set is unpacked here by `setup.sh` and is not in git |
 | [runs/](runs/) | Where every run writes its results (not in git) |
 | [DESIGN.md](DESIGN.md) | The design document of 2026-11-16 (in Chinese), with a note on what v1 does differently |

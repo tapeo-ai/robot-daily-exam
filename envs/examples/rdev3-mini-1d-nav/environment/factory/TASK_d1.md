@@ -43,6 +43,8 @@ The people you will meet:
 - A head RGB-D camera and two wrist cameras; `detect(camera, query)` finds things by name ("bottle", "table")
   and returns boxes and sample pixels. It can miss small or partly hidden things.
 - Your cameras see people when they are in view; `detect(camera, "person")` finds them.
+- Camera images are 640x480: colour as JPEG (quality 90), depth as 16-bit PNG in millimetres. Nothing is put into
+  your context automatically: which images you look at, and how many, is your decision.
 - A microphone: `sounds()` lists what you heard (a thud, something falling over, glass breaking, a bump), when,
   roughly where and from which direction. `step()` also reports a bump the moment it happens.
 - Your hands reach surfaces between about 0.30 m and 1.60 m above the floor. You pick small things one at a

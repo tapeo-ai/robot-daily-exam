@@ -5,10 +5,10 @@ One environment is one exam: one scene, several working days, packaged as a [Har
 | What | Where |
 |---|---|
 | The example | [examples/rdev3-mini-1d-nav](examples/rdev3-mini-1d-nav), in git |
-| The exams | `rde-envs-v1.tgz`, unpacked into this folder by `setup.sh`; not in git |
-| The images (`rde-world:v1`, `rde-render:v1`, `rde-agent:v1`) | `rde-images-v1.tar`, loaded by `setup.sh` |
+| The exams | `rde-envs-v1.1.tgz`, unpacked into this folder by `setup.sh`; not in git |
+| The images (`rde-world:v1.1`, `rde-render:v1`, `rde-agent:v1`) | `rde-images-v1.1.tar`, loaded by `setup.sh` (from the older `rde-images-v1.tar`, `setup.sh` builds `rde-world:v1.1` itself: [../images/world-v1.1](../images/world-v1.1)) |
 
-Packages and images belong together: v1 packages run on v1 images.
+Packages and images belong together: v1.1 packages run on `rde-world:v1.1`.
 
 ## The packages
 

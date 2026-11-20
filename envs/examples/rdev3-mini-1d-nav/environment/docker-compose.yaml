@@ -6,12 +6,12 @@ services:
       world:
         condition: service_healthy
   world:
-    image: ${RDE_WORLD_IMAGE:-rde-world:v1}
+    image: ${RDE_WORLD_IMAGE:-rde-world:v1.1}
     depends_on:
       render:
         condition: service_healthy
     environment:
-      VERIFIER_KEY: "c7ccc3703ff9e5e647a8aad5472e181b"
+      VERIFIER_KEY: "3730aed4a45e8dd848dba62081c2d843"
       # the NPC model (interface B): its URL and key go into this container only
       NPC_BACKEND: ${RDE_NPC_BACKEND:-openai}
       NPC_BASE_URL: ${RDE_NPC_BASE_URL:-}
