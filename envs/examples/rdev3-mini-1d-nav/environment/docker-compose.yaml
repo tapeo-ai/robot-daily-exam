@@ -11,7 +11,7 @@ services:
       render:
         condition: service_healthy
     environment:
-      VERIFIER_KEY: "3730aed4a45e8dd848dba62081c2d843"
+      VERIFIER_KEY: "2b91323ab382d136cb0ab02cf535c802"
       # the NPC model (interface B): its URL and key go into this container only
       NPC_BACKEND: ${RDE_NPC_BACKEND:-openai}
       NPC_BASE_URL: ${RDE_NPC_BASE_URL:-}
@@ -49,7 +49,6 @@ services:
     image: ${RDE_RENDER_IMAGE:-rde-render:v1}
     volumes:                # (the assets are in the image, at /drawn)
       - ./render/stage.json:/stage/stage.json:ro
-    cpus: 16
     healthcheck:
       test: ["CMD", "curl", "-fs", "http://127.0.0.1:8790/health"]
       interval: 10s
