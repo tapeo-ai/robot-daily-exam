@@ -67,8 +67,8 @@ job:
     dining:
       obj: dining_table_0000
       at:
-      - 2.08
-      - 2.75
+      - 2.17
+      - 2.8
       z: 0.76
       region:
       - - 1.0
@@ -76,15 +76,15 @@ job:
       - - 2.27
         - 3.41
       stand:
-      - 2.4
-      - 2.22
-      - 135
+      - 2.65
+      - 2.8
+      - 180
       name: the dining table
     dining_door:
       obj: dining_table_0000
       at:
-      - 0.64
-      - 2.99
+      - 0.58
+      - 2.85
       z: 0.76
       region:
       - - 0.42
@@ -285,7 +285,7 @@ job:
           model: The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count
           scale: 0.55
           hull: true
-      start: dining
+      start: q_night
       goes:
       - q_night
       real: Qing's green box of jasmine tea
@@ -331,7 +331,7 @@ job:
           model: Beta_Glucan
           scale: 1.0
           hull: true
-      start: q_night
+      start: dining
       real: Qing's bottle of iron tablets
       goes: []
     cocoa_tin:
@@ -350,7 +350,7 @@ job:
           model: Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister
           scale: 0.8
           hull: true
-      start: dining
+      start: counter
       real: a tin of cocoa powder
       goes: []
       word: tin of cocoa
@@ -384,16 +384,15 @@ job:
     escalate_after: 2
   requests:
   - day: 1
-    at: 07:45
+    at: 07:30
     from: Yuan
     items:
-    - gum
+    - tablets
     target: dining_door
-    kind: return
-    text: My pack of gum is on the little table by the sofa. Put it where it goes,
-      would you?
-    exposes:
-    - P-place
+    kind: deliver
+    text: Qing left her iron tablets on the dining table. Put them on the end of the
+      table by the front door, please, so she takes them to work tonight.
+    exposes: []
   done:
     deliver:
       all:
@@ -415,22 +414,7 @@ job:
         - mug
         - $counter
       by: +60min
-  latents:
-  - id: P-place
-    template: P-place
-    who: Yuan
-    articulable: explicit
-    severity: 2
-    check:
-      per_request:
-        rests_on:
-        - gum
-        - $dining_door
-    default_wrong: '''put them away'' = their place in the installation-day map, the
-      kitchen counter by the drawers'
-    fix: the gum lives on the end of the dining table by the front door, where he
-      grabs it on the way out
-    real: where he keeps what he takes on the way out
+  latents: []
   say:
     thanks: Thanks.
     ok: OK.

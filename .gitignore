@@ -13,7 +13,7 @@
 /rde-envs-*.tgz
 /envs/rdev3-*/
 
-# Earlier releases (images file, exam packages), kept on the machine only
+# Local files kept out of git
 /legacy/
 
 # Downloaded assets and task sets (they live on Hugging Face, not in git)

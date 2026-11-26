@@ -4,7 +4,7 @@ Robot Daily Exam (RDE) is a benchmark for LLM agents that control a robot. An ag
 
 The first release will have six scenes with about ten sub-tasks each. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks.
 
-> **Status: pre-release.** The six scenes, their ten requests a day and the simulator images are fixed (v2). The images file and the exam packages are not on a public host yet. Scores made on the earlier v1.1 images are not comparable with v2.
+> **Status: pre-release.** The six scenes, their ten requests a day and the simulator images are fixed (v2). The images file and the exam packages are not on a public host yet.
 
 ## Running the exams
 
@@ -52,7 +52,7 @@ The ten sub-tasks of a day happen in one world. Things stay where the robot left
 
 All scenes use one robot, a Galaxea R1 Pro: an omnidirectional base, a torso that bends and lifts, two 7-joint arms with parallel grippers, and head and wrist cameras. Physics runs in MuJoCo. The robot's colour cameras are rendered with Blender. No GPU is needed. A machine with 16 GB of memory runs four of the scenes; the hospital needs 20 GB and the supermarket 24 GB.
 
-The engine can put other robots into the same world. The one-request exams come for four more: Dexmate Vega-1, Unitree G1 with Dex3 hands, Mobile ALOHA and Franka Mobile. The exams that count use the R1 Pro only.
+The engine can put other robots into the same world. The one-request exam `mini-v2` comes for four more: Dexmate Vega-1, Unitree G1 with Dex3 hands, Mobile ALOHA and Franka Mobile. The exams that count use the R1 Pro only.
 
 Every day of every exam leaves a short replay video of the robot at work, drawn by the same renderer in its idle time.
 

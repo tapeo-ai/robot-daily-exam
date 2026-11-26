@@ -12,7 +12,7 @@ services:
       render:
         condition: service_healthy
     environment:
-      VERIFIER_KEY: "d206ab074406a9aee5e80b4d2afc9535"
+      VERIFIER_KEY: "826770976b2a74519cbe116a9f6aa155"
       # the NPC model (interface B): its URL and key go into this container only
       NPC_BACKEND: ${RDE_NPC_BACKEND:-openai}
       NPC_BASE_URL: ${RDE_NPC_BASE_URL:-}

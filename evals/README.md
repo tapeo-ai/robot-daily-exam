@@ -22,7 +22,7 @@
 
 | 场所 | 整机内存至少 | 渲染容器峰值 |
 |---|---|---|
-| `home` `office` `library` `restaurant`，以及 `mini` | 16 GB | 不到 10 GB |
+| `home` `office` `library` `restaurant`，以及 `mini-v2` | 16 GB | 不到 10 GB |
 | `hospital` | 20 GB | 约 10.3 GB |
 | `supermarket` | 24 GB | 约 15.4 GB |
 
@@ -42,14 +42,14 @@
 |---|---|---|
 | 这个仓库 | 很小 | `git clone` |
 | 镜像文件 `rde-images-v2.tar` | 21.0 GB | Docker 的镜像包。**不要解压** |
-| 任务包 `rde-envs-v2.tgz` | 不到 1 MB | 12 个正式考试和单任务考试的 Harbor 任务包，共 23 个 |
+| 任务包 `rde-envs-v2.tgz` | 不到 1 MB | 12 个正式考试和 5 个单任务考试的 Harbor 任务包，共 17 个 |
 
 镜像文件和任务包是配套的（都是 v2），要一起用。拿到后先核对：
 
 ```bash
 sha256sum rde-images-v2.tar rde-envs-v2.tgz
 # 29cae9efe8dcf9261864d5fe07281eb24ec2772017212803f6e79e0c30e5648e  rde-images-v2.tar
-# 03a24144503ff2a8305b111472223bd1139517c6bd6db3739ffd9dba23c74f08  rde-envs-v2.tgz
+# 4dfac360c531d9fe1f27fc0d48671e44afc84d0c6d1b0b05d09466965391ba3c  rde-envs-v2.tgz
 ```
 把这两个文件放进仓库目录最省事；放在别处也可以，下一步写路径。
 
@@ -76,16 +76,14 @@ bash setup.sh /路径/rde-images-v2.tar /路径/rde-envs-v2.tgz
 | 不小心把镜像文件解压了 | 解压出来的东西用不上，删掉，用原来的 tar 文件 |
 | 用的是共享目录上别人准备好的那份仓库 | 任务包已经解在 `envs/` 里，**不用再解压**；镜像文件也在仓库目录里。你只需要在自己的机器上运行一次 `bash setup.sh`，把镜像加载进这台机器的 Docker（镜像装在每台机器自己的 Docker 里，没法共享）。之后大家的结果都写进同一个 `runs/` |
 
-成功时会列出三个镜像（`rde-world:v2`、`rde-render:v2`、`rde-agent:v2`）和 `envs/` 下任务包的个数（23 个：六个场所各两种模式共 12 个，加单任务考试的 11 个），最后打印 `done`。
-
-**以前装过 v1.1 的机器**：v1.1 的镜像和 v2 的镜像名字不同，可以并存，`setup.sh` 只管 v2。`envs/` 里如果还留着 v1.1 的任务包，先把它们挪走（例如挪到 `legacy/`，这个目录不进 git），否则 `setup.sh` 会以为任务包已经在了而不解压。v1.1 和 v2 的分数不能放在一起比，原因见文末「v2 和 v1.1 的区别」。
+成功时会列出三个镜像（`rde-world:v2`、`rde-render:v2`、`rde-agent:v2`）和 `envs/` 下任务包的个数（17 个：六个场所各两种模式共 12 个，加单任务考试的 5 个），最后打印 `done`。
 
 ## 4. 真值自检
 
 真值机器人是我们自己写的满分解法，不需要任何模型和 key。先跑它，确认这台机器没问题：
 
 ```bash
-RDE_GT=1 RDE_NPC_BACKEND=off harbor run -p envs/examples/rdev3-mini-1d-nav -a oracle \
+RDE_GT=1 RDE_NPC_BACKEND=off harbor run -p envs/examples/rdev3-mini-v2-1d-nav -a oracle \
   --agent-timeout-multiplier 6 -o runs --job-name gt_mini -y
 ```
 
@@ -151,25 +149,27 @@ key 只从环境变量读，不写进任何文件。NPC 的地址和 key 只进�
 
 考试就是一条 Harbor 命令：`-p` 选任务包，`-a` 选考生框架，`-m` 是考生模型名，结果写到 `runs/<运行名>/`。
 
-### 先跑单任务考试（mini）
+### 先跑单任务考试（mini-v2）
 
-`mini` 只有一件事，用来确认你的模型接口能跑通。它是家的第 1 天截出来的：早上 7:45，元让机器人把口香糖"放回它该在的地方"，带一条没人说过的规矩。
+`mini-v2` 只有一件事，用来确认你的模型接口能跑通。场景是家：Qing 把铁剂药瓶落在了餐桌上，让机器人把它放到餐桌靠前门的那一端。
 
 ```bash
-harbor run -p envs/examples/rdev3-mini-1d-nav -a claude-code -m <模型名> -o runs --job-name <运行名> -y
+harbor run -p envs/examples/rdev3-mini-v2-1d-nav -a claude-code -m <模型名> -o runs --job-name <运行名> -y
 ```
 
-用 Codex 就把 `-a claude-code` 换成 `-a codex`。`mini` 的成绩不算正式成绩。
+用 Codex 就把 `-a claude-code` 换成 `-a codex`。单任务考试的成绩不算正式成绩。
 
-任务包里还有另外几个单任务考试，都只有 1 天，成绩都不算正式成绩：
+同一道题可以换机器人，一共 5 个任务包，都是 `nav` 模式、1 天：
 
-| 任务包 | 内容 |
+| 任务包 | 机器人 |
 |---|---|
-| `rdev3-mini-1d-nav`、`rdev3-mini-1d-motors` | 上面这道题，默认机器人 Galaxea R1 Pro（`envs/examples/` 里的就是 nav 这一个） |
-| `rdev3-mini-v2-1d-nav` | 第二道单任务题：把 Qing 的铁剂药瓶从餐桌一端拿到靠前门的另一端 |
-| `rdev3-mini-1d-nav-<机器人>`、`rdev3-mini-v2-1d-nav-<机器人>` | 同样两道题，换一台机器人：`vega1`（Dexmate Vega-1）、`g1`（Unitree G1，双足，Dex3 三指手）、`mobile_aloha`（Mobile ALOHA）、`franka_mobile`（Franka Mobile） |
+| `rdev3-mini-v2-1d-nav`（`envs/examples/` 里的就是它） | Galaxea R1 Pro，正式考试用的机器人 |
+| `rdev3-mini-v2-1d-nav-vega1` | Dexmate Vega-1 |
+| `rdev3-mini-v2-1d-nav-g1` | Unitree G1（双足，Dex3 三指手；走路和下蹲由内置的全身控制器完成，会摔） |
+| `rdev3-mini-v2-1d-nav-mobile_aloha` | Mobile ALOHA |
+| `rdev3-mini-v2-1d-nav-franka_mobile` | Franka Mobile |
 
-换机器人时接口不变（`step`、`observe`、`go_to`、`move_eef`…），区别写在 `kinematics.json` 和当天的任务说明里。真值机器人在 `mini-v2` 上五台都是 1/1；在 `mini` 上 R1 Pro、Mobile ALOHA、Franka Mobile 是 1/1，Vega-1 和 G1 是 0/1（手够不到或夹不稳，不是机器的问题）。正式考试只有 R1 Pro。
+换机器人时接口不变（`step`、`observe`、`go_to`、`move_eef`…），区别写在 `kinematics.json` 和当天的任务说明里。真值机器人在五台上都是 1/1。
 
 ### 正式考试
 
@@ -235,7 +235,7 @@ runs/<运行名>/*/steps/d<k>/artifacts/world/d<k>/film/replay.json    计划画
 - 画的是机器人用手干活的片段：拿起、搬运、放下、掉落前后。画质和机器人的相机图相同。
 - 它由画相机图的那个渲染容器在空闲时顺手画，相机请求永远优先，考生拿到的图不受影响。
 - 大场所一帧要好几秒，画不过来时会自动少画，所以图书馆、医院、超市的视频帧数少一些、看起来跳。当天结束时最多再花 90 秒补画和编码，到点就截断。
-- 画回放会让一天多花一点墙钟时间（真值机器人：单任务考试 8 → 9 分钟，图书馆一天 38 → 46 分钟），不占机器人时间，不影响分数。
+- 画回放会让一天多花一点墙钟时间（真值机器人：单任务考试多约 1 分钟，图书馆一天多约 8 分钟），不占机器人时间，不影响分数。
 - 不想要：`RDE_REPLAY=0`。收尾上限：`RDE_REPLAY_DAY_S`（秒，默认 90）。
 
 全部跑完后，一条命令出成绩表：
@@ -244,7 +244,7 @@ runs/<运行名>/*/steps/d<k>/artifacts/world/d<k>/film/replay.json    计划画
 python evals/leaderboard.py
 ```
 
-每场考试一行，每一天一格，写的是"做成件数/总件数（满意度）"，不算平均。还没跑完的天显示 `..`，所以跑到一半也可以看。`images` 一列是这场考试用的镜像版本（`v1.1` 或 `v2`），两个版本的分数不要放在一起比。
+每场考试一行，每一天一格，写的是"做成件数/总件数（满意度）"，不算平均。还没跑完的天显示 `..`，所以跑到一半也可以看。
 
 | 用法 | 作用 |
 |---|---|
@@ -254,17 +254,3 @@ python evals/leaderboard.py
 | `python evals/leaderboard.py --gt` | 把真值机器人的运行也列出来 |
 
 `runs/` 里各文件的含义见 [runs/README.md](../runs/README.md)。
-
-## v2 和 v1.1 的区别
-
-v2 是现在的版本。v1.1 的分数和 v2 **不可比**，用 v1.1 跑过的模型要在 v2 上重跑。用法没有变，仍然是 `bash setup.sh` 加一条 `harbor run`。
-
-| 改动 | 说明 |
-|---|---|
-| 物理发散不再卡死一天 | v1.1 里物理求解偶尔发散后会在同一状态无限重试，那一天的机器人时间停住，后面的事都做不了。v2 里时间照常流逝，同一件东西连续发散 5 次就让它落到机器人旁边的地上（记一次掉落） |
-| 收紧了几种白送的分 | 有些"规矩"类和完成条件类的判分，机器人什么都不做也能得分。v2 里必须真的做了才算 |
-| 家里的杯子 | Yuan 书桌上有一道看不见的缝，杯子放上去会卡成歪的。已填平 |
-| `scene3d.json` | 不再带物品的位置，物品在哪要考生自己看 |
-| `camera_fallbacks` | 渲染容器出问题、彩色图退回简单画法的张数，现在写进每天的成绩，成绩表会标出来 |
-| 每天的回放视频 | 自动生成，见第 7 步 |
-| 换机器人 | 单任务考试可以换另外四台机器人，见第 6 步。正式考试仍然只有 R1 Pro |
