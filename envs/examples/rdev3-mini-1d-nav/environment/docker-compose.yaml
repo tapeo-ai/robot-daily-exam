@@ -1,18 +1,18 @@
 services:
   main:                   # the examinee: its harness calls the model's API itself, as Harbor runs it (no gateway)
     environment:
-      RDE_DIRECT: "1"       # (the rde-agent:v1 image's claude / codex: use the endpoint Harbor was given)
+      RDE_DIRECT: "1"       # (the rde-agent:v2 image's claude / codex: use the endpoint Harbor was given)
       RDE_CODEX_NATIVE: ${RDE_CODEX_NATIVE:-}   # 1: Codex exactly as Harbor configures it (check/bin/codex)
     depends_on:
       world:
         condition: service_healthy
   world:
-    image: ${RDE_WORLD_IMAGE:-rde-world:v1.1}
+    image: ${RDE_WORLD_IMAGE:-rde-world:v2}
     depends_on:
       render:
         condition: service_healthy
     environment:
-      VERIFIER_KEY: "2b91323ab382d136cb0ab02cf535c802"
+      VERIFIER_KEY: "d206ab074406a9aee5e80b4d2afc9535"
       # the NPC model (interface B): its URL and key go into this container only
       NPC_BACKEND: ${RDE_NPC_BACKEND:-openai}
       NPC_BASE_URL: ${RDE_NPC_BASE_URL:-}
@@ -27,6 +27,10 @@ services:
       VENUE_VISUAL: "1"   # the scene as drawn (mjvis) for the film, when exported
       VENUE_RGB_URL: http://render:8790   # the drawn venue (render_server.py): the robot's colour cameras
       CLAUDE_CODE_OAUTH_TOKEN: ${RDE_NPC_OAUTH_TOKEN:-}
+      RDE_REPLAY: ${RDE_REPLAY:-1}   # the day's replay video (rde/autoreplay.py); 0: none
+      RDE_REPLAY_DAY_S: ${RDE_REPLAY_DAY_S:-90}   # at most this long at the end of a day
+      RDE_REPLAY_FPS: ${RDE_REPLAY_FPS:-2}   # replay states per robot second
+      WORLD_GT_FILM: ${RDE_GT_FILM:-}   # ground truth: 1 = the MuJoCo film too (else its track only)
     volumes:
       - ./world/world.yaml:/app/world.yaml:ro
       - ./world/check_model.py:/check_model.py:ro
@@ -47,7 +51,9 @@ services:
       retries: 720
       start_period: 30s
   render:                 # the robot's colour cameras, drawn (env_server/home/render/render_server.py; CPU)
-    image: ${RDE_RENDER_IMAGE:-rde-render:v1}
+    image: ${RDE_RENDER_IMAGE:-rde-render:v2}
+    cpu_shares: 512         # (half the others' weight: its camera images and replay frames never crowd out the world)
+    restart: on-failure     # killed (memory): back up, and the world waits for it (env_server/venue/cams.py)
     volumes:                # (the assets are in the image, at /drawn)
       - ./render/stage.json:/stage/stage.json:ro
     healthcheck:

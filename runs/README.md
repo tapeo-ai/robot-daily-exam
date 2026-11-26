@@ -10,7 +10,7 @@ runs/
     <任务包>__<随机串>/
       steps/d<k>/agent/           第 k 天考生框架的日志
       steps/d<k>/verifier/        第 k 天的分数 reward.json
-      steps/d<k>/artifacts/       第 k 天世界的记录（对话、事件、相机画面）
+      steps/d<k>/artifacts/       第 k 天世界的记录（对话、事件、相机画面）；world/d<k>/film/replay.mp4 是当天的回放视频
 ```
 
 运行名就是 `harbor run` 的 `--job-name`。多个人、多台机器把结果写到同一个 `runs/` 时，在名字里写上自己的名字或机器名。

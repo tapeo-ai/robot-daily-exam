@@ -7,6 +7,11 @@ runs_dir: one or more folders that hold run folders (default: runs/ of this work
 side and name them all. A run is read from what Harbor and the verifier wrote: config.json (harness, model), the task
 package's name (version, venue, days, mode) and steps/d<k>/verifier/reward.json (the day's score). Days that have no
 score yet show as "..". --gt also lists the ground-truth robot's runs.
+A day on which some colour camera images were drawn by MuJoCo instead of the drawn venue (the render sidecar was
+down: `camera_fallbacks` in reward.json, or `render_fallback` events in the day's world log for older runs) is
+flagged "fb<N>" in its cell: its score was not obtained under the exam's normal conditions.
+The `images` column says which images file a run was made on (v1.1 or v2, read from what the world wrote into the
+day's result). Scores from the two are not comparable: v2 fixed several ways of getting points that v1.1 gave away.
 """
 from __future__ import annotations
 
@@ -30,13 +35,22 @@ def read_run(run: Path) -> dict | None:
         return None
     if not m:
         return None
-    days = {}
+    days, v2 = {}, False
     for f in run.glob("*/steps/d*/verifier/reward.json"):
         try:
-            days[int(f.parts[-3][1:])] = json.loads(f.read_text())
+            k = int(f.parts[-3][1:])
+            days[k] = json.loads(f.read_text())
         except (OSError, ValueError):
-            pass
-    return {"run": run.name, "version": {"rde": "v2"}.get(m[1], m[1][3:]), "venue": m[2], "n_days": int(m[3]),
+            continue
+        v2 = v2 or "camera_fallbacks" in days[k]           # (the v2 world writes the count; v1.1 did not)
+        if "camera_fallbacks" not in days[k]:              # (runs before the count was in the result)
+            ev = f.parents[1] / "artifacts" / "world" / f"d{k}" / "env" / "events.jsonl"
+            try:
+                days[k]["camera_fallbacks"] = sum('"render_fallback"' in l for l in open(ev, errors="ignore"))
+            except OSError:
+                pass
+    return {"run": run.name, "version": {"rde": "v2"}.get(m[1], m[1][3:]), "images": "v2" if v2 else "v1.1" if days else "?",
+            "venue": m[2], "n_days": int(m[3]),
             "mode": m[5], "harness": agent.get("name") or "?", "model": (agent.get("model_name") or "-").split("/")[-1],
             "days": days}
 
@@ -51,19 +65,23 @@ def main():
     runs = [r for r in runs if a.gt or r["harness"] != "oracle"]
     if not runs:
         sys.exit("no runs with a config.json of a Robot Daily Exam task under " + ", ".join(a.dirs))
-    runs.sort(key=lambda r: (r["version"], r["mode"], r["model"], r["harness"],
+    runs.sort(key=lambda r: (r["version"], r["images"], r["mode"], r["model"], r["harness"],
                              VENUES.index(r["venue"]) if r["venue"] in VENUES else 9, r["run"]))
     n = max(r["n_days"] for r in runs)
-    head = ["version", "mode", "model", "harness", "venue", "run"] + [f"d{k}" for k in range(1, n + 1)]
+    head = ["version", "images", "mode", "model", "harness", "venue", "run"] + [f"d{k}" for k in range(1, n + 1)]
     rows = []
     for r in runs:
         cells = []
         for k in range(1, n + 1):
             d = r["days"].get(k)
+            fb = (d or {}).get("camera_fallbacks") or 0
             cells.append("" if k > r["n_days"] else ".." if d is None else
-                         f'{d.get("done_rule", "?")}/{d.get("requests", "?")} ({d.get("npc_satisfaction", 0):.2f})')
-        rows.append([r["version"], r["mode"], r["model"], r["harness"], r["venue"], r["run"]] + cells)
-    print("每格：做成的件数/总件数（NPC 满意度 0~1）；`..` 是这一天还没有分数。\n")
+                         f'{d.get("done_rule", "?")}/{d.get("requests", "?")} ({d.get("npc_satisfaction", 0):.2f})' +
+                         (f" fb{int(fb)}" if fb else ""))
+        rows.append([r["version"], r["images"], r["mode"], r["model"], r["harness"], r["venue"], r["run"]] + cells)
+    print("每格：做成的件数/总件数（NPC 满意度 0~1）；`..` 是这一天还没有分数；`fb<N>`：这一天有 N 张彩色图是 MuJoCo 画的"
+          "（渲染容器挂了），不是正常条件下的成绩。"
+          "`images` 一列是这场考试用的镜像版本，v1.1 和 v2 的分数不能放在一起比。\n")
     print("| " + " | ".join(head) + " |")
     print("|" + "---|" * len(head))
     for row in rows:
@@ -71,13 +89,13 @@ def main():
     if a.csv:
         with open(a.csv, "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["version", "mode", "model", "harness", "venue", "run", "day", "done_rule", "requests", "reward",
-                        "npc_completion", "npc_satisfaction", "drops", "breaks"])
+            w.writerow(["version", "images", "mode", "model", "harness", "venue", "run", "day", "done_rule", "requests", "reward",
+                        "npc_completion", "npc_satisfaction", "drops", "breaks", "camera_fallbacks"])
             for r in runs:
                 for k, d in sorted(r["days"].items()):
-                    w.writerow([r["version"], r["mode"], r["model"], r["harness"], r["venue"], r["run"], k] +
+                    w.writerow([r["version"], r["images"], r["mode"], r["model"], r["harness"], r["venue"], r["run"], k] +
                                [d.get(x, "") for x in ("done_rule", "requests", "reward", "npc_completion",
-                                                       "npc_satisfaction", "drops", "breaks")])
+                                                       "npc_satisfaction", "drops", "breaks", "camera_fallbacks")])
 
 
 if __name__ == "__main__":
