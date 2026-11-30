@@ -5,10 +5,10 @@ One environment is one exam: one scene, several working days, packaged as a [Har
 | What | Where |
 |---|---|
 | The example | [examples/rdev3-mini-v2-1d-nav](examples/rdev3-mini-v2-1d-nav), in git |
-| The exams | `rde-envs-v2.tgz`, unpacked into this folder by `setup.sh`; not in git |
-| The images (`rde-world:v2`, `rde-render:v2`, `rde-agent:v2`) | `rde-images-v2.tar`, loaded by `setup.sh` |
+| The exams | `rde-envs-v3.tgz`, unpacked into this folder by `setup.sh`; not in git |
+| The images (`rde-world:v3`, `rde-render:v3`, `rde-agent:v3`) | `rde-images-v3.tar`, loaded by `setup.sh` |
 
-Packages and images belong together: the v2 packages run on the v2 images file.
+Packages and images belong together: the v3 packages run on the v3 images file.
 
 ## The packages
 
@@ -18,7 +18,7 @@ Packages and images belong together: the v2 packages run on the v2 images file.
 |---|---|
 | scene | `home` `office` `library` `hospital` `restaurant` `supermarket`, and `mini-v2` |
 | days | `10` for the exams (`1` for `mini-v2`). The same ten requests every day; things go back to their places overnight, the agent's own files and the people's memory stay |
-| mode | `nav`: the agent is given `go_to()`, `move_eef()` and `localize()`. `motors`: motors and sensors only |
+| mode | `nav`: the agent is given `go_to()`, `move_eef()` and `localize()`. `motors`: motors and sensors only. Neither has an object detector: the agent finds things with the robot's own cameras |
 | robot | none: the Galaxea R1 Pro, the robot of every exam. `vega1`, `g1`, `mobile_aloha`, `franka_mobile`: the same one-request exam on another robot |
 
 That makes 12 exams (six scenes, two modes). The other 5 packages are `mini-v2`, a one-request, one-day exam in the home scene (carry the iron-tablet bottle to the end of the dining table by the front door), in `nav` mode, once per robot. It is for a first try and for checking a machine or a model endpoint. Its scores do not count.

@@ -13,3 +13,4 @@ json.dump({k: v for k, v in r.items() if isinstance(v, (int, float)) and not isi
           open("/logs/verifier/reward.json", "w"))
 PY
 cat /logs/verifier/day.json
+rm -f /tests/key /logs/verifier/day.json     # nothing of the scoring stays where the examinee works tomorrow

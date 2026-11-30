@@ -4,7 +4,7 @@ Robot Daily Exam (RDE) is a benchmark for LLM agents that control a robot. An ag
 
 The first release will have six scenes with about ten sub-tasks each. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks.
 
-> **Status: pre-release.** The six scenes, their ten requests a day and the simulator images are fixed (v2). The images file and the exam packages are not on a public host yet.
+> **Status: pre-release.** The six scenes, their ten requests a day and the simulator images are fixed (v3). The images file and the exam packages are not on a public host yet.
 
 ## Running the exams
 
@@ -26,7 +26,7 @@ A model's full score is six runs, one per scene, ten days each. Every day is rep
 
 ## What an exam looks like
 
-The agent gets a container with Python and an HTTP interface to the robot's body: joint targets, gripper, base velocity, cameras. It writes its own code to see, drive and handle things. Nothing is teleported.
+The agent gets a container with Python and an HTTP interface to the robot's body: joint targets, gripper, base velocity, cameras. It gets what a real robot put into a real place would get and nothing more: no object detector, no names or positions of things, only "bumped" when it touches something. It writes its own code to see, drive and handle things. Nothing is teleported.
 
 A day at the home scene, where the robot keeps house for a young couple, starts like this:
 

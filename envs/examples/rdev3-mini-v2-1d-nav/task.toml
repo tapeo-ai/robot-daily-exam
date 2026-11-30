@@ -10,7 +10,7 @@ keywords = ["embodied", "robot", "multi-day", "self-improvement"]
 world = "world.yaml"
 memory = "keep"
 days = 1
-task_version = "ec580412c412"
+task_version = "655e4b69b3f5"
 render = "blender"
 
 [environment]
@@ -22,6 +22,10 @@ timeout_sec = 7800
 
 [verifier]
 timeout_sec = 300
+
+[[verifier.collect]]
+command = "sh /opt/rde/check/night.sh"
+timeout_sec = 60
 
 [[verifier.collect]]
 command = "python -m rde.worldd end-day"

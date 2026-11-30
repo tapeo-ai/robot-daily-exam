@@ -1,18 +1,19 @@
 services:
   main:                   # the examinee: its harness calls the model's API itself, as Harbor runs it (no gateway)
     environment:
-      RDE_DIRECT: "1"       # (the rde-agent:v2 image's claude / codex: use the endpoint Harbor was given)
+      RDE_DIRECT: "1"       # (the rde-agent:v3 image's claude / codex: use the endpoint Harbor was given)
       RDE_CODEX_NATIVE: ${RDE_CODEX_NATIVE:-}   # 1: Codex exactly as Harbor configures it (check/bin/codex)
     depends_on:
       world:
         condition: service_healthy
   world:
-    image: ${RDE_WORLD_IMAGE:-rde-world:v2}
+    image: ${RDE_WORLD_IMAGE:-rde-world:v3}
+    networks: [default, sim]
     depends_on:
       render:
         condition: service_healthy
     environment:
-      VERIFIER_KEY: "826770976b2a74519cbe116a9f6aa155"
+      VERIFIER_KEY: "71a8d483731e57543ce48127ffc182d5"
       # the NPC model (interface B): its URL and key go into this container only
       NPC_BACKEND: ${RDE_NPC_BACKEND:-openai}
       NPC_BASE_URL: ${RDE_NPC_BASE_URL:-}
@@ -51,9 +52,10 @@ services:
       retries: 720
       start_period: 30s
   render:                 # the robot's colour cameras, drawn (env_server/home/render/render_server.py; CPU)
-    image: ${RDE_RENDER_IMAGE:-rde-render:v2}
+    image: ${RDE_RENDER_IMAGE:-rde-render:v3}
     cpu_shares: 512         # (half the others' weight: its camera images and replay frames never crowd out the world)
     restart: on-failure     # killed (memory): back up, and the world waits for it (env_server/venue/cams.py)
+    networks: [sim]         # reachable from the world only, never from the examinee's container
     volumes:                # (the assets are in the image, at /drawn)
       - ./render/stage.json:/stage/stage.json:ro
     healthcheck:
@@ -65,3 +67,6 @@ services:
 volumes:
   rde-scene-cache:
     external: true
+networks:
+  sim:
+    internal: true

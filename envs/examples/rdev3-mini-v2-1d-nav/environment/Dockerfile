@@ -1,5 +1,5 @@
 # The examinee's container: the prebuilt rde-agent image (Python, Claude Code, Codex) plus this exam's factory files.
-ARG RDE_AGENT_IMAGE=rde-agent:v2
+ARG RDE_AGENT_IMAGE=rde-agent:v3
 FROM $RDE_AGENT_IMAGE
 COPY factory/ /opt/factory/
 # before the harness starts, one small call to the model in the harness's own API: a wrong address, key, model name

@@ -6,10 +6,12 @@ n_days: 1
 chore_s: 480
 budget:
   wall_s: 1800
-  images: 800
-  detects: 800
 mode: job
 job:
+  control_error:
+    nav_xy_m: 0.02
+    nav_yaw_deg: 1.0
+    eef_m: 0.008
   seed: 861
   days:
   - Mon
@@ -157,6 +159,8 @@ job:
     - q_night
   items:
     mug:
+      appearance: a small beige cup with a dark leaf pattern, a gold rim and a little
+        handle, with coffee in it
       word: coffee cup
       spawn:
         shape: cylinder
@@ -180,6 +184,7 @@ job:
       - counter
       real: Yuan's flowered china coffee cup, full
     bowl:
+      appearance: a small white porcelain bowl with ribbed sides
       spawn:
         shape: cylinder
         size:
@@ -201,6 +206,7 @@ job:
       real: 'Qing''s thin white porcelain bowl (real robot: count drops)'
       word: porcelain bowl
     jug:
+      appearance: a white china jug with pink roses on it
       word: water jug
       spawn:
         shape: cylinder
@@ -223,6 +229,7 @@ job:
       - dining
       real: a full china water jug with roses on it
     gum:
+      appearance: a pink box of gum
       spawn:
         shape: box
         size:
@@ -246,6 +253,7 @@ job:
       real: Yuan's pink six-pack of gum
       word: pack of gum
     lunchbox:
+      appearance: a light-blue lunch box with sports balls printed on it
       spawn:
         shape: box
         size:
@@ -268,6 +276,7 @@ job:
       real: Yuan's packed lunch box
       word: lunch box
     tea_box:
+      appearance: a green and white box of jasmine tea
       word: box of tea
       spawn:
         shape: box
@@ -290,6 +299,7 @@ job:
       - q_night
       real: Qing's green box of jasmine tea
     book:
+      appearance: a white paperback with a big orange title
       spawn:
         shape: box
         size:
@@ -315,6 +325,7 @@ job:
       real: Yuan's book, open on his desk (never to be moved)
       word: book
     tablets:
+      appearance: a white bottle with a dark blue label
       word: bottle of tablets
       spawn:
         shape: cylinder
@@ -335,6 +346,7 @@ job:
       real: Qing's bottle of iron tablets
       goes: []
     cocoa_tin:
+      appearance: a yellow tub of cocoa
       spawn:
         shape: cylinder
         size:
@@ -355,6 +367,7 @@ job:
       goes: []
       word: tin of cocoa
     snack:
+      appearance: a dark red tube of crisps
       word: tube of crisps
       spawn:
         shape: cylinder

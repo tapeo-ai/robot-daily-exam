@@ -6,8 +6,7 @@
     st = env.step(base=[0.3, 0, 0], ticks=20)     # drive forward 1 s; torso and arms hold their targets
     st = env.step(joints={"right_arm_joint4": -1.2}, grippers={"right": {"open": 0.08, "force": 40}}, ticks=10)
     o = env.observe(images=["head", "head_depth"])           # base64: colour JPEG; depth PNG, 16-bit millimetres
-    env.detect("head", "bottle")
-    env.localize()                                # {"x", "y", "yaw"} in the map frame (noisy)
+    env.localize()                                # {"x", "y", "yaw"} in the map frame (noisy; yaw in radians)
 
 Endpoints
 ---------
@@ -19,7 +18,8 @@ step(joints, grippers, base, ticks)
                                                    base: [vx, vy, wz] in the robot frame (m/s, rad/s), held for the
                                                    step; ticks of control_dt (0.05 s), at most 200
 observe(images)                 GET  /v1/observe?images=head,head_depth,wrist_right,wrist_left
-detect(camera, query)           POST /v1/detect
+                                                   also "room:<area>": the building's own fixed camera of an area,
+                                                   when it has them (info()["room_cameras"])
 localize()                      GET  /v1/localize
 chores()                        GET  /v1/chores
 chore_begin(id)                 POST /v1/chore/begin
@@ -28,8 +28,9 @@ clock()                         GET  /v1/clock     day, weekday, period, time, r
 wait()                          POST /v1/wait      let the time pass until the next request, or else until the period ends
 messages(since)                 GET  /v1/messages?since=<id>   what people said (requests, feedback, replies)
 tell(to, text)                  POST /v1/tell      talk to a person by name (or "all"): in person if they are
-                                                   near, otherwise through the app; -> their reply
-sounds(since)                   GET  /v1/sounds?since=<id>     what you heard, when, roughly where and bearing
+                                                   near, otherwise through the app; -> their reply (to "all": the
+                                                   nearest one's, named in "from")
+sounds(since)                   GET  /v1/sounds?since=<id>     what you heard and when
 
 Status codes: 400 bad request, 404 unknown chore, 409 budget exhausted / day over / chore state, 503 not ready.
 """
@@ -108,10 +109,7 @@ class Env:
             "grippers": grippers, "base": None if base is None else [float(x) for x in base], "ticks": int(ticks)})
 
     def observe(self, images=()) -> dict:
-        return self._call("GET", "/v1/observe?images=" + ",".join(images))
-
-    def detect(self, camera: str, query: str) -> dict:
-        return self._call("POST", "/v1/detect", {"camera": camera, "query": query})
+        return self._call("GET", "/v1/observe?images=" + urllib.parse.quote(",".join(images), safe=",:"))
 
     def localize(self) -> dict:
         return self._call("GET", "/v1/localize")
