@@ -18,9 +18,6 @@
 # Local files kept out of git
 /legacy/
 
-# Downloaded assets and task sets (they live on Hugging Face, not in git)
-/.cache/
-
 # Python
 __pycache__/
 *.pyc

@@ -69,7 +69,6 @@ Every day of every exam leaves a short replay video of the robot at work, drawn 
 | [envs/](envs/) | The exams as Harbor tasks. [envs/examples/](envs/examples/) holds a one-request exam; the full set is downloaded to `envs/robot-daily-exam/` by `setup.sh` and is not in git |
 | [runs/](runs/) | Where every run writes its results (not in git) |
 | [ASSETS.md](ASSETS.md) | Every third-party asset in the simulator images: source, license, changes |
-| [DESIGN.md](DESIGN.md) | The design document of 2026-11-16 (in Chinese), with a note on what the released exams do differently |
 | [website/](website/) | The project website ([tapeo-ai.github.io/robot-daily-exam](https://tapeo-ai.github.io/robot-daily-exam/)): introduction, leaderboard, 6-venue task & trajectory browser, 5-day multi-camera replays |
 
 ## Assets and license
