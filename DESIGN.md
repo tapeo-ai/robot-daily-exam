@@ -17,7 +17,7 @@
 | 每场至少跑 3 次、限制网络（7，提议） | 还没有实行 |
 | 四个容器，含转接层 `llm`（8） | 三个容器，没有 `llm`：考生框架直接调模型，任务包里不做接口格式转换。Claude Code 要 Anthropic 接口，Codex 要 OpenAI Responses 接口，NPC 用 chat completions |
 | 素材和镜像分开，素材放 Hugging Face（10） | 素材装在镜像里；三个镜像放在 GitHub 容器仓库（`ghcr.io/haochen2115/rde:1201-world`、`:1201-render`、`:1201-agent`），任务包是 Harbor Hub 上的数据集 `robot-daily-exam/robot-daily-exam@v1201` |
-| InteriorAgent 场景和 R1 Pro 碰撞模型的许可待核实（10） | 已核实，全部素材逐项列在 [ASSETS.md](ASSETS.md)。InteriorAgent 的使用条款只允许非商业的研究和教育用途，并且不允许再分发数据；R1 Pro 的碰撞模型来自 GalaxeaManipSim，Apache-2.0 |
+| InteriorAgent 场景和 R1 Pro 碰撞模型的许可待核实（10） | 已核实，全部素材逐项列在 [ASSETS.md](ASSETS.md)。InteriorAgent 的使用条款只允许非商业的研究和教育用途；R1 Pro 的碰撞模型来自 GalaxeaManipSim，Apache-2.0 |
 | 仓库结构（11） | 多了 `setup.sh`、`runs/` 和 `ASSETS.md`；`evals/` 里是运行说明和成绩表脚本 |
 
 ## 1. 一句话
