@@ -68,9 +68,22 @@ Every day of every exam leaves a short replay video of the robot at work, drawn 
 | [setup.sh](setup.sh) | Pulls the prebuilt images and downloads the exam packages |
 | [envs/](envs/) | The exams as Harbor tasks. [envs/examples/](envs/examples/) holds a one-request exam; the full set is downloaded to `envs/robot-daily-exam/` by `setup.sh` and is not in git |
 | [runs/](runs/) | Where every run writes its results (not in git) |
+| [ASSETS.md](ASSETS.md) | Every third-party asset in the simulator images: source, license, changes |
 | [DESIGN.md](DESIGN.md) | The design document of 2026-11-16 (in Chinese), with a note on what the released exams do differently |
 | [website/](website/) | The project website ([tapeo-ai.github.io/robot-daily-exam](https://tapeo-ai.github.io/robot-daily-exam/)): introduction, leaderboard, 6-venue task & trajectory browser, 5-day multi-camera replays |
 
-## License
+## Assets and license
 
-Not decided yet. Five of the six scenes are built on GRScenes assets, which are CC BY-NC-SA 4.0, so the dataset will be limited to non-commercial research. The licenses of two other assets are still being checked. Details are in [DESIGN.md](DESIGN.md), section 10.
+The scenes, robots, people and objects are third-party assets, all of them inside the simulator images. [ASSETS.md](ASSETS.md) lists every one with its source, its license and what we changed.
+
+| Assets | Source | License |
+|---|---|---|
+| Scenes: office, hospital, library, restaurant, supermarket | GRScenes | CC BY-NC-SA 4.0 |
+| Scene: home | InteriorAgent, `kujiale_0066` | InteriorAgent Terms of Use (non-commercial research and education) |
+| Robots | BEHAVIOR-1K robot assets and GalaxeaManipSim (R1 Pro), dexmate-urdf (Vega-1), MuJoCo Menagerie (G1, the ALOHA arms, the Panda), AMO (the G1's whole-body controller) | MIT, Apache-2.0, BSD-3-Clause |
+| People | Microsoft Rocketbox | MIT |
+| Objects, 85 | Google Scanned Objects, the YCB set, Poly Haven | CC BY 4.0, CC0 |
+
+Because of the scenes' licenses, the simulator images and everything rendered from them (camera images, replay videos, figures) are for non-commercial research and education only. Images and videos of the five GRScenes scenes are adaptations of GRScenes and are shared under CC BY-NC-SA 4.0.
+
+The license of this repository's own files (the documentation, the scripts, the exam definitions) is not decided yet.
