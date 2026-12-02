@@ -67,5 +67,3 @@ The world image also carries three robot-arm models that no exam uses: XLeRobot 
 | Non-commercial research only | GRScenes is CC BY-NC-SA 4.0 and InteriorAgent allows non-commercial research and education only. The simulator images, and every camera image, replay video or figure rendered from the scenes, may be used for non-commercial research and education only |
 | Share alike | Images and videos rendered from the five GRScenes scenes are adaptations of GRScenes: they may be shared under CC BY-NC-SA 4.0, with credit to GRScenes |
 | Credit | Publications that use the benchmark should cite GRScenes and InteriorAgent, and credit Google Scanned Objects, the YCB set, Microsoft Rocketbox and the robot models' authors as their licenses ask |
-
-If you hold rights in an asset listed here and have a concern about how it is used or distributed, please open an issue in this repository. We will act on it promptly.
