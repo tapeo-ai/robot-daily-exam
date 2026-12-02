@@ -115,11 +115,11 @@ class Env:
         return self._call("GET", "/v1/localize")
 
     def go_to(self, to, yaw_deg=None, keep_arms: bool = False) -> dict:
-        """(nav mode only) The base to a point or area of map.json, or [x, y] / [x, y, yaw_deg] on the map."""
+        """The base to a point or area of map.json, or [x, y] / [x, y, yaw_deg] on the map."""
         return self._call("POST", "/v1/go_to", {"to": to, "yaw_deg": yaw_deg, "keep_arms": bool(keep_arms)})
 
     def move_eef(self, xyz, side: str = "right", approach: str = "top", frame: str = "robot", speed=None) -> dict:
-        """(nav mode only) One hand's grasp centre to xyz (metres), fingers down ("top") or level ("front")."""
+        """One hand's grasp centre to xyz (metres), fingers down ("top") or level ("front")."""
         return self._call("POST", "/v1/move_eef", {"xyz": [float(v) for v in xyz], "side": side, "approach": approach,
                                                    "frame": frame, "speed": speed})
 

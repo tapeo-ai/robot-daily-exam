@@ -2,18 +2,22 @@
 
 Robot Daily Exam (RDE) is a benchmark for LLM agents that control a robot. An agent, meaning a model plus a harness such as Claude Code or Codex, works one day as the robot of a simulated place. Through the day the people there ask it for about ten things. The score is the share of those things that were actually done, checked on the state of the simulated world.
 
-The first release will have six scenes with about ten sub-tasks each. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks.
-
-> **Status: pre-release.** The six scenes, their ten requests a day and the simulator images are fixed (v3). The images file and the exam packages are not on a public host yet.
+The release has six scenes. An exam is ten days in one scene, with ten requests a day. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks: the exam packages are the dataset [`robot-daily-exam/robot-daily-exam@v1201`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam) on Harbor Hub, and the simulator is three prebuilt images on GitHub's container registry (`ghcr.io/haochen2115/rde:1201-world`, `:1201-render`, `:1201-agent`).
 
 ## Running the exams
 
 [evals/README.md](evals/README.md) (in Chinese) takes a machine from nothing to a score, step by step. In short:
 
 ```bash
-bash setup.sh                 # once: loads the prebuilt images, unpacks the exam packages (no network)
-harbor run -p envs/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <name> -y
+bash setup.sh                 # once: pulls the three images, downloads the 17 exam packages into envs/robot-daily-exam/
+harbor run -p envs/robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <name> -y
 python evals/leaderboard.py   # when the runs are done: one row per run, one cell per day
+```
+
+Harbor can also take an exam straight from the Hub, without the packages on disk:
+
+```bash
+harbor run -d robot-daily-exam/robot-daily-exam@v1201 -i robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <name> -y
 ```
 
 | You bring | In which API | How |
@@ -50,7 +54,7 @@ The ten sub-tasks of a day happen in one world. Things stay where the robot left
 | `restaurant` | Runner and busser in a hotpot restaurant |
 | `supermarket` | Shop-floor assistant |
 
-All scenes use one robot, a Galaxea R1 Pro: an omnidirectional base, a torso that bends and lifts, two 7-joint arms with parallel grippers, and head and wrist cameras. Physics runs in MuJoCo. The robot's colour cameras are rendered with Blender. No GPU is needed. A machine with 16 GB of memory runs four of the scenes; the hospital needs 20 GB and the supermarket 24 GB.
+All scenes use one robot, a Galaxea R1 Pro: an omnidirectional base, a torso that bends and lifts, two 7-joint arms with parallel grippers, and head and wrist cameras. Physics runs in MuJoCo. The robot's colour cameras are rendered with Blender. No GPU is needed. A machine with 16 GB of memory runs four of the scenes; the hospital needs 20 GB and the supermarket 32 GB.
 
 The engine can put other robots into the same world. The one-request exam `mini-v2` comes for four more: Dexmate Vega-1, Unitree G1 with Dex3 hands, Mobile ALOHA and Franka Mobile. The exams that count use the R1 Pro only.
 
@@ -61,8 +65,8 @@ Every day of every exam leaves a short replay video of the robot at work, drawn 
 | Path | What it holds |
 |---|---|
 | [evals/](evals/) | How to run the exams, step by step (in Chinese), and `leaderboard.py`, the table of all runs |
-| [setup.sh](setup.sh) | Loads the prebuilt images and unpacks the exam packages |
-| [envs/](envs/) | The exams as Harbor tasks. [envs/examples/](envs/examples/) holds a one-request exam; the full set is unpacked here by `setup.sh` and is not in git |
+| [setup.sh](setup.sh) | Pulls the prebuilt images and downloads the exam packages |
+| [envs/](envs/) | The exams as Harbor tasks. [envs/examples/](envs/examples/) holds a one-request exam; the full set is downloaded to `envs/robot-daily-exam/` by `setup.sh` and is not in git |
 | [runs/](runs/) | Where every run writes its results (not in git) |
 | [DESIGN.md](DESIGN.md) | The design document of 2026-11-16 (in Chinese), with a note on what the released exams do differently |
 | [website/](website/) | The project website ([tapeo-ai.github.io/robot-daily-exam](https://tapeo-ai.github.io/robot-daily-exam/)): introduction, leaderboard, 6-venue task & trajectory browser, 5-day multi-camera replays |

@@ -2,13 +2,13 @@
 
 这份文档只讲一件事：**在一台机器上，用你自己的模型地址和 key 跑考试，拿到分数。** 照着从上往下做就行。所有命令都在仓库根目录下执行。
 
-考试跑在三个预构建的镜像里，所有机器上是同一份文件。机器上不构建、不下载素材、不装模拟器。
+考试跑在三个预构建的镜像里，所有机器上用的是同一份。机器上不构建、不装模拟器。
 
 | 步骤 | 做什么 | 大约多久 |
 |---|---|---|
 | 1 | 装 Docker、uv、Harbor | 几分钟 |
-| 2 | 拿到仓库、镜像文件、任务包 | 看网速 |
-| 3 | `bash setup.sh` | 十几分钟到四十几分钟 |
+| 2 | 拿到仓库 | 很快 |
+| 3 | `bash setup.sh`：取镜像和任务包 | 看网速（镜像共下载约 12 GB） |
 | 4 | 跑一次真值自检（不需要任何模型） | 约 10 分钟 |
 | 5 | 设好两个模型接口 | 几分钟 |
 | 6 | 先跑单任务考试，再跑正式考试（都是一条 `harbor run`） | 单任务十几分钟到一小时；正式考试一天约 3 到 5 小时，共 10 天 |
@@ -36,49 +36,39 @@
 | uv | `curl -LsSf https://astral.sh/uv/install.sh \| sh`，或 `pip install uv` | `uv --version` |
 | Harbor 0.20.0 | `uv tool install harbor==0.20.0` | `harbor --version` 输出 0.20.0 |
 
-考试是在 Harbor 0.20.0 上验证的，请装这个版本。整个准备过程里需要联网的只有这一步。
+考试是在 Harbor 0.20.0 上验证的，请装这个版本。
 
-## 2. 拿到三样东西
-
-| 东西 | 大小 | 说明 |
-|---|---|---|
-| 这个仓库 | 很小 | `git clone` |
-| 镜像文件 `rde-images-v3.tar` | 21.1 GB | Docker 的镜像包。**不要解压** |
-| 任务包 `rde-envs-v3.tgz` | 不到 1 MB | 12 个正式考试和 5 个单任务考试的 Harbor 任务包，共 17 个 |
-
-镜像文件和任务包是配套的（都是 v3），要一起用。拿到后先核对：
+## 2. 拿到仓库
 
 ```bash
-sha256sum rde-images-v3.tar rde-envs-v3.tgz
-# b391531fabdd4062e097ea698b07b2ed055d99e7f4eb93fb876ce3b49de3548e  rde-images-v3.tar
-# eb102213a77a81dcdd784d2fca7dd1fa3597c3b6ca614d505bd5d60ce8335ace  rde-envs-v3.tgz
+git clone https://github.com/tapeo-ai/robot-daily-exam.git
+cd robot-daily-exam
 ```
-把这两个文件放进仓库目录最省事；放在别处也可以，下一步写路径。
+
+考试还要用到两样东西，都放在公开的地方，下一步的 `setup.sh` 会替你取：
+
+| 东西 | 在哪 | 大小 |
+|---|---|---|
+| 三个镜像 | GitHub 容器仓库：`ghcr.io/haochen2115/rde:1201-world`、`:1201-render`、`:1201-agent` | 下载约 12 GB，占盘约 21 GB |
+| 任务包 | Harbor Hub 上的数据集 `robot-daily-exam/robot-daily-exam@v1201`：12 个正式考试和 5 个单任务考试，共 17 个 | 不到 1 MB |
+
+镜像和任务包是配套的：每个任务包里写着它用的三个镜像。
 
 ## 3. 运行 setup.sh
 
-两个文件都在仓库目录里：
-
 ```bash
-cd robot-daily-exam
 bash setup.sh
 ```
 
-文件在别处：
-
-```bash
-bash setup.sh /路径/rde-images-v3.tar /路径/rde-envs-v3.tgz
-```
-
-它不联网，做两件事：把镜像文件加载进 Docker（等同于 `docker load`），把任务包解到 `envs/` 下。开头会检查第 1 步的三样东西在不在，缺哪样会直接说。已经做过的部分会跳过，所以可以重复运行。
+它做两件事：把三个镜像拉进这台机器的 Docker（等同于 `docker pull`），把任务包下载到 `envs/robot-daily-exam/`（等同于 `harbor download`）。开头会检查第 1 步的三样东西在不在，缺哪样会直接说。已经做过的部分会跳过，所以可以重复运行。
 
 | 你的情况 | 怎么做 |
 |---|---|
-| 已经自己 `docker load -i rde-images-v3.tar` 过了 | 照样运行 `bash setup.sh`，它发现镜像已在就不再加载 |
-| 不小心把镜像文件解压了 | 解压出来的东西用不上，删掉，用原来的 tar 文件 |
-| 用的是共享目录上别人准备好的那份仓库 | 任务包已经解在 `envs/` 里，**不用再解压**；镜像文件也在仓库目录里。你只需要在自己的机器上运行一次 `bash setup.sh`，把镜像加载进这台机器的 Docker（镜像装在每台机器自己的 Docker 里，没法共享）。之后大家的结果都写进同一个 `runs/` |
+| 这台机器拉 ghcr.io 很慢或拉不到 | 在能拉到的机器上把三个镜像导出成一个文件（`docker save -o rde-images-1201.tar` 后面跟三个镜像名），放进仓库目录，或者 `bash setup.sh /路径/rde-images-1201.tar`。有这个文件时 `setup.sh` 从文件加载，不联网。**不要解压**这个文件 |
+| 用的是共享目录上别人准备好的那份仓库 | 镜像文件 `rde-images-1201.tar` 和任务包 `envs/robot-daily-exam/` 都已经在里面，**不用再下载**。你只需要在自己的机器上运行一次 `bash setup.sh`，把镜像加载进这台机器的 Docker（镜像装在每台机器自己的 Docker 里，没法共享）。之后大家的结果都写进同一个 `runs/` |
+| 镜像放在别的仓库里，或者改了名字（比如内网的镜像站） | 跑考试时设 `RDE_WORLD_IMAGE`、`RDE_RENDER_IMAGE`、`RDE_AGENT_IMAGE` 三个环境变量 |
 
-成功时会列出三个镜像（`rde-world:v3`、`rde-render:v3`、`rde-agent:v3`）和 `envs/` 下任务包的个数（17 个：六个场所各两种模式共 12 个，加单任务考试的 5 个），最后打印 `done`。
+成功时会列出三个镜像和 `envs/robot-daily-exam/` 下任务包的个数（17 个：六个场所各两种模式共 12 个，加单任务考试的 5 个），最后打印 `done`。
 
 ## 4. 真值自检
 
@@ -196,12 +186,19 @@ harbor run -p envs/examples/rdev3-mini-v2-1d-nav -a claude-code -m <模型名> -
 | `rdev3-mini-v2-1d-nav-mobile_aloha` | Mobile ALOHA |
 | `rdev3-mini-v2-1d-nav-franka_mobile` | Franka Mobile |
 
-换机器人时接口不变（`step`、`observe`、`go_to`、`move_eef`…），区别写在 `kinematics.json` 和当天的任务说明里。真值机器人在五台上都是 1/1。
+另外四个任务包在 `envs/robot-daily-exam/` 下。换机器人时接口不变（`step`、`observe`、`go_to`、`move_eef`…），区别写在 `kinematics.json` 和当天的任务说明里。真值机器人在五台上都是 1/1。
 
 ### 正式考试
 
 ```bash
-harbor run -p envs/rdev3-home-10d-nav -a claude-code -m <模型名> -o runs --job-name <运行名> -y
+harbor run -p envs/robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <模型名> -o runs --job-name <运行名> -y
+```
+
+也可以不经过本地的任务包，让 Harbor 直接从 Harbor Hub 取（`-i` 后面写带前缀的全名）：
+
+```bash
+harbor run -d robot-daily-exam/robot-daily-exam@v1201 -i robot-daily-exam/rdev3-home-10d-nav \
+  -a claude-code -m <模型名> -o runs --job-name <运行名> -y
 ```
 
 任务包的名字是 `rdev3-<场所>-10d-<模式>`，共 12 个：
@@ -222,7 +219,7 @@ harbor run -p envs/rdev3-home-10d-nav -a claude-code -m <模型名> -o runs --jo
 
 ```bash
 for v in home office library hospital restaurant supermarket; do
-  harbor run -p envs/rdev3-$v-10d-nav -a claude-code -m <模型名> -o runs --job-name <你的名字>_${v}_nav_cc_<模型名> -y
+  harbor run -p envs/robot-daily-exam/rdev3-$v-10d-nav -a claude-code -m <模型名> -o runs --job-name <你的名字>_${v}_nav_cc_<模型名> -y
 done
 ```
 

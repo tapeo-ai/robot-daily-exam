@@ -4,7 +4,7 @@
 > 写明"提议"的是本文新提出、还没讨论过的做法；写明"待定"的是还没有结论的问题，汇总在第 14 节。
 > 怎么跑考试不在本文，见 [evals/README.md](evals/README.md)。
 
-**发布的版本（v3）实际做法和本文不同的地方。** 以这张表为准：
+**发布的版本实际做法和本文不同的地方。** 以这张表为准：
 
 | 本文的说法 | 发布版的实际做法 |
 |---|---|
@@ -16,7 +16,7 @@
 | 任何 Harbor 支持的 agent 都可以（7） | 验证过的是 Claude Code 和 Codex |
 | 每场至少跑 3 次、限制网络（7，提议） | 还没有实行 |
 | 四个容器，含转接层 `llm`（8） | 三个容器，没有 `llm`：考生框架直接调模型，任务包里不做接口格式转换。Claude Code 要 Anthropic 接口，Codex 要 OpenAI Responses 接口，NPC 用 chat completions |
-| 素材和镜像分开，素材放 Hugging Face（10） | 素材装在镜像里；三个镜像打成一个文件 `rde-images-v3.tar`，任务包是 `rde-envs-v3.tgz`，目前按文件分发 |
+| 素材和镜像分开，素材放 Hugging Face（10） | 素材装在镜像里；三个镜像放在 GitHub 容器仓库（`ghcr.io/haochen2115/rde:1201-world`、`:1201-render`、`:1201-agent`），任务包是 Harbor Hub 上的数据集 `robot-daily-exam/robot-daily-exam@v1201` |
 | 仓库结构（11） | 多了 `setup.sh` 和 `runs/`；`evals/` 里是运行说明和成绩表脚本 |
 
 ## 1. 一句话

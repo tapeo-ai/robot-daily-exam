@@ -10,7 +10,9 @@
 
 # The images file and the exam packages: downloaded, not in git (envs/examples/ is)
 /rde-images-*.tar
+/rde-images-*.tar.sha256
 /rde-envs-*.tgz
+/envs/robot-daily-exam/
 /envs/rdev3-*/
 
 # Local files kept out of git

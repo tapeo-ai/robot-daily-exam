@@ -1,14 +1,14 @@
 # Environments
 
-One environment is one exam: one scene, several working days, packaged as a [Harbor](https://github.com/laude-institute/harbor) task. A package is small (about 150 KB) and holds no scene assets and no simulator code: those are in the prebuilt images it names.
+One environment is one exam: one scene, several days, packaged as a [Harbor](https://github.com/laude-institute/harbor) task. A package is small (about 150 KB) and holds no scene assets and no simulator code: those are in the prebuilt images it names.
 
 | What | Where |
 |---|---|
 | The example | [examples/rdev3-mini-v2-1d-nav](examples/rdev3-mini-v2-1d-nav), in git |
-| The exams | `rde-envs-v3.tgz`, unpacked into this folder by `setup.sh`; not in git |
-| The images (`rde-world:v3`, `rde-render:v3`, `rde-agent:v3`) | `rde-images-v3.tar`, loaded by `setup.sh` |
+| The exams | The Harbor Hub dataset [`robot-daily-exam/robot-daily-exam@v1201`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam), downloaded into `robot-daily-exam/` in this folder by `setup.sh`; not in git |
+| The images | `ghcr.io/haochen2115/rde:1201-world`, `:1201-render`, `:1201-agent`, pulled by `setup.sh` |
 
-Packages and images belong together: the v3 packages run on the v3 images file.
+Packages and images belong together: a package names the three images it runs on.
 
 ## The packages
 
@@ -40,7 +40,7 @@ The robot API is the same on every robot. What differs (joint names, gripper ran
   task.toml                 Harbor metadata: name, days, time limits, task version, one [[steps]] entry per day
   instruction.md            what the agent is told on day 1
   environment/
-    Dockerfile              the agent's container (main): the rde-agent image plus this exam's files
+    Dockerfile              the agent's container (main): the agent image plus this exam's files
     docker-compose.yaml     the other containers: world, render (merged onto Harbor's own compose file)
     factory/                what the robot starts with: client.py (the robot API; in nav mode it also has go_to,
                             move_eef and localize); TASK_d<k>.md is the instruction for day k
@@ -49,7 +49,6 @@ The robot API is the same on every robot. What differs (joint names, gripper ran
     world/world.yaml        the scene's configuration: people, items, requests, hidden rules, scoring.
                             Mounted into the world container only. The agent never sees it
     render/stage.json       what the render container loads: scene, robot, people, items
-  KIT                       the mode, as the engine names it
   steps/d<k>/               one step per day
     solution/solve.sh       the ground-truth robot's entry (harbor -a oracle)
     instruction.md          the instruction for day k
