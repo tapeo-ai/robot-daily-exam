@@ -86,4 +86,4 @@ The scenes, robots, people and objects are third-party assets, all of them insid
 
 Because of the scenes' licenses, the simulator images and everything rendered from them (camera images, replay videos, figures) are for non-commercial research and education only. Images and videos of the five GRScenes scenes are adaptations of GRScenes and are shared under CC BY-NC-SA 4.0.
 
-The license of this repository's own files (the documentation, the scripts, the exam definitions) is not decided yet.
+This repository's own files (the documentation, the scripts, the exam definitions) are released under the [MIT License](LICENSE). The third-party assets keep the licenses listed above.
