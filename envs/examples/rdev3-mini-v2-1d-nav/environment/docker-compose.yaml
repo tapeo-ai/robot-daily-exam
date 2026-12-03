@@ -7,13 +7,13 @@ services:
       world:
         condition: service_healthy
   world:
-    image: ${RDE_WORLD_IMAGE:-ghcr.io/haochen2115/rde:1203-world}
+    image: ${RDE_WORLD_IMAGE:-ghcr.io/haochen2115/rde:1204-world}
     networks: [default, sim]
     depends_on:
       render:
         condition: service_healthy
     environment:
-      VERIFIER_KEY: "18dc88a2a52e3556c4e271e1298cb453"
+      VERIFIER_KEY: "89f47c96337f7dfc2885db724f3b89da"
       # the NPC model (interface B): its URL and key go into this container only
       NPC_BACKEND: ${RDE_NPC_BACKEND:-openai}
       NPC_BASE_URL: ${RDE_NPC_BASE_URL:-}
@@ -52,7 +52,7 @@ services:
       retries: 720
       start_period: 30s
   render:                 # the robot's colour cameras, drawn (env_server/home/render/render_server.py; CPU)
-    image: ${RDE_RENDER_IMAGE:-ghcr.io/haochen2115/rde:1203-render}
+    image: ${RDE_RENDER_IMAGE:-ghcr.io/haochen2115/rde:1204-render}
     cpu_shares: 512         # (half the others' weight: its camera images and replay frames never crowd out the world)
     restart: on-failure     # killed (memory): back up, and the world waits for it (env_server/venue/cams.py)
     networks: [sim]         # reachable from the world only, never from the examinee's container
