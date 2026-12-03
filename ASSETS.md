@@ -1,6 +1,6 @@
 # Third-party assets
 
-The scenes, robots, people and objects of Robot Daily Exam come from the sources below. All of them are inside the simulator images (`ghcr.io/haochen2115/rde:1203-world` and `:1203-render`). The exam packages and this repository contain none of them. Every asset keeps the license of its source; the licenses and what they mean for using the benchmark are summarised at the end.
+The scenes, robots, people and objects of Robot Daily Exam come from the sources below. All of them are inside the simulator images (`ghcr.io/haochen2115/rde:1204-world` and `:1204-render`). The exam packages and this repository contain none of them. Every asset keeps the license of its source; the licenses and what they mean for using the benchmark are summarised at the end.
 
 ## Scenes
 
@@ -53,10 +53,10 @@ The 85 things a robot can be asked to handle are scanned or modelled real object
 
 | Software | Where | License |
 |---|---|---|
-| [MuJoCo](https://github.com/google-deepmind/mujoco) 3.5.0 | `1203-world`: physics | Apache-2.0 |
-| [Blender](https://www.blender.org/) 5.2.2 LTS | `1203-render`: the robot's colour cameras and the replay videos | GNU GPL, version 3 or later |
-| [Codex CLI](https://github.com/openai/codex) 0.170.0 | `1203-agent`: one of the two harnesses | Apache-2.0 |
-| [Claude Code](https://github.com/anthropics/claude-code) 2.1.328 | `1203-agent`: the other harness | Proprietary; its use is subject to Anthropic's terms |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) 3.5.0 | `1204-world`: physics | Apache-2.0 |
+| [Blender](https://www.blender.org/) 5.2.2 LTS | `1204-render`: the robot's colour cameras and the replay videos | GNU GPL, version 3 or later |
+| [Codex CLI](https://github.com/openai/codex) 0.170.0 | `1204-agent`: one of the two harnesses | Apache-2.0 |
+| [Claude Code](https://github.com/anthropics/claude-code) 2.1.328 | `1204-agent`: the other harness | Proprietary; its use is subject to Anthropic's terms |
 
 The lettering of this repository's banner is drawn from the [Outfit](https://github.com/Outfitio/Outfit-Fonts) typeface (SIL Open Font License 1.1).
 

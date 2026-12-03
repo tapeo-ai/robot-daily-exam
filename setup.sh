@@ -2,19 +2,19 @@
 # Robot Daily Exam: prepare this machine once (Linux x64).
 # Install first, yourself: Docker (with the compose plugin), uv, and Harbor 0.20.0 (uv tool install harbor==0.20.0).
 #
-#   bash setup.sh [<rde-images-1203.tar>]
+#   bash setup.sh [<rde-images-1204.tar>]
 #
 # It makes two things ready and leaves alone what is already there, so it is safe to run again.
-#   The three prebuilt images: pulled from ghcr.io. When the file rde-images-1203.tar is in this folder (or is named
+#   The three prebuilt images: pulled from ghcr.io. When the file rde-images-1204.tar is in this folder (or is named
 #     on the command line), they are loaded from it instead, with no network. They are the same bytes on every
-#     machine: rde:1203-world (the venue, the people, the judge, every asset), rde:1203-render (Blender: the robot's
-#     colour cameras and the day's replay video), rde:1203-agent (the examinee's container with Claude Code and Codex).
+#     machine: rde:1204-world (the venue, the people, the judge, every asset), rde:1204-render (Blender: the robot's
+#     colour cameras and the day's replay video), rde:1204-agent (the examinee's container with Claude Code and Codex).
 #   The 17 exam packages: downloaded from Harbor Hub into envs/robot-daily-exam/.
 set -euo pipefail
 cd "$(dirname "$0")"
 export PATH=$PATH:$HOME/.local/bin
 say() { echo "[setup] $*"; }
-REPO=ghcr.io/haochen2115/rde; REL=1203; DATASET=robot-daily-exam/robot-daily-exam@v$REL
+REPO=ghcr.io/haochen2115/rde; REL=1204; DATASET=robot-daily-exam/robot-daily-exam@v$REL
 IMAGES="$REPO:$REL-world $REPO:$REL-render $REPO:$REL-agent"
 have() { for i in $IMAGES; do docker image inspect "$i" > /dev/null 2>&1 || return 1; done; }
 docker info > /dev/null 2>&1 || { echo "Docker is not reachable (is the daemon running? is DOCKER_HOST right?)" >&2; exit 1; }

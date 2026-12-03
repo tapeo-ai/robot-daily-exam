@@ -5,8 +5,8 @@ One environment is one exam: one scene, several days, packaged as a [Harbor](htt
 | What | Where |
 |---|---|
 | The example | [examples/rdev3-mini-v2-1d-nav](examples/rdev3-mini-v2-1d-nav), in git |
-| The exams | The Harbor Hub dataset [`robot-daily-exam/robot-daily-exam@v1203`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam), downloaded into `robot-daily-exam/` in this folder by `setup.sh`; not in git |
-| The images | `ghcr.io/haochen2115/rde:1203-world`, `:1203-render`, `:1203-agent`, pulled by `setup.sh` |
+| The exams | The Harbor Hub dataset [`robot-daily-exam/robot-daily-exam@v1204`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam), downloaded into `robot-daily-exam/` in this folder by `setup.sh`; not in git |
+| The images | `ghcr.io/haochen2115/rde:1204-world`, `:1204-render`, `:1204-agent`, pulled by `setup.sh` |
 
 Packages and images belong together: a package names the three images it runs on.
 
