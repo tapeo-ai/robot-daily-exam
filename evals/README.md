@@ -49,8 +49,8 @@ cd robot-daily-exam
 
 | 东西 | 在哪 | 大小 |
 |---|---|---|
-| 三个镜像 | GitHub 容器仓库：`ghcr.io/haochen2115/rde:1201-world`、`:1201-render`、`:1201-agent` | 下载约 12 GB，占盘约 21 GB |
-| 任务包 | Harbor Hub 上的数据集 `robot-daily-exam/robot-daily-exam@v1201`：12 个正式考试和 5 个单任务考试，共 17 个 | 不到 1 MB |
+| 三个镜像 | GitHub 容器仓库：`ghcr.io/haochen2115/rde:1203-world`、`:1203-render`、`:1203-agent` | 下载约 12 GB，占盘约 21 GB |
+| 任务包 | Harbor Hub 上的数据集 `robot-daily-exam/robot-daily-exam@v1203`：12 个正式考试和 5 个单任务考试，共 17 个 | 不到 1 MB |
 
 镜像和任务包是配套的：每个任务包里写着它用的三个镜像。
 
@@ -64,8 +64,8 @@ bash setup.sh
 
 | 你的情况 | 怎么做 |
 |---|---|
-| 这台机器拉 ghcr.io 很慢或拉不到 | 在能拉到的机器上把三个镜像导出成一个文件（`docker save -o rde-images-1201.tar` 后面跟三个镜像名），放进仓库目录，或者 `bash setup.sh /路径/rde-images-1201.tar`。有这个文件时 `setup.sh` 从文件加载，不联网。**不要解压**这个文件 |
-| 用的是共享目录上别人准备好的那份仓库 | 镜像文件 `rde-images-1201.tar` 和任务包 `envs/robot-daily-exam/` 都已经在里面，**不用再下载**。你只需要在自己的机器上运行一次 `bash setup.sh`，把镜像加载进这台机器的 Docker（镜像装在每台机器自己的 Docker 里，没法共享）。之后大家的结果都写进同一个 `runs/` |
+| 这台机器拉 ghcr.io 很慢或拉不到 | 在能拉到的机器上把三个镜像导出成一个文件（`docker save -o rde-images-1203.tar` 后面跟三个镜像名），放进仓库目录，或者 `bash setup.sh /路径/rde-images-1203.tar`。有这个文件时 `setup.sh` 从文件加载，不联网。**不要解压**这个文件 |
+| 用的是共享目录上别人准备好的那份仓库 | 镜像文件 `rde-images-1203.tar` 和任务包 `envs/robot-daily-exam/` 都已经在里面，**不用再下载**。你只需要在自己的机器上运行一次 `bash setup.sh`，把镜像加载进这台机器的 Docker（镜像装在每台机器自己的 Docker 里，没法共享）。之后大家的结果都写进同一个 `runs/` |
 | 镜像放在别的仓库里，或者改了名字（比如内网的镜像站） | 跑考试时设 `RDE_WORLD_IMAGE`、`RDE_RENDER_IMAGE`、`RDE_AGENT_IMAGE` 三个环境变量 |
 
 成功时会列出三个镜像和 `envs/robot-daily-exam/` 下任务包的个数（17 个：六个场所各两种模式共 12 个，加单任务考试的 5 个），最后打印 `done`。
@@ -197,7 +197,7 @@ harbor run -p envs/robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <模型
 也可以不经过本地的任务包，让 Harbor 直接从 Harbor Hub 取（`-i` 后面写带前缀的全名）：
 
 ```bash
-harbor run -d robot-daily-exam/robot-daily-exam@v1201 -i robot-daily-exam/rdev3-home-10d-nav \
+harbor run -d robot-daily-exam/robot-daily-exam@v1203 -i robot-daily-exam/rdev3-home-10d-nav \
   -a claude-code -m <模型名> -o runs --job-name <运行名> -y
 ```
 

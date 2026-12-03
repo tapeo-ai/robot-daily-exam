@@ -1,6 +1,6 @@
 # Third-party assets
 
-The scenes, robots, people and objects of Robot Daily Exam come from the sources below. All of them are inside the simulator images (`ghcr.io/haochen2115/rde:1201-world` and `:1201-render`). The exam packages and this repository contain none of them. Every asset keeps the license of its source; the licenses and what they mean for using the benchmark are summarised at the end.
+The scenes, robots, people and objects of Robot Daily Exam come from the sources below. All of them are inside the simulator images (`ghcr.io/haochen2115/rde:1203-world` and `:1203-render`). The exam packages and this repository contain none of them. Every asset keeps the license of its source; the licenses and what they mean for using the benchmark are summarised at the end.
 
 ## Scenes
 
@@ -53,10 +53,10 @@ The 85 things a robot can be asked to handle are scanned or modelled real object
 
 | Software | Where | License |
 |---|---|---|
-| [MuJoCo](https://github.com/google-deepmind/mujoco) 3.5.0 | `1201-world`: physics | Apache-2.0 |
-| [Blender](https://www.blender.org/) 5.2.2 LTS | `1201-render`: the robot's colour cameras and the replay videos | GNU GPL, version 3 or later |
-| [Codex CLI](https://github.com/openai/codex) 0.170.0 | `1201-agent`: one of the two harnesses | Apache-2.0 |
-| [Claude Code](https://github.com/anthropics/claude-code) 2.1.328 | `1201-agent`: the other harness | Proprietary; its use is subject to Anthropic's terms |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) 3.5.0 | `1203-world`: physics | Apache-2.0 |
+| [Blender](https://www.blender.org/) 5.2.2 LTS | `1203-render`: the robot's colour cameras and the replay videos | GNU GPL, version 3 or later |
+| [Codex CLI](https://github.com/openai/codex) 0.170.0 | `1203-agent`: one of the two harnesses | Apache-2.0 |
+| [Claude Code](https://github.com/anthropics/claude-code) 2.1.328 | `1203-agent`: the other harness | Proprietary; its use is subject to Anthropic's terms |
 
 The world image also carries three robot-arm models that no exam uses: XLeRobot (Apache-2.0) and, from MuJoCo Menagerie, `trossen_wx250s` (BSD-3-Clause) and `trs_so_arm100` (Apache-2.0).
 

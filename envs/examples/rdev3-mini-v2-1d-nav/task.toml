@@ -10,7 +10,7 @@ keywords = ["embodied", "robot", "multi-day", "self-improvement"]
 world = "world.yaml"
 memory = "keep"
 days = 1
-task_version = "576f7adf46f4"
+task_version = "7551d888e5d0"
 render = "blender"
 
 [environment]

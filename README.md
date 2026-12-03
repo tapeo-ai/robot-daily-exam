@@ -2,7 +2,7 @@
 
 Robot Daily Exam (RDE) is a benchmark for LLM agents that control a robot. An agent, meaning a model plus a harness such as Claude Code or Codex, works one day as the robot of a simulated place. Through the day the people there ask it for about ten things. The score is the share of those things that were actually done, checked on the state of the simulated world.
 
-The release has six scenes. An exam is ten days in one scene, with ten requests a day. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks: the exam packages are the dataset [`robot-daily-exam/robot-daily-exam@v1201`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam) on Harbor Hub, and the simulator is three prebuilt images on GitHub's container registry (`ghcr.io/haochen2115/rde:1201-world`, `:1201-render`, `:1201-agent`).
+The release has six scenes. An exam is ten days in one scene, with ten requests a day. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks: the exam packages are the dataset [`robot-daily-exam/robot-daily-exam@v1203`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam) on Harbor Hub, and the simulator is three prebuilt images on GitHub's container registry (`ghcr.io/haochen2115/rde:1203-world`, `:1203-render`, `:1203-agent`).
 
 ## Running the exams
 
@@ -17,7 +17,7 @@ python evals/leaderboard.py   # when the runs are done: one row per run, one cel
 Harbor can also take an exam straight from the Hub, without the packages on disk:
 
 ```bash
-harbor run -d robot-daily-exam/robot-daily-exam@v1201 -i robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <name> -y
+harbor run -d robot-daily-exam/robot-daily-exam@v1203 -i robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <name> -y
 ```
 
 | You bring | In which API | How |

@@ -552,10 +552,10 @@ job:
       - 2.0
       - 4.3
       at:
-      - 1.6
-      - 5.3
+      - 2.2
+      - 5.55
       - 0.0
-      yaw: -90
+      yaw: 90
       pose: sit
       room: living room
     study:
