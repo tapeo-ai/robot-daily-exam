@@ -58,6 +58,8 @@ The 85 things a robot can be asked to handle are scanned or modelled real object
 | [Codex CLI](https://github.com/openai/codex) 0.170.0 | `1203-agent`: one of the two harnesses | Apache-2.0 |
 | [Claude Code](https://github.com/anthropics/claude-code) 2.1.328 | `1203-agent`: the other harness | Proprietary; its use is subject to Anthropic's terms |
 
+The lettering of this repository's banner is drawn from the [Outfit](https://github.com/Outfitio/Outfit-Fonts) typeface (SIL Open Font License 1.1).
+
 The world image also carries three robot-arm models that no exam uses: XLeRobot (Apache-2.0) and, from MuJoCo Menagerie, `trossen_wx250s` (BSD-3-Clause) and `trs_so_arm100` (Apache-2.0).
 
 ## What the licenses mean for use
