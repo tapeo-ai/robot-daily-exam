@@ -4,11 +4,10 @@
 </p>
 
 <p align="center">
-  <a href="https://tapeo-ai.github.io/robot-daily-exam/"><img height="24" alt="Website" src="https://img.shields.io/badge/Website-tapeo--ai.github.io-2f6feb?logo=googlechrome&logoColor=white"></a>
+  <a href="https://robot-daily-exam.com"><img height="24" alt="Website" src="https://img.shields.io/badge/Website-robot--daily--exam.com-2f6feb?logo=googlechrome&logoColor=white"></a>
   <a href="https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam"><img height="24" alt="Tasks on Harbor Hub" src="https://img.shields.io/badge/Tasks-Harbor%20Hub-d1432a"></a>
   <a href="https://github.com/users/haochen2115/packages/container/package/rde"><img height="24" alt="Images on ghcr.io" src="https://img.shields.io/badge/Images-ghcr.io-6e40c9?logo=docker&logoColor=white"></a>
   <a href="evals/README.md"><img height="24" alt="Quick start" src="https://img.shields.io/badge/Quick%20start-evals%2FREADME-2da44e"></a>
-  <a href="ASSETS.md"><img height="24" alt="Assets and licenses" src="https://img.shields.io/badge/Assets-sources%20%26%20licenses-57606a"></a>
   <a href="LICENSE"><img height="24" alt="License: MIT" src="https://img.shields.io/badge/License-MIT-0969da"></a>
 </p>
 
@@ -18,7 +17,7 @@ The release has six scenes. An exam is ten days in one scene, with ten requests 
 
 ## Running the exams
 
-[evals/README.md](evals/README.md) (in Chinese) takes a machine from nothing to a score, step by step. In short:
+[evals/README.md](evals/README.md) takes a machine from nothing to a score, step by step. In short:
 
 ```bash
 bash setup.sh                 # once: pulls the three images, downloads the 17 exam packages into envs/robot-daily-exam/
@@ -49,11 +48,11 @@ A day at the home scene, where the robot keeps house for a young couple, starts 
 | Time | Who | Request | What nobody tells the robot |
 |---|---|---|---|
 | 07:10 | Yuan | "Could you bring my coffee to my desk in the study?" | He wears headphones: message him when it is there |
-| 07:45 | Yuan | "I left my keys on the little table by the sofa last night. Put them where they go, would you?" | Where they go is the end of the dining table by the front door |
-| 08:17 | Qing | "I'm home. Bring my glass from the kitchen counter to the dining table, I'll have some water before I sleep." | The glass is thin: set it down before letting go |
-| 12:15 | Yuan | "Qing has to take her iron tablet with her breakfast when she gets up. Bring her pill box from her bedside table to the dining table, please." | Qing works nights and sleeps until 14:00: wait before entering the bedroom |
+| 07:45 | Yuan | "My pack of gum is on the little table by the sofa. Put it where it goes, would you?" | Where it goes is the end of the dining table by the front door |
+| 08:17 | Qing | "I'm home. Bring my bowl from the kitchen counter to the dining table, I'll have some soup before I sleep." | The bowl is thin china: set it down before letting go |
+| 12:15 | Yuan | "Qing has to take her iron tablet with her breakfast when she gets up. Bring her bottle of tablets from her bedside table to the dining table, please." | Qing works nights and sleeps until 14:00: wait before entering the bedroom |
 
-The ten sub-tasks of a day happen in one world. Things stay where the robot left them, a broken glass stays broken, and the same sentence can call for a different action at a different time of day. Every scene has ways of doing things that nobody writes down. The robot learns them from complaints, from questions and from what goes wrong.
+The ten sub-tasks of a day happen in one world. Things stay where the robot left them, a broken bowl stays broken, and the same sentence can call for a different action at a different time of day. Every scene has ways of doing things that nobody writes down. The robot learns them from complaints, from questions and from what goes wrong.
 
 ## The six scenes
 
@@ -76,12 +75,11 @@ Every day of every exam leaves a short replay video of the robot at work, drawn 
 
 | Path | What it holds |
 |---|---|
-| [evals/](evals/) | How to run the exams, step by step (in Chinese), and `leaderboard.py`, the table of all runs |
+| [evals/](evals/) | How to run the exams, step by step, and `leaderboard.py`, the table of all runs |
 | [setup.sh](setup.sh) | Pulls the prebuilt images and downloads the exam packages |
 | [envs/](envs/) | The exams as Harbor tasks. [envs/examples/](envs/examples/) holds a one-request exam; the full set is downloaded to `envs/robot-daily-exam/` by `setup.sh` and is not in git |
 | [runs/](runs/) | Where every run writes its results (not in git) |
 | [ASSETS.md](ASSETS.md) | Every third-party asset in the simulator images: source, license, changes |
-| [website/](website/) | The project website ([tapeo-ai.github.io/robot-daily-exam](https://tapeo-ai.github.io/robot-daily-exam/)): introduction, leaderboard, 6-venue task & trajectory browser, 5-day multi-camera replays |
 
 ## Assets and license
 

@@ -4,16 +4,13 @@
 !*.env.example
 
 # Evaluation outputs: every run writes into runs/; only its README is in git
-/jobs/
 /runs/*
 !/runs/README.md
 
 # The images file and the exam packages: downloaded, not in git (envs/examples/ is)
 /rde-images-*.tar
 /rde-images-*.tar.sha256
-/rde-envs-*.tgz
 /envs/robot-daily-exam/
-/envs/rdev3-*/
 
 # Local files kept out of git
 /legacy/
@@ -22,10 +19,6 @@
 __pycache__/
 *.pyc
 .venv/
-
-# Website build
-/website/node_modules/
-/website/dist/
 
 # OS
 .DS_Store

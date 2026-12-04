@@ -1,147 +1,147 @@
-# 评测：快速开始
+# Quick start
 
-这份文档只讲一件事：**在一台机器上，用你自己的模型地址和 key 跑考试，拿到分数。** 照着从上往下做就行。所有命令都在仓库根目录下执行。
+This guide does one thing: it takes one machine, your own model endpoint and key, and gets you a score. Follow it from top to bottom. Every command is run from the root of the repository.
 
-考试跑在三个预构建的镜像里，所有机器上用的是同一份。机器上不构建、不装模拟器。
+The exams run in three prebuilt images, the same on every machine. Nothing is built on your machine and no simulator is installed.
 
-| 步骤 | 做什么 | 大约多久 |
+| Step | What you do | How long |
 |---|---|---|
-| 1 | 装 Docker、uv、Harbor | 几分钟 |
-| 2 | 拿到仓库 | 很快 |
-| 3 | `bash setup.sh`：取镜像和任务包 | 看网速（镜像共下载约 12 GB） |
-| 4 | 跑一次真值自检（不需要任何模型） | 约 10 分钟 |
-| 5 | 设好两个模型接口 | 几分钟 |
-| 6 | 先跑单任务考试，再跑正式考试（都是一条 `harbor run`） | 单任务十几分钟到一小时；正式考试一天约 3 到 5 小时，共 10 天 |
-| 7 | 全部跑完后，`python evals/leaderboard.py` 出成绩表 | 几秒 |
+| 1 | Install Docker, uv and Harbor | A few minutes |
+| 2 | Get the repository | Seconds |
+| 3 | `bash setup.sh`: fetch the images and the exam packages | Depends on your network (about 12 GB of images) |
+| 4 | Run the ground-truth check (no model needed) | About 10 minutes |
+| 5 | Set the two model endpoints | A few minutes |
+| 6 | Run the one-request exam, then the exams (one `harbor run` each) | One-request exam: ten minutes to an hour. An exam: 3 to 5 hours a day, for 10 days |
+| 7 | When everything has finished, `python evals/leaderboard.py` prints the table | Seconds |
 
-## 1. 装三样东西
+## 1. Install three things
 
-一台 Linux x64 的机器，不需要 GPU。最低 8 核、16 GB 内存，一次跑 1 场；推荐 16 核、32 GB。Docker 存镜像的盘要有 45 GB 以上的空闲。
+You need a Linux x64 machine. No GPU is needed. The minimum is 8 cores and 16 GB of memory, which runs one exam at a time; 16 cores and 32 GB are recommended. The disk where Docker keeps its images needs 45 GB free.
 
-内存按场所看（一场考试整机需要的内存，主要花在渲染容器上）：
+Memory depends on the scene. The figures are for the whole machine during one exam; most of it goes to the render container.
 
-| 场所 | 整机内存至少 | 渲染容器峰值 |
+| Scene | Machine memory, at least | Peak of the render container |
 |---|---|---|
-| `home` `office` `library` `restaurant`，以及 `mini-v2` | 16 GB | 不到 10 GB |
-| `hospital` | 20 GB | 约 10.3 GB |
-| `supermarket` | 32 GB | 约 16.8 GB |
+| `home`, `office`, `library`, `restaurant`, and `mini-v2` | 16 GB | Under 10 GB |
+| `hospital` | 20 GB | About 10.3 GB |
+| `supermarket` | 32 GB | About 16.8 GB |
 
-内存不够时渲染容器会被系统杀掉（Docker 显示退出码 137）。它会自动重启，这期间画不出来的彩色图退回 MuJoCo 的简单画法，并记进当天成绩的 `camera_fallbacks`；这个数不为 0 的那一天不算正常条件下的成绩。所以 16 GB 的机器不要跑医院和超市；32 GB 的机器跑超市时，不要同时再跑别的。
+When memory runs out, the system kills the render container (Docker reports exit code 137). It restarts by itself. Colour images that cannot be drawn in the meantime fall back to MuJoCo's plain rendering and are counted in that day's `camera_fallbacks`. A day whose count is not 0 was not run under normal conditions. So do not run the hospital or the supermarket on a 16 GB machine, and run nothing else beside the supermarket on a 32 GB machine.
 
-运行目录里可能留有考生自己的模型密钥（模型自己打印环境变量时，会进到 Harbor 的考生日志）。把运行目录发给别人之前，先把里面的密钥替换掉：`bash evals/redact_runs.sh runs/<运行名>`。
+A run directory can contain the agent's own model key: a model that prints its environment variables leaves the key in Harbor's agent logs. Before you give a run directory to anyone, replace the keys in it: `bash evals/redact_runs.sh runs/<job name>`.
 
-| 要装的 | 怎么装 | 装好后这样确认 |
+| Install | How | Check |
 |---|---|---|
-| Docker（带 compose 插件） | 按 Docker 官方文档装 Docker Engine | `docker info` 和 `docker compose version` 都能输出 |
-| uv | `curl -LsSf https://astral.sh/uv/install.sh \| sh`，或 `pip install uv` | `uv --version` |
-| Harbor 0.20.0 | `uv tool install harbor==0.20.0` | `harbor --version` 输出 0.20.0 |
+| Docker, with the compose plugin | Install Docker Engine as the Docker documentation describes | `docker info` and `docker compose version` both print |
+| uv | `curl -LsSf https://astral.sh/uv/install.sh \| sh`, or `pip install uv` | `uv --version` |
+| Harbor 0.20.0 | `uv tool install harbor==0.20.0` | `harbor --version` prints 0.20.0 |
 
-考试是在 Harbor 0.20.0 上验证的，请装这个版本。
+The exams were verified with Harbor 0.20.0. Please install that version.
 
-## 2. 拿到仓库
+## 2. Get the repository
 
 ```bash
 git clone https://github.com/tapeo-ai/robot-daily-exam.git
 cd robot-daily-exam
 ```
 
-考试还要用到两样东西，都放在公开的地方，下一步的 `setup.sh` 会替你取：
+The exams need two more things. Both are public, and `setup.sh` fetches them in the next step.
 
-| 东西 | 在哪 | 大小 |
+| What | Where | Size |
 |---|---|---|
-| 三个镜像 | GitHub 容器仓库：`ghcr.io/haochen2115/rde:1204-world`、`:1204-render`、`:1204-agent` | 下载约 12 GB，占盘约 21 GB |
-| 任务包 | Harbor Hub 上的数据集 `robot-daily-exam/robot-daily-exam@v1204`：12 个正式考试和 5 个单任务考试，共 17 个 | 不到 1 MB |
+| Three images | GitHub's container registry: `ghcr.io/haochen2115/rde:1204-world`, `:1204-render`, `:1204-agent` | About 12 GB to download, about 21 GB on disk |
+| The exam packages | The Harbor Hub dataset `robot-daily-exam/robot-daily-exam@v1204`: 12 exams and 5 one-request exams, 17 packages | Under 1 MB |
 
-镜像和任务包是配套的：每个任务包里写着它用的三个镜像。
+Images and packages belong together: every package names the three images it runs on.
 
-## 3. 运行 setup.sh
+## 3. Run setup.sh
 
 ```bash
 bash setup.sh
 ```
 
-它做两件事：把三个镜像拉进这台机器的 Docker（等同于 `docker pull`），把任务包下载到 `envs/robot-daily-exam/`（等同于 `harbor download`）。开头会检查第 1 步的三样东西在不在，缺哪样会直接说。已经做过的部分会跳过，所以可以重复运行。
+It does two things. It pulls the three images into this machine's Docker (the same as `docker pull`), and it downloads the packages into `envs/robot-daily-exam/` (the same as `harbor download`). It first checks that the three tools of step 1 are there and says which one is missing. Whatever is already done is skipped, so it is safe to run again.
 
-| 你的情况 | 怎么做 |
+| Your situation | What to do |
 |---|---|
-| 这台机器拉 ghcr.io 很慢或拉不到 | 在能拉到的机器上把三个镜像导出成一个文件（`docker save -o rde-images-1204.tar` 后面跟三个镜像名），放进仓库目录，或者 `bash setup.sh /路径/rde-images-1204.tar`。有这个文件时 `setup.sh` 从文件加载，不联网。**不要解压**这个文件 |
-| 用的是共享目录上别人准备好的那份仓库 | 镜像文件 `rde-images-1204.tar` 和任务包 `envs/robot-daily-exam/` 都已经在里面，**不用再下载**。你只需要在自己的机器上运行一次 `bash setup.sh`，把镜像加载进这台机器的 Docker（镜像装在每台机器自己的 Docker 里，没法共享）。之后大家的结果都写进同一个 `runs/` |
-| 镜像放在别的仓库里，或者改了名字（比如内网的镜像站） | 跑考试时设 `RDE_WORLD_IMAGE`、`RDE_RENDER_IMAGE`、`RDE_AGENT_IMAGE` 三个环境变量 |
+| This machine pulls from ghcr.io slowly or not at all | On a machine that can pull, export the three images into one file (`docker save -o rde-images-1204.tar` followed by the three image names). Put the file into the repository folder, or run `bash setup.sh /path/to/rde-images-1204.tar`. When the file is there, `setup.sh` loads the images from it and uses no network. Do not unpack the file |
+| You work from a shared copy of this repository that someone has prepared | The images file `rde-images-1204.tar` and the packages in `envs/robot-daily-exam/` are already there, and nothing is downloaded again. Run `bash setup.sh` once on your own machine to load the images into its Docker: images live in each machine's own Docker and cannot be shared. Everybody's results then go into the same `runs/` |
+| The images are in another registry or under other names, such as a mirror inside your network | Set `RDE_WORLD_IMAGE`, `RDE_RENDER_IMAGE` and `RDE_AGENT_IMAGE` when you run an exam |
 
-成功时会列出三个镜像和 `envs/robot-daily-exam/` 下任务包的个数（17 个：六个场所各两种模式共 12 个，加单任务考试的 5 个），最后打印 `done`。
+On success it lists the three images and the number of packages under `envs/robot-daily-exam/` (17: six scenes in two modes make 12, plus the 5 one-request exams), and prints `done`.
 
-## 4. 真值自检
+## 4. The ground-truth check
 
-真值机器人是我们自己写的满分解法，不需要任何模型和 key。先跑它，确认这台机器没问题：
+The ground-truth robot is our own full-marks solution. It needs no model and no key. Run it first, to see that the machine is in order:
 
 ```bash
 RDE_GT=1 RDE_NPC_BACKEND=off harbor run -p envs/examples/rdev3-mini-v2-1d-nav -a oracle \
   --agent-timeout-multiplier 6 -o runs --job-name gt_mini -y
 ```
 
-约 10 分钟。看结果：
+It takes about 10 minutes. Look at the result:
 
 ```bash
 cat runs/gt_mini/*/steps/d1/verifier/reward.json
 ```
 
-`"done_rule": 1, "requests": 1, "camera_fallbacks": 0` 就是通过。同一个目录下应该还有一条自动生成的回放视频 `runs/gt_mini/*/steps/d1/artifacts/world/d1/film/replay.mp4`（见第 7 步）。
+`"done_rule": 1, "requests": 1, "camera_fallbacks": 0` is a pass. The same directory should also hold the replay video that is made automatically, `runs/gt_mini/*/steps/d1/artifacts/world/d1/film/replay.mp4` (see step 7).
 
-## 5. 准备两个模型接口
+## 5. Prepare the two model endpoints
 
-一场考试里有两个模型在被调用，各要一个接口。规则只有一条：**谁发请求，谁决定接口格式。**
+Two models are called during an exam, and each needs an endpoint. There is one rule: **whoever sends the request decides the API format.**
 
-| 角色 | 谁在调它 | 接口格式 | 你要设的环境变量 |
+| Role | Called by | API format | Environment variables |
 |---|---|---|---|
-| NPC（场所里的人） | 我们的代码 | chat completions（固定） | `RDE_NPC_BASE_URL`、`RDE_NPC_API_KEY`、`RDE_NPC_MODEL` |
-| 考生，用 `claude-code` | Claude Code | Anthropic Messages | `ANTHROPIC_BASE_URL`、`ANTHROPIC_API_KEY` |
-| 考生，用 `codex` | Codex | OpenAI Responses | `OPENAI_BASE_URL`、`OPENAI_API_KEY` |
+| The people of the scene | Our code | Chat completions (fixed) | `RDE_NPC_BASE_URL`, `RDE_NPC_API_KEY`, `RDE_NPC_MODEL` |
+| The agent, with `claude-code` | Claude Code | Anthropic Messages | `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY` |
+| The agent, with `codex` | Codex | OpenAI Responses | `OPENAI_BASE_URL`, `OPENAI_API_KEY` |
 
-也就是说：
+In other words:
 
-1. **NPC**：准备一个 deepseek-v4.1-flash 的 chat completions 接口。所有人都用这个模型，成绩才可比。
-2. **考生**：选一个框架，按它的格式准备你的模型接口。用 Claude Code 就要 Anthropic 格式的地址，用 Codex 就要 OpenAI Responses 格式的地址。只跑一个框架就只准备那一个。
+1. **The people.** Prepare a chat completions endpoint for deepseek-v4.1-flash. Everybody uses this model, so that scores can be compared.
+2. **The agent.** Choose a harness and prepare your model's endpoint in its format. Claude Code needs an address that speaks Anthropic Messages; Codex needs one that speaks OpenAI Responses. If you run one harness, prepare that one only.
 
-考生模型的名字走命令行的 `-m`。考生模型必须支持工具调用（function calling）。
+The agent model's name goes on the command line, after `-m`. The agent model must support tool calls (function calling).
 
-**用 Codex 时的一处处理**：Harbor 默认把你的地址当作 OpenAI 官方来配置 Codex，Codex 就会使用只有官方服务器才有的"远程压缩历史"功能，在别的服务上会报 `Error running remote compact task`，一天跑到约一小时就断掉。任务包里已经处理：地址不是 `api.openai.com` 时，把它声明成 Codex 的一个自定义提供方（Codex 改用本地压缩），并把请求失败的重试次数调到 20。想用 Harbor 的原样配置，设 `RDE_CODEX_NATIVE=1`。
+**A note on Codex.** By default Harbor configures Codex as if your address were OpenAI's own. Codex then uses remote history compaction, which only OpenAI's servers offer; on any other service it fails with `Error running remote compact task`, and a day stops after about an hour. The packages take care of this: when the address is not `api.openai.com`, it is declared to Codex as a custom provider (Codex then compacts locally), and the number of retries for a failed request is raised to 20. To keep Harbor's own configuration, set `RDE_CODEX_NATIVE=1`.
 
-**考生拿得到什么。** 原则是：一台真机器人放进真实场所时拿得到的，才给。
+**What the agent gets.** The principle: it gets what a real robot put into a real place would get.
 
-| 给 | 不给 |
+| Given | Not given |
 |---|---|
-| 关节位置、速度、力矩，夹爪开度和夹持力，轮式里程计 | 物体检测、分割、物体的名字和位置 |
-| 机器人自己的相机：头部彩色 + 深度，两只手腕彩色，640×480，张数不限 | 任意视角的画面 |
-| 场所自己的监控：每个区域一个固定摄像头，160×120，只够看个大概 | 撞到的是什么（只知道“撞了”） |
-| 麦克风：听到了什么、什么时候 | 声音从哪来 |
-| 机器人结构、地图（含工作人员起了名字的点位）、场所的三维外形（没有名字） | 请求的类型、目标位置、评分规则 |
-| 可以随时和场所里的人说话 | 人不在场时看不到的东西，人也不会替它看 |
+| Joint positions, velocities and torques; gripper opening and grip force; wheel odometry | Object detection, segmentation, the names and positions of things |
+| The robot's own cameras: colour and depth on the head, colour on both wrists, 640×480, as many frames as it asks for | Views from anywhere else |
+| The building's own cameras: one fixed camera per area, 160×120, enough for a rough look | What it bumped into (only that it bumped) |
+| A microphone: what was heard, and when | Where a sound came from |
+| The robot's structure, the map (with the spots the staff have named), the 3D shape of the place (without names) | The kind of a request, its target, the scoring rules |
+| It can talk to the people of the scene at any time | What cannot be seen when nobody is there; people do not look for it either |
 
-图片不会自动进入模型的上下文，看哪些、看多少由考生自己决定。彩色图是 JPEG（质量 90），深度图是 16 位 PNG（毫米）。
+Images do not enter the model's context by themselves. Which ones to look at, and how many, is the agent's decision. Colour images are JPEG (quality 90); depth images are 16-bit PNG, in millimetres.
 
-**环境自己会做的几件事。** 这些都写在发给考生的任务说明里，这里列出来方便读轨迹：
+**What the environment does by itself.** All of this is in the instruction the agent is given. It is listed here to help you read a trajectory.
 
-| 情形 | 环境怎么做 |
+| Situation | What the environment does |
 |---|---|
-| 底盘或手臂顶在家具上 | 底盘自己停，返回“撞了”；那一处还压着时再开还是停 |
-| 机器人把自己卡死（电机顶到上限、离目标还远，持续 30 秒机器人时间） | 有人把它拉出来，退到不碰任何东西的地方，回到行驶姿态、松手，扣 60 秒机器人时间，返回里带 `wedged`。机器人也可以自己开口请在场的人来拉 |
-| `chore_done(id)` | 把请求交回给提出的人，做成了或放弃了都是这一个调用。人只按看到的实际情况评判 |
-| 人说“我自己来” | 他真的会去做；这件东西之后的位置不算机器人的功劳 |
-| 一天结束 | 考生容器里还在跑的进程全部结束，留到第二天的只有工作目录里的文件 |
+| The base or an arm presses against furniture | The base stops by itself and returns "bumped". While the contact lasts, driving on stops again |
+| The robot has wedged itself (motors at their limits, far from the target, for 30 seconds of robot time) | Someone pulls it free: it is backed off to a place where it touches nothing, returned to its driving posture with open hands, charged 60 seconds of robot time, and the response carries `wedged`. The robot can also ask a person who is there to pull it free |
+| `chore_done(id)` | Hands a request back to the person who made it. Done or given up, it is the same call. The person judges only what they see |
+| A person says "I'll do it myself" | They really do it. Where that thing ends up is no longer to the robot's credit |
+| The day ends | Every process still running in the agent's container is ended. Only the files in the working directory are kept for the next day |
 
-**请求体大小。** 相机图每张只有几十 KB，但考生如果把很多图、或者自己拼的大图放进对话，请求体可能超过你的模型网关的上限（网关返回 413）。Codex 遇到 413 会反复重试，这一天剩下的时间就白白耗掉。读到异常低的分数时，先看 `agent/codex.txt` 里有没有 `413`。
+**Request size.** A camera image is a few tens of kilobytes. But an agent that puts many images, or large contact sheets of its own, into the conversation can exceed the limit of your model gateway, which then answers 413. Codex retries a 413 again and again, and the rest of the day is lost. When a score is unexpectedly low, first look for `413` in `agent/codex.txt`.
 
-**时间。** 每天有两个上限：机器人时间（每个时段 1200 秒，时钟只在机器人动的时候走），和考生自己的时间 120 分钟（模型思考加上它自己的代码运行；机器人接口调用本身花的时间不算，所以场所大小和机器快慢不影响这个上限）。
+**Time.** A day has two limits. Robot time is 1200 seconds per period of the day; that clock runs only while the robot moves. The agent's own time is 120 minutes: the model's thinking plus the running time of its own code. The time spent inside calls to the robot interface is not counted, so the size of the scene and the speed of the machine do not change this limit.
 
-**地址怎么写**：都写到接口路径之前。以阿里云 DashScope 为例，同一个 key 三种接口都有：
+**How to write the addresses.** Write each address up to, but not including, the API path. Alibaba Cloud's DashScope, for example, serves all three APIs with one key:
 
-| 接口 | 实际请求的路径 | 环境变量里填的地址 |
+| API | Path that is requested | Address to put in the variable |
 |---|---|---|
-| chat completions（NPC） | `/compatible-mode/v1/chat/completions` | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
-| Responses（Codex） | `/compatible-mode/v1/responses` | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
-| Anthropic（Claude Code） | `/apps/anthropic/v1/messages` | `https://dashscope.aliyuncs.com/apps/anthropic` |
+| Chat completions (the people) | `/compatible-mode/v1/chat/completions` | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
+| Responses (Codex) | `/compatible-mode/v1/responses` | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
+| Anthropic Messages (Claude Code) | `/apps/anthropic/v1/messages` | `https://dashscope.aliyuncs.com/apps/anthropic` |
 
-设 NPC：
+Set the people's model:
 
 ```bash
 export RDE_NPC_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
@@ -149,132 +149,132 @@ export RDE_NPC_API_KEY=<key>
 export RDE_NPC_MODEL=deepseek-v4.1-flash
 ```
 
-`RDE_NPC_MODEL` 填的是这个模型在你的地址上的名字。各家服务的叫法可能不一样（大小写、后缀），按你那边的实际名字填；不设时默认是 `deepseek-v4.1-flash`。
+`RDE_NPC_MODEL` is the name of this model at your address. Services spell it differently (case, suffixes); use the name yours has. When it is not set, the default is `deepseek-v4.1-flash`.
 
-设考生，二选一：
-
-```bash
-export ANTHROPIC_BASE_URL=<你的模型的 Anthropic 接口地址> ANTHROPIC_API_KEY=<key>     # 用 claude-code
-export OPENAI_BASE_URL=<你的模型的 Responses 接口地址> OPENAI_API_KEY=<key>           # 用 codex
-```
-
-key 只从环境变量读，不写进任何文件。NPC 的地址和 key 只进世界容器；考生模型的 key 由 Harbor 交给考生框架。
-
-**地址、key 或格式给错了会怎样**：考试开始时，任务包会对两个模型各发一次很小的请求。地址、key、模型名不对，或者接口不是要求的那种格式，考试当场停下，不会带着一个调不通的模型往下跑。原因写在 `runs/<运行名>/*/steps/d1/` 下的日志里（考生给错看 `agent/` 和 `verifier/test-stdout.txt`；NPC 给错时环境启动失败，Harbor 会直接报出来）。
-
-## 6. 跑考试
-
-考试就是一条 Harbor 命令：`-p` 选任务包，`-a` 选考生框架，`-m` 是考生模型名，结果写到 `runs/<运行名>/`。
-
-### 先跑单任务考试（mini-v2）
-
-`mini-v2` 只有一件事，用来确认你的模型接口能跑通。场景是家：Qing 把铁剂药瓶落在了餐桌上，让机器人把它放到餐桌靠前门的那一端。
+Set the agent's model, one of the two:
 
 ```bash
-harbor run -p envs/examples/rdev3-mini-v2-1d-nav -a claude-code -m <模型名> -o runs --job-name <运行名> -y
+export ANTHROPIC_BASE_URL=<your model's Anthropic Messages address> ANTHROPIC_API_KEY=<key>   # for claude-code
+export OPENAI_BASE_URL=<your model's Responses address> OPENAI_API_KEY=<key>                  # for codex
 ```
 
-用 Codex 就把 `-a claude-code` 换成 `-a codex`。单任务考试的成绩不算正式成绩。
+Keys are read from environment variables only and are written to no file. The address and key of the people's model go to the world container only. The agent model's key is handed to the harness by Harbor.
 
-同一道题可以换机器人，一共 5 个任务包，都是 `nav` 模式、1 天：
+**When an address, a key or a format is wrong.** At the start of an exam the package sends one very small request to each of the two models. If an address, a key or a model name is wrong, or the API is not in the required format, the exam stops there instead of running on with a model that cannot be reached. The reason is in the logs under `runs/<job name>/*/steps/d1/`: for the agent's model, in `agent/` and `verifier/test-stdout.txt`; for the people's model, the environment fails to start and Harbor reports it directly.
 
-| 任务包 | 机器人 |
+## 6. Run the exams
+
+An exam is one Harbor command: `-p` names the package, `-a` the harness, `-m` the agent's model, and the results are written to `runs/<job name>/`.
+
+### First, the one-request exam (mini-v2)
+
+`mini-v2` has a single request. It shows whether your model endpoint works. The scene is the home: Qing has left her bottle of iron tablets on the dining table and asks the robot to put it at the end of the table by the front door.
+
+```bash
+harbor run -p envs/examples/rdev3-mini-v2-1d-nav -a claude-code -m <model> -o runs --job-name <job name> -y
+```
+
+For Codex, replace `-a claude-code` with `-a codex`. The score of the one-request exam does not count.
+
+The same request can be given to other robots. There are 5 packages, all in `nav` mode and one day long:
+
+| Package | Robot |
 |---|---|
-| `rdev3-mini-v2-1d-nav`（`envs/examples/` 里的就是它） | Galaxea R1 Pro，正式考试用的机器人 |
+| `rdev3-mini-v2-1d-nav` (the one in `envs/examples/`) | Galaxea R1 Pro, the robot of the exams |
 | `rdev3-mini-v2-1d-nav-vega1` | Dexmate Vega-1 |
-| `rdev3-mini-v2-1d-nav-g1` | Unitree G1（双足，Dex3 三指手；走路和下蹲由内置的全身控制器完成，会摔） |
+| `rdev3-mini-v2-1d-nav-g1` | Unitree G1 (a biped with Dex3 three-finger hands; it walks and squats with a built-in whole-body controller, and it can fall) |
 | `rdev3-mini-v2-1d-nav-mobile_aloha` | Mobile ALOHA |
 | `rdev3-mini-v2-1d-nav-franka_mobile` | Franka Mobile |
 
-另外四个任务包在 `envs/robot-daily-exam/` 下。换机器人时接口不变（`step`、`observe`、`go_to`、`move_eef`…），区别写在 `kinematics.json` 和当天的任务说明里。真值机器人在五台上都是 1/1。
+The other four packages are in `envs/robot-daily-exam/`. The interface stays the same from robot to robot (`step`, `observe`, `go_to`, `move_eef`, and so on); the differences are in `kinematics.json` and in the day's instruction. The ground-truth robot scores 1/1 on all five.
 
-### 正式考试
+### The exams
 
 ```bash
-harbor run -p envs/robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <模型名> -o runs --job-name <运行名> -y
+harbor run -p envs/robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <job name> -y
 ```
 
-也可以不经过本地的任务包，让 Harbor 直接从 Harbor Hub 取（`-i` 后面写带前缀的全名）：
+Harbor can also fetch an exam from Harbor Hub, without the packages on disk. After `-i`, write the full name with its prefix:
 
 ```bash
 harbor run -d robot-daily-exam/robot-daily-exam@v1204 -i robot-daily-exam/rdev3-home-10d-nav \
-  -a claude-code -m <模型名> -o runs --job-name <运行名> -y
+  -a claude-code -m <model> -o runs --job-name <job name> -y
 ```
 
-任务包的名字是 `rdev3-<场所>-10d-<模式>`，共 12 个：
+A package is named `rdev3-<scene>-10d-<mode>`. There are 12:
 
-| | 可选值 |
+| | Values |
 |---|---|
-| 场所 | `home` `office` `library` `hospital` `restaurant` `supermarket` |
-| 模式 | `nav` / `motors` |
+| Scene | `home` `office` `library` `hospital` `restaurant` `supermarket` |
+| Mode | `nav` / `motors` |
 
-每个场所连考 10 天，每天是同样的 10 件事。两种模式的区别：
+An exam is ten days in one scene, with the same ten requests every day. The two modes differ as follows:
 
-| 模式 | 多给考生的 | 留给考生自己做的 |
+| Mode | What the agent is given in addition | What is left to the agent |
 |---|---|---|
-| `nav` | `go_to()`：底盘走到地图上的一个位姿，带测距，遇到人会停下绕行，到不了就停在旁边并说明；`move_eef()`：一只手移到一个位置；`localize()`：定位。三者都有小误差，返回实际偏差 | 找到东西在哪、什么时候合夹爪、用多大力、放在哪、有没有拿稳 |
-| `motors` | 无 | 上面这些，加上自己定位、自己规划路径、自己算手臂怎么动 |
+| `nav` | `go_to()`: the base drives to a pose on the map, with range sensing; it stops and goes round people, and when it cannot arrive it stops nearby and says so. `move_eef()`: one hand moves to a position. `localize()`: where the robot is. All three have small errors and return the actual deviation | Finding where things are, when to close the gripper, how hard to grip, where to put things down, whether the grasp holds |
+| `motors` | Nothing | All of the above, and its own localisation, path planning and arm kinematics |
 
-**一个模型的完整成绩**是六个场所各一场，也就是六条命令：
+**A model's full score** is one exam in each of the six scenes, that is, six commands:
 
 ```bash
 for v in home office library hospital restaurant supermarket; do
-  harbor run -p envs/robot-daily-exam/rdev3-$v-10d-nav -a claude-code -m <模型名> -o runs --job-name <你的名字>_${v}_nav_cc_<模型名> -y
+  harbor run -p envs/robot-daily-exam/rdev3-$v-10d-nav -a claude-code -m <model> -o runs --job-name <your name>_${v}_nav_cc_<model> -y
 done
 ```
 
-先跑 `nav`；`nav` 是 0 分的模型不用再跑 `motors`。
+Run `nav` first. A model that scores 0 in `nav` need not run `motors`.
 
-**运行名**（`--job-name`）只能用小写字母、数字、`_` 和 `-`，不能和已有的重名。建议写上谁跑的、场所、模式、框架、模型，多个人的结果放到一起时好分辨。
+**Job names** (`--job-name`) may contain lowercase letters, digits, `_` and `-` only, and must not repeat an existing one. Put into the name who ran it, the scene, the mode, the harness and the model; this tells the runs apart when several people's results are put together.
 
-**资源**：一场考试约占 8 核（一半用在渲染），内存见第 1 步的表。16 核 32 GB 的机器可以同时跑 2 场（开两个终端各跑一条命令），8 核 16 GB 的机器一次跑 1 场，且不跑医院和超市。一天约 3 到 5 小时（考生自己的 2 小时，加上仿真、画相机图、回放和 NPC 的时间；超市更久），10 天的考试要跑两天以上，建议放在 `tmux` 或 `nohup` 里。第一次在一台机器上跑某个场所时要编译场景（超市约 10 分钟），之后会存下来。
+**Resources.** One exam takes about 8 cores, half of them for rendering; for memory see the table in step 1. A machine with 16 cores and 32 GB can run 2 exams at once (two terminals, one command each). A machine with 8 cores and 16 GB runs 1 at a time, and neither the hospital nor the supermarket. A day takes about 3 to 5 hours: the agent's own 2 hours, plus simulation, camera rendering, the replay and the people's model; the supermarket takes longer. A ten-day exam runs for more than two days, so start it in `tmux` or with `nohup`. The first time a scene runs on a machine it is compiled (about 10 minutes for the supermarket) and then kept.
 
-## 7. 看结果，出成绩表
+## 7. Read the results and print the table
 
-每场考试的结果在 `runs/<运行名>/` 下。某一场每天的分数：
+The results of an exam are under `runs/<job name>/`. The scores of each day of one exam:
 
 ```bash
-cat runs/<运行名>/*/steps/d*/verifier/reward.json
+cat runs/<job name>/*/steps/d*/verifier/reward.json
 ```
 
-| 字段 | 含义 |
+| Field | Meaning |
 |---|---|
-| `done_rule` / `requests` | 按世界最终状态判，这一天的事做成了几件 |
-| `reward` | 完成率 |
-| `npc_completion` | 场所里的人认为做成的比例 |
-| `npc_satisfaction` | 人的满意度，0 到 1 |
-| `drops` / `breaks` | 掉落、打碎的次数 |
-| `camera_fallbacks` | 这一天有几张彩色图不是 Blender 画的，而是退回了 MuJoCo 的简单画法（渲染容器被杀，多半是内存不够）。不为 0 的那一天不是正常条件下的成绩，成绩表里会标 `fb<N>` |
+| `done_rule` / `requests` | How many of the day's requests were done, judged on the final state of the world |
+| `reward` | The completion rate |
+| `npc_completion` | The share that the people of the scene consider done |
+| `npc_satisfaction` | The people's satisfaction, 0 to 1 |
+| `drops` / `breaks` | How many times something was dropped or broken |
+| `camera_fallbacks` | How many colour images of the day were not drawn by Blender but fell back to MuJoCo's plain rendering (the render container was killed, most likely for lack of memory). A day whose count is not 0 was not run under normal conditions; the table marks it `fb<N>` |
 
-### 每天的回放视频
+### The replay video of each day
 
-每天考完会自动多出一条预览视频，只用来看和排查问题，和分数无关：
+Every day ends with a preview video. It is for watching and for finding problems, and has nothing to do with the score.
 
 ```
-runs/<运行名>/*/steps/d<k>/artifacts/world/d<k>/film/replay.mp4     视频（640×480）
-runs/<运行名>/*/steps/d<k>/artifacts/world/d<k>/film/replay.json    计划画几帧、实际画了几帧、收尾用了多久
+runs/<job name>/*/steps/d<k>/artifacts/world/d<k>/film/replay.mp4     the video (640×480)
+runs/<job name>/*/steps/d<k>/artifacts/world/d<k>/film/replay.json    frames planned, frames drawn, time spent finishing
 ```
 
-- 六个场所在普通的 `harbor run` 里都会自动生成，考完不用另外跑任何命令。
-- 画的是机器人用手干活的片段：拿起、搬运、放下、掉落前后。画质和机器人的相机图相同。
-- 它由画相机图的那个渲染容器在空闲时顺手画，相机请求永远优先，考生拿到的图不受影响。
-- 大场所一帧要好几秒，画不过来时会自动少画，所以图书馆、医院、超市的视频帧数少一些、看起来跳。当天结束时最多再花 90 秒补画和编码，到点就截断。
-- 画回放会让一天多花一点墙钟时间（真值机器人：单任务考试多约 1 分钟，图书馆一天多约 8 分钟），不占机器人时间，不影响分数。
-- 不想要：`RDE_REPLAY=0`。收尾上限：`RDE_REPLAY_DAY_S`（秒，默认 90）。
+- It is made in every scene by an ordinary `harbor run`; no further command is needed.
+- It shows the stretches in which the robot works with its hands: picking up, carrying, putting down, and the moments around a drop. The picture quality is that of the robot's camera images.
+- The render container that draws the camera images draws it in its idle time. Camera requests always come first, so the agent's images are not affected.
+- In a large scene a frame takes several seconds. When the renderer cannot keep up, fewer frames are drawn, so the videos of the library, the hospital and the supermarket have fewer frames and look jumpy. At the end of a day at most 90 more seconds are spent on catching up and encoding; then the video is cut off.
+- The replay adds a little wall-clock time to a day (for the ground-truth robot: about 1 minute in the one-request exam, about 8 minutes for a day in the library). It uses no robot time and does not change the score.
+- To turn it off: `RDE_REPLAY=0`. The limit at the end of a day: `RDE_REPLAY_DAY_S` (seconds, 90 by default).
 
-全部跑完后，一条命令出成绩表：
+When all runs have finished, one command prints the table:
 
 ```bash
 python evals/leaderboard.py
 ```
 
-每场考试一行，每一天一格，写的是"做成件数/总件数（满意度）"，不算平均。还没跑完的天显示 `..`，所以跑到一半也可以看。
+There is one row per exam and one cell per day, showing requests done / requests (satisfaction). No average is taken. Days that have not finished show `..`, so the table can be read while exams are still running.
 
-| 用法 | 作用 |
+| Usage | What it does |
 |---|---|
-| `python evals/leaderboard.py` | 读本仓库的 `runs/` |
-| `python evals/leaderboard.py <目录1> <目录2>` | 把几个人、几台机器的 `runs/` 合成一张表 |
-| `python evals/leaderboard.py --csv out.csv` | 另存一份每天一行的明细 |
-| `python evals/leaderboard.py --gt` | 把真值机器人的运行也列出来 |
+| `python evals/leaderboard.py` | Reads this repository's `runs/` |
+| `python evals/leaderboard.py <dir1> <dir2>` | Puts the `runs/` of several people or machines into one table |
+| `python evals/leaderboard.py --csv out.csv` | Also saves the details, one row per day |
+| `python evals/leaderboard.py --gt` | Lists the ground-truth robot's runs as well |
 
-`runs/` 里各文件的含义见 [runs/README.md](../runs/README.md)。
+What each file in `runs/` means is described in [runs/README.md](../runs/README.md).

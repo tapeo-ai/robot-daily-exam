@@ -75,8 +75,9 @@ def main():
                          f'{d.get("done_rule", "?")}/{d.get("requests", "?")} ({d.get("npc_satisfaction", 0):.2f})' +
                          (f" fb{int(fb)}" if fb else ""))
         rows.append([r["mode"], r["model"], r["harness"], r["venue"], r["run"]] + cells)
-    print("每格：做成的件数/总件数（NPC 满意度 0~1）；`..` 是这一天还没有分数；`fb<N>`：这一天有 N 张彩色图是 MuJoCo 画的"
-          "（渲染容器挂了），不是正常条件下的成绩。\n")
+    print("Each cell: requests done / requests (the people's satisfaction, 0 to 1). `..`: the day has no score yet. "
+          "`fb<N>`: N colour images of that day were drawn by MuJoCo (the render container was down), so the day "
+          "was not run under normal conditions.\n")
     print("| " + " | ".join(head) + " |")
     print("|" + "---|" * len(head))
     for row in rows:
