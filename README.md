@@ -21,14 +21,14 @@ The release has six scenes. An exam is ten days in one scene, with ten requests 
 
 ```bash
 bash setup.sh                 # once: pulls the three images, downloads the 17 exam packages into envs/robot-daily-exam/
-harbor run -p envs/robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <name> -y
+harbor run -p envs/robot-daily-exam/rdev3-home-10d-motors -a claude-code -m <model> -o runs --job-name <name> -y
 python evals/leaderboard.py   # when the runs are done: one row per run, one cell per day
 ```
 
 Harbor can also take an exam straight from the Hub, without the packages on disk:
 
 ```bash
-harbor run -d robot-daily-exam/robot-daily-exam@v1204 -i robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <name> -y
+harbor run -d robot-daily-exam/robot-daily-exam@v1204 -i robot-daily-exam/rdev3-home-10d-motors -a claude-code -m <model> -o runs --job-name <name> -y
 ```
 
 | You bring | In which API | How |

@@ -191,13 +191,13 @@ The other four packages are in `envs/robot-daily-exam/`. The interface stays the
 ### The exams
 
 ```bash
-harbor run -p envs/robot-daily-exam/rdev3-home-10d-nav -a claude-code -m <model> -o runs --job-name <job name> -y
+harbor run -p envs/robot-daily-exam/rdev3-home-10d-motors -a claude-code -m <model> -o runs --job-name <job name> -y
 ```
 
 Harbor can also fetch an exam from Harbor Hub, without the packages on disk. After `-i`, write the full name with its prefix:
 
 ```bash
-harbor run -d robot-daily-exam/robot-daily-exam@v1204 -i robot-daily-exam/rdev3-home-10d-nav \
+harbor run -d robot-daily-exam/robot-daily-exam@v1204 -i robot-daily-exam/rdev3-home-10d-motors \
   -a claude-code -m <model> -o runs --job-name <job name> -y
 ```
 
@@ -206,7 +206,7 @@ A package is named `rdev3-<scene>-10d-<mode>`. There are 12:
 | | Values |
 |---|---|
 | Scene | `home` `office` `library` `hospital` `restaurant` `supermarket` |
-| Mode | `nav` / `motors` |
+| Mode | `motors` / `nav` |
 
 An exam is ten days in one scene, with the same ten requests every day. The two modes differ as follows:
 
@@ -219,11 +219,11 @@ An exam is ten days in one scene, with the same ten requests every day. The two 
 
 ```bash
 for v in home office library hospital restaurant supermarket; do
-  harbor run -p envs/robot-daily-exam/rdev3-$v-10d-nav -a claude-code -m <model> -o runs --job-name <your name>_${v}_nav_cc_<model> -y
+  harbor run -p envs/robot-daily-exam/rdev3-$v-10d-motors -a claude-code -m <model> -o runs --job-name <your name>_${v}_motors_cc_<model> -y
 done
 ```
 
-Run `nav` first. A model that scores 0 in `nav` need not run `motors`.
+`motors` is the mode the leaderboard leads with. To add `nav` for comparison, run the same six commands with `nav` in place of `motors`.
 
 **Job names** (`--job-name`) may contain lowercase letters, digits, `_` and `-` only, and must not repeat an existing one. Put into the name who ran it, the scene, the mode, the harness and the model; this tells the runs apart when several people's results are put together.
 
