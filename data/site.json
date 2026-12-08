@@ -1,0 +1,49 @@
+{
+  "release": "1204",
+  "links": {
+    "paper": "",
+    "github": "https://github.com/tapeo-ai/robot-daily-exam",
+    "dataset": "https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam",
+    "guide": "https://github.com/tapeo-ai/robot-daily-exam/blob/main/evals/README.md",
+    "assets": "https://github.com/tapeo-ai/robot-daily-exam/blob/main/ASSETS.md",
+    "harbor": "https://github.com/laude-institute/harbor"
+  },
+  "hero": {
+    "src": "media/hero.mp4",
+    "poster": "media/hero.jpg",
+    "clips": [
+      {
+        "scene": "home",
+        "req": 4,
+        "dur": 4.0
+      },
+      {
+        "scene": "office",
+        "req": 0,
+        "dur": 4.0
+      },
+      {
+        "scene": "library",
+        "req": 3,
+        "dur": 4.0
+      },
+      {
+        "scene": "hospital",
+        "req": 5,
+        "dur": 4.0
+      },
+      {
+        "scene": "restaurant",
+        "req": 5,
+        "dur": 4.0
+      },
+      {
+        "scene": "supermarket",
+        "req": 1,
+        "dur": 4.0
+      }
+    ]
+  },
+  "defaultQuality": "sd",
+  "overviewFigure": "dots"
+}

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-api="https://api.robot-daily-exam.com/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Daily Exam</title>
+<meta name="description" content="Robot Daily Exam (RDE): a benchmark for LLM agents that control a robot. An agent works as the robot of a simulated place for ten consecutive days, with ten requests a day.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=20261208e">
+<script>
+/* language before first paint: saved choice, else the browser's */
+(function () {
+  var l = null;
+  try { l = localStorage.getItem('rde-lang'); } catch (e) {}
+  var q = /[?&]lang=(zh|en)/.exec(location.search);
+  if (q) l = q[1];
+  if (l !== 'zh' && l !== 'en') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+  var d = document.documentElement;
+  d.dataset.lang = l; d.lang = l === 'zh' ? 'zh-CN' : 'en'; d.classList.add('js');
+  if (/[?&]still\b/.test(location.search)) d.classList.add('still');   /* ?still: no entrance motion (screenshots, print) */
+})();
+</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Robot Daily Exam">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8.5V16l5.2 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="1.6" fill="var(--red)"/></svg>
+      <span>Robot Daily Exam</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#overview"><span lang="zh">概览</span><span lang="en">Overview</span></a>
+      <a href="#scenes"><span lang="zh">场景</span><span lang="en">Scenes</span></a>
+      <a href="#robot"><span lang="zh">机器人</span><span lang="en">Robots</span></a>
+      <a href="#leaderboard"><span lang="zh">排行榜</span><span lang="en">Leaderboard</span></a>
+      <a href="#guide"><span lang="zh">评测指南</span><span lang="en">Run it</span></a>
+    </nav>
+    <div class="nav-end">
+      <a class="nav-gh" data-link="github" href="#" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="lang" id="lang" type="button" aria-label="Switch language / 切换语言">
+        <span data-l="zh">中</span><i>/</i><span data-l="en">EN</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ───────────────────────── Hero ───────────────────────── -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow rise" style="--d:0">
+      <span lang="zh">评测日常工作中自我进化的 Robot-Use Agent</span>
+      <span lang="en">Benchmarking Self-Improving Robot-Use Agents in Daily Work</span>
+    </p>
+    <h1 class="rise" style="--d:1">Robot Daily <em>Exam</em></h1>
+
+    <div class="hero-row rise" style="--d:2">
+      <p class="hero-lead">
+        <span lang="zh">让智能体在仿真的场所里当机器人：人们一天提出十个请求，它自己写代码去看、去走、去拿放。连考十天。</span>
+        <span lang="en">An agent works as the robot of a simulated place. People ask it for ten things a day, and it writes its own code to see, drive and handle them. For ten days.</span>
+      </p>
+      <ul class="hero-links">
+        <li><a data-link="paper" href="#"><span lang="zh">论文</span><span lang="en">Paper</span></a></li>
+        <li><a data-link="github" href="#" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a data-link="dataset" href="#" target="_blank" rel="noopener"><span lang="zh">数据集</span><span lang="en">Dataset</span></a></li>
+        <li><a href="#guide"><span lang="zh">评测指南</span><span lang="en">Run it</span></a></li>
+      </ul>
+    </div>
+
+    <div class="cmd rise" style="--d:3">
+      <span class="cmd-p" aria-hidden="true">$</span>
+      <code data-tpl>harbor run -d robot-daily-exam/robot-daily-exam@v{release} -i robot-daily-exam/rdev3-home-10d-motors -a claude-code -m &lt;model&gt;</code>
+      <button class="copy" type="button" data-copy aria-label="Copy"><span lang="zh">复制</span><span lang="en">Copy</span></button>
+    </div>
+
+    <figure class="hero-film rise" style="--d:4">
+      <video id="hero-video" muted loop playsinline preload="metadata" poster="media/hero.jpg"></video>
+      <figcaption class="hero-cap" id="hero-cap" hidden>
+        <span class="hero-cap-clock" id="hero-cap-clock"></span>
+        <span class="hero-cap-scene" id="hero-cap-scene"></span>
+        <span class="hero-cap-text" id="hero-cap-text"></span>
+      </figcaption>
+    </figure>
+
+    <dl class="stats">
+      <div><dt>6</dt><dd><b><span lang="zh">个场景</span><span lang="en">scenes</span></b><span lang="zh">家、办公室、图书馆、医院、餐厅、超市</span><span lang="en">home, office, library, hospital, restaurant, supermarket</span></dd></div>
+      <div><dt>10</dt><dd><b><span lang="zh">天</span><span lang="en">days</span></b><span lang="zh">在同一个场景里连续考</span><span lang="en">in a row, in one scene</span></dd></div>
+      <div><dt>10</dt><dd><b><span lang="zh">个请求 / 天</span><span lang="en">requests a day</span></b><span lang="zh">发生在同一个世界里</span><span lang="en">all in one world</span></dd></div>
+      <div><dt>5</dt><dd><b><span lang="zh">款机器人</span><span lang="en">robots</span></b>R1 Pro · Vega-1 · G1 · Mobile ALOHA · Franka Mobile</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ───────────────────────── 01 Overview ───────────────────────── -->
+<section class="sec" id="overview">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow"><b>01</b><span lang="zh">概览</span><span lang="en">Overview</span></p>
+      <h2><span lang="zh">一场以“天”为单位的考试</span><span lang="en">An exam measured in days</span></h2>
+    </header>
+
+    <div class="exam reveal">
+      <figure class="grid10 dots" id="grid10" aria-label="10 days × 10 requests">
+        <div class="g-in" id="g-in"></div>
+        <figcaption><span><span class="g-now" id="g-now"></span><span class="g-what" id="g-what"></span></span><span class="g-cap"><i class="k-done"></i><span lang="zh">成功</span><span lang="en">success</span><i class="k-miss"></i><span lang="zh">失败</span><span lang="en">fail</span><em><span lang="zh">示意</span><span lang="en">illustration</span></em></span><span class="g-eq"><span lang="zh">一场考试 = 10 天 × 10 个请求</span><span lang="en">one exam = 10 days × 10 requests</span></span></figcaption>
+      </figure>
+      <ol class="facts">
+        <li>
+          <h3><span lang="zh">一天，十个请求</span><span lang="en">One day, ten requests</span></h3>
+          <p><span lang="zh">发生在同一个世界里，中途不复位。</span><span lang="en">All in one world, with no reset in between.</span></p>
+        </li>
+        <li>
+          <h3><span lang="zh">连考十天</span><span lang="en">Ten days in a row</span></h3>
+          <p><span lang="zh">留到第二天的，只有它自己写下的代码和笔记。</span><span lang="en">Only the code and notes it wrote carry over to the next day.</span></p>
+        </li>
+        <li>
+          <h3><span lang="zh">按世界的状态评分</span><span lang="en">Scored on the state of the world</span></h3>
+          <p><span lang="zh">东西到位、立着、完好，才算做成。</span><span lang="en">Done means in place, upright and intact.</span></p>
+        </li>
+        <li>
+          <h3><span lang="zh">约定俗成的做法</span><span lang="en">Ways of doing things</span></h3>
+          <p><span lang="zh">没有人写下来，机器人从抱怨和差错中得知。</span><span lang="en">Nobody writes them down. The robot learns them from complaints and mistakes.</span></p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 02 Scenes ───────────────────────── -->
+<section class="sec night" id="scenes">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow"><b>02</b><span lang="zh">场景</span><span lang="en">Scenes</span></p>
+      <h2><span lang="zh">六个场景，各自的一天</span><span lang="en">Six scenes, a day in each</span></h2>
+      <p class="lead">
+        <span lang="zh">真值机器人（我们的参考解法）完成各场景第 1 天的跟拍。点选请求，跳到对应的片段。</span>
+        <span lang="en">The ground-truth robot, our reference solution, through day 1 of each scene. Select a request to jump to it.</span>
+      </p>
+    </header>
+
+    <div class="stage reveal" id="stage">
+      <div class="tabs tabs-scenes" role="tablist" id="scene-tabs"></div>
+      <div class="stage-grid">
+        <div class="film" id="film">
+          <video id="scene-video" playsinline muted preload="none"></video>
+          <button class="film-big" id="film-big" type="button" aria-label="Play">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          </button>
+          <div class="film-bar">
+            <button class="film-pp" id="film-pp" type="button" aria-label="Play / pause">
+              <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+            </button>
+            <span class="film-clock" id="film-clock">--:--</span>
+            <div class="film-track" id="film-track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="film-buf"></i><b id="film-fill"></b></div>
+            <button class="film-hd" id="film-hd" type="button" aria-pressed="false" aria-label="HD">HD</button>
+            <button class="film-fs" id="film-fs" type="button" aria-label="Fullscreen">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <aside class="day">
+          <header class="day-head">
+            <p class="day-role" id="day-role"></p>
+            <p class="day-hours" id="day-hours"></p>
+          </header>
+          <div class="day-scroll"><ol class="day-list" id="day-list"></ol></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 03 Robot ───────────────────────── -->
+<section class="sec" id="robot">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow"><b>03</b><span lang="zh">机器人</span><span lang="en">Robots</span></p>
+      <h2><span lang="zh">五款机器人，两种控制模式</span><span lang="en">Five robots, two control modes</span></h2>
+      <p class="lead">
+        <span lang="zh">同一个世界可以换上不同的机器人。计入成绩的考试使用 Galaxea R1 Pro，单任务考试 <code>mini-v2</code> 覆盖全部五款。</span>
+        <span lang="en">The same world takes different robots. The exams that count use the Galaxea R1 Pro; the one-request exam <code>mini-v2</code> covers all five.</span>
+      </p>
+    </header>
+
+    <div class="bots reveal" id="bots">
+      <figure class="bot">
+        <video muted loop playsinline preload="none" poster="media/robots/r1pro.jpg" data-src="media/robots/r1pro.mp4"></video>
+        <figcaption><b>Galaxea R1 Pro</b><span lang="zh">轮式双臂 · 正式考试</span><span lang="en">Wheeled, two arms · the exams that count</span></figcaption>
+      </figure>
+      <figure class="bot">
+        <video muted loop playsinline preload="none" poster="media/robots/vega1.jpg" data-src="media/robots/vega1.mp4"></video>
+        <figcaption><b>Dexmate Vega-1</b><span lang="zh">轮式双臂</span><span lang="en">Wheeled, two arms</span></figcaption>
+      </figure>
+      <figure class="bot">
+        <video muted loop playsinline preload="none" poster="media/robots/g1.jpg" data-src="media/robots/g1.mp4"></video>
+        <figcaption><b>Unitree G1</b><span lang="zh">双足人形 · Dex3 三指手</span><span lang="en">Biped humanoid · Dex3 hands</span></figcaption>
+      </figure>
+      <figure class="bot">
+        <video muted loop playsinline preload="none" poster="media/robots/mobile_aloha.jpg" data-src="media/robots/mobile_aloha.mp4"></video>
+        <figcaption><b>Mobile ALOHA</b><span lang="zh">轮式双臂</span><span lang="en">Wheeled, two arms</span></figcaption>
+      </figure>
+      <figure class="bot">
+        <video muted loop playsinline preload="none" poster="media/robots/franka_mobile.jpg" data-src="media/robots/franka_mobile.mp4"></video>
+        <figcaption><b>Franka Mobile</b><span lang="zh">轮式单臂</span><span lang="en">Wheeled, one arm</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="modes reveal">
+      <article class="mode">
+        <h3><code>nav</code></h3>
+        <p class="mode-sum"><span lang="zh">内置行走与伸手的基本能力</span><span lang="en">Built-in primitives for driving and reaching</span></p>
+        <p class="chips"><code>go_to()</code><code>move_eef()</code><code>localize()</code></p>
+        <p class="mode-left"><span lang="zh">看、抓、放，由智能体自己写代码完成。</span><span lang="en">Seeing, grasping and placing are code the agent writes.</span></p>
+      </article>
+      <article class="mode">
+        <h3><code>motors</code></h3>
+        <p class="mode-sum"><span lang="zh">只有电机指令和传感器</span><span lang="en">Motor commands and sensors only</span></p>
+        <p class="chips"><span><span lang="zh">关节</span><span lang="en">joints</span></span><span><span lang="zh">夹爪</span><span lang="en">grippers</span></span><span><span lang="zh">底盘</span><span lang="en">base</span></span></p>
+        <p class="mode-left"><span lang="zh">定位、路径规划、手臂怎样运动，也由智能体完成。</span><span lang="en">Localisation, path planning and arm motion are the agent's job too.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 04 Leaderboard ───────────────────────── -->
+<section class="sec sec-tint" id="leaderboard">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow"><b>04</b><span lang="zh">排行榜</span><span lang="en">Leaderboard</span></p>
+      <h2><span lang="zh">得分与费用、用时</span><span lang="en">Score against cost and latency</span></h2>
+      <p class="lead">
+        <span lang="zh">8 个模型，6 个场景，每个场景考十天。成绩默认展示 <code>motors</code> 模式，可切换到 <code>nav</code>。得分取十天平均，满分 100。</span>
+        <span lang="en">Eight models, six scenes, ten days in each. Results are shown for the <code>motors</code> mode, with <code>nav</code> one switch away. Scores are ten-day means out of 100.</span>
+      </p>
+    </header>
+
+    <div class="board reveal">
+      <div class="spend" id="board-spend" hidden>
+        <header class="spend-head">
+          <p><span lang="zh">每个点是一个模型：越靠上得分越高，越靠左费用越低或用时越短。红线是帕累托前沿，线上的模型，没有其他模型能以更低的费用或更短的用时取得更高的得分。点击一个模型，可查看它的各项数据。</span><span lang="en">Each point is a model: higher is a better score, further left is lower cost or lower latency. The red line is the Pareto frontier. For a model on it, no other model scores higher for less. Click a model for its numbers.</span></p>
+        </header>
+        <div class="pf-bar">
+          <div class="pf-ctl">
+            <div class="pf-grp"><span class="pf-lab"><span lang="zh">横轴</span><span lang="en">X axis</span></span><div class="pf-seg" id="spend-x" role="tablist"></div></div>
+            <div class="pf-grp"><span class="pf-lab"><span lang="zh">模式</span><span lang="en">Mode</span></span><div class="pf-seg" id="spend-modes" role="tablist"></div></div>
+          </div>
+          <div class="pf-togs">
+            <button class="pf-tog" data-unv type="button" aria-pressed="false"><i></i><span lang="zh">显示未核验结果</span><span lang="en">Show unverified results</span><b></b></button>
+            <button class="pf-tog" id="spend-log" type="button" aria-pressed="true"><i></i><span lang="zh">对数刻度</span><span lang="en">Log scale</span></button>
+          </div>
+        </div>
+        <figure class="pf-fig">
+          <div class="plot pf" id="spend-plot"></div>
+          <figcaption class="pf-leg">
+            <div class="pf-orgs" id="spend-orgs"></div>
+            <div class="pf-key"><span><i></i><span lang="zh">前沿上的模型</span><span lang="en">on the frontier</span></span><span><i class="o"></i><span lang="zh">其他模型</span><span lang="en">other models</span></span><span><i class="l"></i><span lang="zh">帕累托前沿</span><span lang="en">Pareto frontier</span></span><span class="k-unv" hidden><i class="u"></i><span lang="zh">未核验</span><span lang="en">unverified</span></span></div>
+          </figcaption>
+        </figure>
+        <p class="board-note"><span lang="zh">得分、费用和用时均为六个场景的平均。费用按公开价格和实际用量估算。</span><span lang="en">Score, cost and latency are means of the six scenes. Latency is the wall-clock time of one day, from start to hand-in. Cost is estimated from list prices and logged usage.</span></p>
+      </div>
+
+      <div class="rank reveal">
+        <header class="spend-head rank-head">
+          <div>
+            <h3><span lang="zh">各模型得分</span><span lang="en">Scores by model</span></h3>
+            <p><span lang="zh">每个模型在 <code>motors</code> 模式下的得分。可以加上 <code>nav</code> 对比，按场景查看，或展开逐日成绩。</span><span lang="en">Each model's score in the <code>motors</code> mode. Add <code>nav</code> to compare, pick a scene, or open the daily scores.</span></p>
+          </div>
+          <div class="pf-togs">
+            <button class="pf-tog" data-unv type="button" aria-pressed="false"><i></i><span lang="zh">显示未核验结果</span><span lang="en">Show unverified results</span><b></b></button>
+            <button class="pf-tog" id="board-both" type="button" aria-pressed="false"><i></i><span lang="zh">对比 <code>nav</code></span><span lang="en">Compare with <code>nav</code></span></button>
+          </div>
+        </header>
+        <div class="tabs tabs-board" role="tablist" id="board-tabs"></div>
+        <div class="bars" id="board-bars"></div>
+        <p class="board-note" id="board-note"></p>
+        <button class="days-toggle" id="board-more" type="button" aria-expanded="false" aria-controls="board-detail">
+          <span class="when-closed"><span lang="zh">展开逐日成绩</span><span lang="en">Show daily scores</span></span>
+          <span class="when-open"><span lang="zh">收起逐日成绩</span><span lang="en">Hide daily scores</span></span>
+          <i aria-hidden="true"></i>
+        </button>
+        <div class="detail" id="board-detail" hidden>
+          <div class="legend" id="board-legend"></div>
+          <div class="charts" id="board-charts"></div>
+          <div class="board-table" id="board-table"></div>
+        </div>
+      </div>
+
+      <p class="board-note sub-link"><span lang="zh">想把其他模型或智能体框架列入排行榜？</span><span lang="en">Have results for another model or agent harness?</span> <a href="#submit"><span lang="zh">提交成绩</span><span lang="en">Submit them</span> →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 05 Guide ───────────────────────── -->
+<section class="sec" id="guide">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow"><b>05</b><span lang="zh">评测指南</span><span lang="en">Run it</span></p>
+      <h2><span lang="zh">三步，开考</span><span lang="en">Three steps to an exam</span></h2>
+      <p class="lead">
+        <span lang="zh">一台 Linux x64 机器，不需要 GPU。考试以 <a data-link="harbor" href="#" target="_blank" rel="noopener">Harbor</a> 任务发布，仿真器在预构建的镜像里。</span>
+        <span lang="en">One Linux x64 machine, no GPU. The exams are <a data-link="harbor" href="#" target="_blank" rel="noopener">Harbor</a> tasks; the simulator comes as prebuilt images.</span>
+      </p>
+    </header>
+
+    <ol class="run reveal">
+      <li>
+        <h3><span lang="zh">安装 Harbor</span><span lang="en">Install Harbor</span></h3>
+        <div class="code"><pre><code>uv tool install harbor==0.20.0</code></pre><button class="copy" type="button" data-copy aria-label="Copy"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+      </li>
+      <li>
+        <h3><span lang="zh">取镜像和任务包</span><span lang="en">Get the images and the exams</span></h3>
+        <div class="code"><pre><code>git clone https://github.com/tapeo-ai/robot-daily-exam.git &amp;&amp; cd robot-daily-exam &amp;&amp; bash setup.sh</code></pre><button class="copy" type="button" data-copy aria-label="Copy"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+      </li>
+      <li>
+        <h3><span lang="zh">用你的模型开考</span><span lang="en">Run an exam with your model</span></h3>
+        <div class="code"><pre><code>harbor run -p envs/robot-daily-exam/rdev3-home-10d-motors -a claude-code -m &lt;model&gt; -o runs --job-name &lt;name&gt; -y</code></pre><button class="copy" type="button" data-copy aria-label="Copy"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+      </li>
+    </ol>
+    <div class="run-more reveal">
+      <a class="btn" data-link="guide" href="#" target="_blank" rel="noopener"><span lang="zh">完整文档</span><span lang="en">Full guide</span><i aria-hidden="true">→</i></a>
+      <a class="btn ghost" data-link="dataset" href="#" target="_blank" rel="noopener"><span lang="zh">Harbor Hub 数据集</span><span lang="en">Dataset on Harbor Hub</span><i aria-hidden="true">→</i></a>
+      <span class="run-note"><span lang="zh">模型接口与密钥经环境变量传入</span><span lang="en">Model endpoints and keys go in through environment variables</span></span>
+    </div>
+
+    <div class="submit reveal" id="submit">
+      <header class="spend-head">
+        <h3><span lang="zh">考完之后，提交成绩</span><span lang="en">After the exams, submit your results</span></h3>
+        <p><span lang="zh">欢迎把其他模型或智能体框架的成绩列入排行榜。提交后成绩即列入，标为“未核验”；对照运行记录核对无误后，计入正式排名。</span><span lang="en">Results for other models and agent harnesses are welcome on the leaderboard. An entry is listed as soon as it is submitted, marked unverified; once it has been checked against the runs, it joins the ranking.</span></p>
+      </header>
+      <ol class="sub-steps">
+        <li>
+          <b>01</b>
+          <h4><span lang="zh">上传运行记录</span><span lang="en">Upload the runs</span></h4>
+          <p><span lang="zh">先清除记录里的密钥，再把每次运行公开上传到 Harbor Hub，供核对时查阅。</span><span lang="en">Remove the keys from each run, then upload it to Harbor Hub as public, where it can be checked.</span></p>
+          <div class="code"><pre><code>bash evals/redact_runs.sh runs/&lt;name&gt;
+harbor upload runs/&lt;name&gt; --public</code></pre><button class="copy" type="button" data-copy aria-label="Copy"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+        </li>
+        <li>
+          <b>02</b>
+          <h4><span lang="zh">打包成绩</span><span lang="en">Pack the scores</span></h4>
+          <p><span lang="zh">把各次运行每天的成绩汇成一个文件 <code>score.json</code>。一个模式要六个场景、各十天齐全。</span><span lang="en">Put every run's daily results into one file, <code>score.json</code>. A mode needs all six scenes, ten days each.</span></p>
+          <div class="code"><pre><code>python evals/leaderboard.py --pack score.json</code></pre><button class="copy" type="button" data-copy aria-label="Copy"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+        </li>
+        <li>
+          <b>03</b>
+          <h4><span lang="zh">填表提交</span><span lang="en">Fill in the form</span></h4>
+          <p><span lang="zh">在下面填写机构、模型和智能体框架，选择 <code>score.json</code>。运行记录不用再贴链接：文件里记有每次运行在 Harbor Hub 上的编号。</span><span lang="en">Below, give the organization, the model and the agent harness, and choose <code>score.json</code>. No links to the runs are needed: the file carries each run's job id on Harbor Hub.</span></p>
+        </li>
+      </ol>
+
+      <form class="sub-form" id="sub-form" novalidate>
+        <label class="sub-f"><span><span lang="zh">机构</span><span lang="en">Organization</span></span><input name="org" type="text" maxlength="60" autocomplete="organization" required></label>
+        <label class="sub-f"><span><span lang="zh">模型</span><span lang="en">Model</span></span><input name="model" type="text" maxlength="60" autocomplete="off" required></label>
+        <label class="sub-f"><span><span lang="zh">智能体框架</span><span lang="en">Agent harness</span></span><input name="harness" type="text" maxlength="40" autocomplete="off" required></label>
+        <div class="sub-f half">
+          <span><span lang="zh">成绩文件</span><span lang="en">Score file</span></span>
+          <label class="sub-file"><input name="score" type="file" accept=".json,application/json"><b><span lang="zh">选择 score.json</span><span lang="en">Choose score.json</span></b><em id="sub-name"></em></label>
+          <p class="sub-sum" id="sub-sum" aria-live="polite"></p>
+        </div>
+        <div class="sub-f half" id="sub-cost" hidden></div>
+        <label class="sub-f half"><span><span lang="zh">联系邮箱（选填，不公开）</span><span lang="en">Contact e-mail (optional, not shown)</span></span><input name="contact" type="email" maxlength="120" autocomplete="email"></label>
+        <label class="sub-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <div class="sub-act">
+          <button class="btn" type="submit"><span lang="zh">提交成绩</span><span lang="en">Submit results</span><i aria-hidden="true">→</i></button>
+          <p class="sub-msg" id="sub-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────────────────────── Footer ───────────────────────── -->
+<footer class="foot night">
+  <div class="wrap foot-grid">
+    <div class="foot-cite">
+      <p class="eyebrow"><span lang="zh">引用</span><span lang="en">Cite</span></p>
+      <div class="code"><pre><code id="bibtex">@misc{robotdailyexam2026,
+  title        = {Robot Daily Exam},
+  author       = {{The Robot Daily Exam Authors}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/tapeo-ai/robot-daily-exam}}
+}</code></pre><button class="copy" type="button" data-copy aria-label="Copy"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+    </div>
+    <div class="foot-links">
+      <p class="eyebrow"><span lang="zh">资源</span><span lang="en">Resources</span></p>
+      <ul>
+        <li><a data-link="paper" href="#"><span lang="zh">论文</span><span lang="en">Paper</span></a></li>
+        <li><a data-link="github" href="#" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a data-link="dataset" href="#" target="_blank" rel="noopener"><span lang="zh">Harbor Hub 数据集</span><span lang="en">Dataset on Harbor Hub</span></a></li>
+        <li><a data-link="guide" href="#" target="_blank" rel="noopener"><span lang="zh">评测文档</span><span lang="en">Evaluation guide</span></a></li>
+        <li><a data-link="assets" href="#" target="_blank" rel="noopener"><span lang="zh">资产与许可</span><span lang="en">Assets and licenses</span></a></li>
+      </ul>
+    </div>
+    <div class="foot-legal">
+      <p class="eyebrow"><span lang="zh">许可</span><span lang="en">License</span></p>
+      <p>
+        <span lang="zh">场景、机器人、人物和物体均为第三方资产，来源与许可见“资产与许可”。受场景许可的约束，仿真器渲染的图像与视频仅限非商业的研究与教育用途；办公室、医院、图书馆、餐厅、超市五个场景的画面改编自 GRScenes，依 CC BY-NC-SA 4.0 共享。仓库自身的文件以 MIT 许可发布。</span>
+        <span lang="en">The scenes, robots, people and objects are third-party assets; sources and licenses are listed under “Assets and licenses”. Because of the scenes' licenses, images and videos rendered by the simulator are for non-commercial research and education only. Pictures of the office, hospital, library, restaurant and supermarket are adaptations of GRScenes, shared under CC BY-NC-SA 4.0. The repository's own files are released under the MIT License.</span>
+      </p>
+    </div>
+  </div>
+  <div class="wrap foot-end">
+    <span>Robot Daily Exam</span>
+    <span>© 2026 The Robot Daily Exam Authors</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261208f" defer></script>
+</body>
+</html>

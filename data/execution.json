@@ -1,0 +1,237 @@
+{
+  "asOf": "2026-12-05",
+  "currency": "CNY",
+  "usdToCny": 7,
+  "daysPerModelMode": 60,
+  "daysPerSceneMode": 80,
+  "modelCosts": {
+    "gpt-6.2-astra": {
+      "label": "gpt-6.2-astra",
+      "nav": 122.65,
+      "motors": 174.62
+    },
+    "gpt-6.2-sol": {
+      "label": "gpt-6.2-sol",
+      "nav": 66.98,
+      "motors": 68.55
+    },
+    "kimi-k3.1-pro": {
+      "label": "kimi-k3.1-pro",
+      "nav": 24.88,
+      "motors": 30.13
+    },
+    "deepseek-v4.1-flash": {
+      "label": "deepseek-v4.1-flash",
+      "nav": 3.53,
+      "motors": 4.97
+    },
+    "qwen4-max": {
+      "label": "qwen4-max",
+      "nav": 16.55,
+      "motors": 20.15
+    },
+    "kimi-k3": {
+      "label": "kimi-k3",
+      "nav": 104.58,
+      "motors": 109.66
+    },
+    "qwen3.8-flash": {
+      "label": "qwen3.8-flash",
+      "nav": 5.87,
+      "motors": 5.92
+    },
+    "qwen3.8-27b": {
+      "label": "qwen3.8-27b",
+      "nav": 32.05,
+      "motors": 35.07
+    }
+  },
+  "executionMinutes": {
+    "home": {
+      "nav": {
+        "wall": 158,
+        "robot": 14.4
+      },
+      "motors": {
+        "wall": 165,
+        "robot": 12.9
+      }
+    },
+    "office": {
+      "nav": {
+        "wall": 103,
+        "robot": 11.0
+      },
+      "motors": {
+        "wall": 122,
+        "robot": 15.9
+      }
+    },
+    "hospital": {
+      "nav": {
+        "wall": 101,
+        "robot": 12.3
+      },
+      "motors": {
+        "wall": 99,
+        "robot": 13.9
+      }
+    },
+    "library": {
+      "nav": {
+        "wall": 118,
+        "robot": 14.1
+      },
+      "motors": {
+        "wall": 136,
+        "robot": 17.2
+      }
+    },
+    "restaurant": {
+      "nav": {
+        "wall": 106,
+        "robot": 17.1
+      },
+      "motors": {
+        "wall": 141,
+        "robot": 19.3
+      }
+    },
+    "supermarket": {
+      "nav": {
+        "wall": 141,
+        "robot": 15.3
+      },
+      "motors": {
+        "wall": 174,
+        "robot": 15.8
+      }
+    },
+    "all": {
+      "nav": {
+        "wall": 121,
+        "robot": 14.0
+      },
+      "motors": {
+        "wall": 139,
+        "robot": 15.8
+      }
+    }
+  },
+  "totalOutputTokens": {
+    "gpt-6.2-astra": {
+      "nav": 1383592,
+      "motors": 2105742
+    },
+    "gpt-6.2-sol": {
+      "nav": 3196527,
+      "motors": 3735945
+    },
+    "kimi-k3.1-pro": {
+      "nav": 2651565,
+      "motors": 3288810
+    },
+    "deepseek-v4.1-flash": {
+      "nav": 16344016,
+      "motors": 22649286
+    },
+    "qwen4-max": {
+      "nav": 5808210,
+      "motors": 6681343
+    },
+    "kimi-k3": {
+      "nav": 10868584,
+      "motors": 12735701
+    },
+    "qwen3.8-flash": {
+      "nav": 17464649,
+      "motors": 18196978
+    },
+    "qwen3.8-27b": {
+      "nav": 23398992,
+      "motors": 26082393
+    }
+  },
+  "modelExecutionMinutes": {
+    "gpt-6.2-astra": {
+      "nav": {
+        "wall": 129.9849632,
+        "robot": 17.4313473
+      },
+      "motors": {
+        "wall": 179.1302793,
+        "robot": 17.1511111
+      }
+    },
+    "gpt-6.2-sol": {
+      "nav": {
+        "wall": 183.8401047,
+        "robot": 18.0696112
+      },
+      "motors": {
+        "wall": 190.9716634,
+        "robot": 15.3341944
+      }
+    },
+    "deepseek-v4.1-flash": {
+      "nav": {
+        "wall": 82.8107691,
+        "robot": 13.130889
+      },
+      "motors": {
+        "wall": 108.2365724,
+        "robot": 14.9791389
+      }
+    },
+    "kimi-k3.1-pro": {
+      "nav": {
+        "wall": 125.9054057,
+        "robot": 8.932
+      },
+      "motors": {
+        "wall": 127.9921656,
+        "robot": 9.0580417
+      }
+    },
+    "qwen4-max": {
+      "nav": {
+        "wall": 68.367374,
+        "robot": 13.4982084
+      },
+      "motors": {
+        "wall": 75.8034546,
+        "robot": 16.6422361
+      }
+    },
+    "kimi-k3": {
+      "nav": {
+        "wall": 138.9434505,
+        "robot": 14.9573195
+      },
+      "motors": {
+        "wall": 168.3414782,
+        "robot": 23.4583472
+      }
+    },
+    "qwen3.8-27b": {
+      "nav": {
+        "wall": 116.5526614,
+        "robot": 9.4723611
+      },
+      "motors": {
+        "wall": 132.4616621,
+        "robot": 13.2289583
+      }
+    },
+    "qwen3.8-flash": {
+      "nav": {
+        "wall": 123.4171438,
+        "robot": 16.543875
+      },
+      "motors": {
+        "wall": 132.553455,
+        "robot": 16.8376666
+      }
+    }
+  }
+}
