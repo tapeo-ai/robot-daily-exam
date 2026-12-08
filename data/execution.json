@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-05",
   "currency": "CNY",
   "usdToCny": 7,
   "daysPerModelMode": 60,
-  "daysPerSceneMode": 90,
+  "daysPerSceneMode": 80,
   "modelCosts": {
     "gpt-6.2-astra": {
       "label": "gpt-6.2-astra",
@@ -44,82 +44,77 @@
       "label": "qwen3.8-27b",
       "nav": 32.05,
       "motors": 35.07
-    },
-    "grok-4.7": {
-      "label": "grok-4.7",
-      "nav": 122.9,
-      "motors": 78.98
     }
   },
   "executionMinutes": {
     "home": {
       "nav": {
-        "wall": 143,
-        "robot": 12.8
+        "wall": 158,
+        "robot": 14.4
       },
       "motors": {
-        "wall": 153,
-        "robot": 11.6
+        "wall": 165,
+        "robot": 12.9
       }
     },
     "office": {
       "nav": {
-        "wall": 102,
-        "robot": 9.8
+        "wall": 103,
+        "robot": 11.0
       },
       "motors": {
-        "wall": 114,
-        "robot": 14.3
-      }
-    },
-    "library": {
-      "nav": {
-        "wall": 114,
-        "robot": 12.5
-      },
-      "motors": {
-        "wall": 124,
-        "robot": 15.3
+        "wall": 122,
+        "robot": 15.9
       }
     },
     "hospital": {
       "nav": {
-        "wall": 93,
-        "robot": 10.9
+        "wall": 101,
+        "robot": 12.3
       },
       "motors": {
-        "wall": 90,
-        "robot": 12.4
+        "wall": 99,
+        "robot": 13.9
+      }
+    },
+    "library": {
+      "nav": {
+        "wall": 118,
+        "robot": 14.1
+      },
+      "motors": {
+        "wall": 136,
+        "robot": 17.2
       }
     },
     "restaurant": {
       "nav": {
-        "wall": 102,
-        "robot": 15.2
+        "wall": 106,
+        "robot": 17.1
       },
       "motors": {
-        "wall": 128,
-        "robot": 17.2
+        "wall": 141,
+        "robot": 19.3
       }
     },
     "supermarket": {
       "nav": {
-        "wall": 131,
-        "robot": 13.6
+        "wall": 141,
+        "robot": 15.3
       },
       "motors": {
-        "wall": 159,
-        "robot": 14.2
+        "wall": 174,
+        "robot": 15.8
       }
     },
     "all": {
       "nav": {
-        "wall": 114,
-        "robot": 12.5
+        "wall": 121,
+        "robot": 14.0
       },
       "motors": {
-        "wall": 128,
-        "robot": 14.2
+        "wall": 139,
+        "robot": 15.8
       }
     }
   },
@@ -155,10 +150,6 @@
     "qwen3.8-27b": {
       "nav": 23398992,
       "motors": 26082393
-    },
-    "grok-4.7": {
-      "nav": 1304364,
-      "motors": 918323
     }
   },
   "modelExecutionMinutes": {
@@ -240,16 +231,6 @@
       "motors": {
         "wall": 132.553455,
         "robot": 16.8376666
-      }
-    },
-    "grok-4.7": {
-      "nav": {
-        "wall": 56.5839768,
-        "robot": 0.2787361
-      },
-      "motors": {
-        "wall": 35.4568409,
-        "robot": 0.7481667
       }
     }
   }
