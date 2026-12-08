@@ -54,4 +54,4 @@ else
   pk_ok || { echo "the download did not leave the 17 packages of $DATASET in $PK/" >&2; exit 1; }
 fi
 say "packages in $PK/: $(ls -d $PK/rdev3-* | wc -l | tr -d ' ')"
-say "done. Next: evals/README.md, step 4 (the ground-truth robot on the one-request exam, about 10 minutes)"
+say "done. Next: evals/README.md, step 4 (check that the simulator comes up on this machine)"

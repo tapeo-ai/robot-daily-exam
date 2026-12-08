@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """The leaderboard from finished runs: one row per run, every day shown (requests done / NPC satisfaction), no averages.
 
-    python evals/leaderboard.py [runs_dir ...] [--csv out.csv] [--gt] [--pack score.json]
+    python evals/leaderboard.py [runs_dir ...] [--csv out.csv] [--pack score.json]
 
 runs_dir: one or more folders that hold run folders (default: runs/ of this workspace). Put everybody's runs/ side by
 side and name them all. A run is read from what Harbor and the verifier wrote: config.json (harness, model), the task
 package's name (version, venue, days, mode) and steps/d<k>/verifier/reward.json (the day's score). Days that have no
-score yet show as "..". --gt also lists the ground-truth robot's runs.
+score yet show as "..".
 A day on which some colour camera images were drawn by MuJoCo instead of the drawn venue (the render sidecar was
 down: `camera_fallbacks` in reward.json, or `render_fallback` events in the day's world log) is
 flagged "fb<N>" in its cell: its score was not obtained under the exam's normal conditions.
@@ -32,7 +32,7 @@ TASK = re.compile(r"^(rde[a-z0-9]*)-([a-z]+)-(\d+)d(w?)-([a-z]+)$")
 def read_run(run: Path) -> dict | None:
     try:
         cfg = json.loads((run / "config.json").read_text())
-        agent = (cfg.get("agents") or [{"name": "oracle"}])[0]     # Harbor leaves its default agent out
+        agent = (cfg.get("agents") or [])[0]
         m = TASK.match(Path(cfg["tasks"][0]["path"]).name)
     except (OSError, ValueError, KeyError, IndexError):
         return None
@@ -84,11 +84,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dirs", nargs="*", default=[str(Path(__file__).resolve().parents[1] / "runs")])
     ap.add_argument("--csv")
-    ap.add_argument("--gt", action="store_true")
     ap.add_argument("--pack", metavar="score.json", help="write one file with every run's daily results, for a leaderboard entry")
     a = ap.parse_args()
     runs = [r for d in a.dirs for p in sorted(Path(d).iterdir()) if p.is_dir() and (r := read_run(p))]
-    runs = [r for r in runs if a.gt or r["harness"] != "oracle"]
     if not runs:
         sys.exit("no runs with a config.json of a Robot Daily Exam task under " + ", ".join(a.dirs))
     runs.sort(key=lambda r: (r["mode"], r["model"], r["harness"],

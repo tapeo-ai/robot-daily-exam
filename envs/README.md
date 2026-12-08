@@ -31,7 +31,7 @@ That makes 12 exams (six scenes, two modes). The other 5 packages are `mini-v2`,
 | `rdev3-mini-v2-1d-nav-mobile_aloha` | Mobile ALOHA |
 | `rdev3-mini-v2-1d-nav-franka_mobile` | Franka Mobile |
 
-The robot API is the same on every robot. What differs (joint names, gripper range, cameras, whether the base can move sideways) is in `kinematics.json` and in the day's instruction. The ground-truth robot solves `mini-v2` on all five.
+The robot API is the same on every robot. What differs (joint names, gripper range, cameras, whether the base can move sideways) is in `kinematics.json` and in the day's instruction.
 
 ## What a package holds
 
@@ -50,7 +50,6 @@ The robot API is the same on every robot. What differs (joint names, gripper ran
                             Mounted into the world container only. The agent never sees it
     render/stage.json       what the render container loads: scene, robot, people, items
   steps/d<k>/               one step per day
-    solution/solve.sh       the ground-truth robot's entry (harbor -a oracle)
     instruction.md          the instruction for day k
     workdir/setup.sh        puts the day's files into the agent's working directory
     tests/test.sh           fetches the day's score from the world container and writes the reward
@@ -62,7 +61,7 @@ The robot API is the same on every robot. What differs (joint names, gripper ran
 | Container | What it is |
 |---|---|
 | `main` | The agent's computer: the harness (Claude Code or Codex), the robot client, the working directory |
-| `world` | The simulator: physics, the people, scoring, the ground-truth robot. The hidden rules exist only here. The agent reaches it only through the robot API |
+| `world` | The simulator: physics, the people, scoring. The hidden rules exist only here. The agent reaches it only through the robot API |
 | `render` | Draws what the robot's colour cameras see (Blender, CPU) and, in its idle time, the day's replay video |
 
 The harness calls the agent's model itself, the way Harbor runs it; nothing in the package converts between API formats. The model that plays the people is called from the `world` container, in OpenAI chat completions.

@@ -9,7 +9,7 @@ The exams run in three prebuilt images, the same on every machine. Nothing is bu
 | 1 | Install Docker, uv and Harbor | A few minutes |
 | 2 | Get the repository | Seconds |
 | 3 | `bash setup.sh`: fetch the images and the exam packages | Depends on your network (about 12 GB of images) |
-| 4 | Run the ground-truth check (no model needed) | About 10 minutes |
+| 4 | Check that the simulator comes up (no model needed) | Minutes, once per machine |
 | 5 | Set the two model endpoints | A few minutes |
 | 6 | Run the one-request exam, then the exams (one `harbor run` each) | One-request exam: ten minutes to an hour. An exam: 3 to 5 hours a day, for 10 days |
 | 7 | When everything has finished, `python evals/leaderboard.py` prints the table | Seconds |
@@ -70,22 +70,17 @@ It does two things. It pulls the three images into this machine's Docker (the sa
 
 On success it lists the three images and the number of packages under `envs/robot-daily-exam/` (17: six scenes in two modes make 12, plus the 5 one-request exams), and prints `done`.
 
-## 4. The ground-truth check
+## 4. Check the machine
 
-The ground-truth robot is our own full-marks solution. It needs no model and no key. Run it first, to see that the machine is in order:
-
-```bash
-RDE_GT=1 RDE_NPC_BACKEND=off harbor run -p envs/examples/rdev3-mini-v2-1d-nav -a oracle \
-  --agent-timeout-multiplier 6 -o runs --job-name gt_mini -y
-```
-
-It takes about 10 minutes. Look at the result:
+Before you spend a model's budget, see that the simulator comes up on this machine. This starts the world of the one-request exam and needs no model and no key:
 
 ```bash
-cat runs/gt_mini/*/steps/d1/verifier/reward.json
+RDE_NPC_BACKEND=off harbor task start-env -p envs/examples/rdev3-mini-v2-1d-nav
 ```
 
-`"done_rule": 1, "requests": 1, "camera_fallbacks": 0` is a pass. The same directory should also hold the replay video that is made automatically, `runs/gt_mini/*/steps/d1/artifacts/world/d1/film/replay.mp4` (see step 7).
+The scene compiles the first time: a few minutes for this one, 10 minutes and more for the supermarket (it is cached afterwards, per machine). It is in order when the world and the camera sidecar both report healthy. Stop it with `docker compose down` in the directory it names, or leave it: the exam starts its own.
+
+If it does not come up, the usual causes are too little memory (8 GB is not enough for the big scenes), a missing `rde-scene-cache` volume, or the images not loaded — step 3.
 
 ## 5. Prepare the two model endpoints
 
@@ -186,7 +181,7 @@ The same request can be given to other robots. There are 5 packages, all in `nav
 | `rdev3-mini-v2-1d-nav-mobile_aloha` | Mobile ALOHA |
 | `rdev3-mini-v2-1d-nav-franka_mobile` | Franka Mobile |
 
-The other four packages are in `envs/robot-daily-exam/`. The interface stays the same from robot to robot (`step`, `observe`, `go_to`, `move_eef`, and so on); the differences are in `kinematics.json` and in the day's instruction. The ground-truth robot scores 1/1 on all five.
+The other four packages are in `envs/robot-daily-exam/`. The interface stays the same from robot to robot (`step`, `observe`, `go_to`, `move_eef`, and so on); the differences are in `kinematics.json` and in the day's instruction.
 
 ### The exams
 
@@ -259,7 +254,7 @@ runs/<job name>/*/steps/d<k>/artifacts/world/d<k>/film/replay.json    frames pla
 - It shows the stretches in which the robot works with its hands: picking up, carrying, putting down, and the moments around a drop. The picture quality is that of the robot's camera images.
 - The render container that draws the camera images draws it in its idle time. Camera requests always come first, so the agent's images are not affected.
 - In a large scene a frame takes several seconds. When the renderer cannot keep up, fewer frames are drawn, so the videos of the library, the hospital and the supermarket have fewer frames and look jumpy. At the end of a day at most 90 more seconds are spent on catching up and encoding; then the video is cut off.
-- The replay adds a little wall-clock time to a day (for the ground-truth robot: about 1 minute in the one-request exam, about 8 minutes for a day in the library). It uses no robot time and does not change the score.
+- The replay adds a little wall-clock time to a day (about 1 minute in the one-request exam, about 8 minutes for a day in the library). It uses no robot time and does not change the score.
 - To turn it off: `RDE_REPLAY=0`. The limit at the end of a day: `RDE_REPLAY_DAY_S` (seconds, 90 by default).
 
 When all runs have finished, one command prints the table:
@@ -275,7 +270,6 @@ There is one row per exam and one cell per day, showing requests done / requests
 | `python evals/leaderboard.py` | Reads this repository's `runs/` |
 | `python evals/leaderboard.py <dir1> <dir2>` | Puts the `runs/` of several people or machines into one table |
 | `python evals/leaderboard.py --csv out.csv` | Also saves the details, one row per day |
-| `python evals/leaderboard.py --gt` | Lists the ground-truth robot's runs as well |
 | `python evals/leaderboard.py --pack score.json` | Also writes `score.json`, the one file a leaderboard entry needs (see below) |
 
 What each file in `runs/` means is described in [runs/README.md](../runs/README.md).
