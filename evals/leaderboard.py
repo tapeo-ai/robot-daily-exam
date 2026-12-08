@@ -11,7 +11,8 @@ A day on which some colour camera images were drawn by MuJoCo instead of the dra
 down: `camera_fallbacks` in reward.json, or `render_fallback` events in the day's world log) is
 flagged "fb<N>" in its cell: its score was not obtained under the exam's normal conditions.
 --pack writes everything a leaderboard entry needs into one file, score.json: for every run its package, harness and
-model, and for every day the verifier's result, how long the agent worked and what the harness reported as its cost.
+model, its job id (the id under which `harbor upload` puts the run on Harbor Hub), and for every day the verifier's
+result, how long the agent worked and what the harness reported as its cost.
 Nothing else of a run goes into it (no logs, no conversations, no keys, no paths of your machine).
 """
 from __future__ import annotations
@@ -70,7 +71,11 @@ def read_run(run: Path) -> dict | None:
                 pass
             if isinstance(ag.get("cost_usd"), (int, float)):
                 days[k]["cost_usd"] = round(ag["cost_usd"], 4)
-    return {"run": run.name, "package": m[0], "venue": m[2], "n_days": int(m[3]),
+    try:
+        job_id = json.loads((run / "result.json").read_text()).get("id")       # Harbor Hub lists the run under this id
+    except (OSError, ValueError):
+        job_id = None
+    return {"run": run.name, "job_id": job_id, "package": m[0], "venue": m[2], "n_days": int(m[3]),
             "mode": m[5], "harness": agent.get("name") or "?", "model": (agent.get("model_name") or "-").split("/")[-1],
             "days": days}
 
@@ -92,12 +97,14 @@ def main():
         keep = ("reward", "done_rule", "requests", "npc_completion", "npc_satisfaction", "drops", "breaks",
                 "camera_fallbacks", "minutes", "cost_usd")
         out = {"format": "rde-score/1", "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-               "runs": [{**{x: r[x] for x in ("run", "package", "venue", "mode", "n_days", "harness", "model")},
+               "runs": [{**{x: r[x] for x in ("run", "job_id", "package", "venue", "mode", "n_days", "harness", "model")},
                          "days": [{"day": k, **{x: d[x] for x in keep if d.get(x) is not None}}
                                   for k, d in sorted(r["days"].items())]} for r in runs]}
         Path(a.pack).write_text(json.dumps(out, indent=1) + "\n")
         short = [r["run"] for r in runs if len(r["days"]) < r["n_days"]]
         print(f"{a.pack}: {len(runs)} run(s)" + (f"; not finished yet: {', '.join(short)}" if short else ""), file=sys.stderr)
+        print("The runs are looked up on Harbor Hub by their job ids: upload each one with `harbor upload runs/<job name> --public`.",
+              file=sys.stderr)
     n = max(r["n_days"] for r in runs)
     head = ["mode", "model", "harness", "venue", "run"] + [f"d{k}" for k in range(1, n + 1)]
     rows = []

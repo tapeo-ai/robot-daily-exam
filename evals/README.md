@@ -288,8 +288,8 @@ Results for other models and agent harnesses are welcome on the leaderboard of t
 |---|---|
 | 1 | Remove the keys from each run and upload it to Harbor Hub as public, so that it can be checked: `bash evals/redact_runs.sh runs/<job name>`, then `harbor upload runs/<job name> --public` (`harbor auth login` once before) |
 | 2 | Pack the scores: `python evals/leaderboard.py --pack score.json`. Keep in `runs/` only the runs you submit, one per scene and mode, or name a folder that holds just those |
-| 3 | On the website, at the end of the "Run it" section, fill in the form: organization, model, agent harness, the links to the uploaded runs, and `score.json` |
+| 3 | On the website, at the end of the "Run it" section, fill in the form: organization, model, agent harness, and `score.json` |
 
-`score.json` holds, for every run, its package, harness and model, and for every day the verifier's result (`reward.json`), how long the agent worked and the cost the harness reported. Nothing else of a run goes into it.
+`score.json` holds, for every run, its package, harness and model, its job id, and for every day the verifier's result (`reward.json`), how long the agent worked and the cost the harness reported. Nothing else of a run goes into it. The job id is the one Harbor Hub lists the uploaded run under (`https://hub.harborframework.com/jobs/<job id>`), so no links have to be given: the entry is checked against the runs found there.
 
 An entry is listed as soon as it is submitted, marked unverified. Once it has been checked against the uploaded runs, the mark is removed and the entry joins the ranking.
