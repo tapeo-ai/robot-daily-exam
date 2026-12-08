@@ -1,6 +1,6 @@
 <p align="center">
-  <img src=".github/brand/banner-light.svg#gh-light-mode-only" width="880" alt="Robot Daily Exam: Benchmarking Agentic Robot Control and Self-Improvement over Days">
-  <img src=".github/brand/banner-dark.svg#gh-dark-mode-only" width="880" alt="Robot Daily Exam: Benchmarking Agentic Robot Control and Self-Improvement over Days">
+  <img src=".github/brand/banner-light.svg#gh-light-mode-only" width="880" alt="Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work">
+  <img src=".github/brand/banner-dark.svg#gh-dark-mode-only" width="880" alt="Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work">
 </p>
 
 <p align="center">
