@@ -276,5 +276,20 @@ There is one row per exam and one cell per day, showing requests done / requests
 | `python evals/leaderboard.py <dir1> <dir2>` | Puts the `runs/` of several people or machines into one table |
 | `python evals/leaderboard.py --csv out.csv` | Also saves the details, one row per day |
 | `python evals/leaderboard.py --gt` | Lists the ground-truth robot's runs as well |
+| `python evals/leaderboard.py --pack score.json` | Also writes `score.json`, the one file a leaderboard entry needs (see below) |
 
 What each file in `runs/` means is described in [runs/README.md](../runs/README.md).
+
+## Submitting to the leaderboard
+
+Results for other models and agent harnesses are welcome on the leaderboard of the project website. A mode (`motors` or `nav`) is listed when all six scenes have their full ten days.
+
+| Step | What you do |
+|---|---|
+| 1 | Remove the keys from each run and upload it to Harbor Hub as public, so that it can be checked: `bash evals/redact_runs.sh runs/<job name>`, then `harbor upload runs/<job name> --public` (`harbor auth login` once before) |
+| 2 | Pack the scores: `python evals/leaderboard.py --pack score.json`. Keep in `runs/` only the runs you submit, one per scene and mode, or name a folder that holds just those |
+| 3 | On the website, at the end of the "Run it" section, fill in the form: organization, model, agent harness, the links to the uploaded runs, and `score.json` |
+
+`score.json` holds, for every run, its package, harness and model, and for every day the verifier's result (`reward.json`), how long the agent worked and the cost the harness reported. Nothing else of a run goes into it.
+
+An entry is listed as soon as it is submitted, marked unverified. Once it has been checked against the uploaded runs, the mark is removed and the entry joins the ranking.
