@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robot Daily Exam</title>
-<meta name="description" content="Robot Daily Exam (RDE): a benchmark for LLM agents that control a robot. An agent works as the robot of a simulated place for ten consecutive days, with ten requests a day.">
+<meta name="description" content="Robot Daily Exam (RDE): a benchmark for LLM agents that control a robot. An agent works as the robot of a simulated scene for ten consecutive days, with ten subtasks a day.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -63,8 +63,8 @@
 
     <div class="hero-row rise" style="--d:2">
       <p class="hero-lead">
-        <span lang="zh">让智能体在仿真的场所里当机器人：人们一天提出十个请求，它自己写代码去看、去走、去拿放。连考十天。</span>
-        <span lang="en">An agent works as the robot of a simulated place. People ask it for ten things a day, and it writes its own code to see, drive and handle them. For ten days.</span>
+        <span lang="zh">智能体在仿真场景中充当机器人，连续工作十天：用户每天提出十项子任务，智能体自行编写代码完成感知、导航与操作。</span>
+        <span lang="en">An agent works as the robot of a simulated scene for ten consecutive days. Users give it ten subtasks a day, and it writes its own code to perceive, navigate and manipulate.</span>
       </p>
       <ul class="hero-links">
         <li><a data-link="paper" href="#" target="_blank" rel="noopener"><span lang="zh">论文</span><span lang="en">Paper</span></a></li>
@@ -91,9 +91,9 @@
 
     <dl class="stats">
       <div><dt>6</dt><dd><b><span lang="zh">个场景</span><span lang="en">scenes</span></b><span lang="zh">家、办公室、图书馆、医院、餐厅、超市</span><span lang="en">home, office, library, hospital, restaurant, supermarket</span></dd></div>
-      <div><dt>10</dt><dd><b><span lang="zh">天</span><span lang="en">days</span></b><span lang="zh">在同一个场景里连续考</span><span lang="en">in a row, in one scene</span></dd></div>
-      <div><dt>10</dt><dd><b><span lang="zh">个请求 / 天</span><span lang="en">requests a day</span></b><span lang="zh">发生在同一个世界里</span><span lang="en">all in one world</span></dd></div>
-      <div><dt>5</dt><dd><b><span lang="zh">款机器人</span><span lang="en">robots</span></b>R1 Pro · Vega-1 · G1 · Mobile ALOHA · Franka Mobile</dd></div>
+      <div><dt>10</dt><dd><b><span lang="zh">天</span><span lang="en">days</span></b><span lang="zh">在同一场景中连续进行</span><span lang="en">consecutive, in one scene</span></dd></div>
+      <div><dt>10</dt><dd><b><span lang="zh">项子任务 / 天</span><span lang="en">subtasks a day</span></b><span lang="zh">在同一场景中依次进行</span><span lang="en">in sequence, in one scene</span></dd></div>
+      <div><dt>5</dt><dd><b><span lang="zh">种机器人本体</span><span lang="en">embodiments</span></b>R1 Pro · Vega-1 · G1 · Mobile ALOHA · Franka Mobile</dd></div>
     </dl>
   </div>
 </section>
@@ -103,30 +103,30 @@
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="eyebrow"><b>01</b><span lang="zh">概览</span><span lang="en">Overview</span></p>
-      <h2><span lang="zh">一场以“天”为单位的考试</span><span lang="en">An exam measured in days</span></h2>
+      <h2><span lang="zh">以“天”为评测单元</span><span lang="en">An exam measured in days</span></h2>
     </header>
 
     <div class="exam reveal">
-      <figure class="grid10 dots" id="grid10" aria-label="10 days × 10 requests">
+      <figure class="grid10 dots" id="grid10" aria-label="10 days × 10 subtasks">
         <div class="g-in" id="g-in"></div>
-        <figcaption><span><span class="g-now" id="g-now"></span><span class="g-what" id="g-what"></span></span><span class="g-cap"><i class="k-done"></i><span lang="zh">成功</span><span lang="en">success</span><i class="k-miss"></i><span lang="zh">失败</span><span lang="en">fail</span><em><span lang="zh">示意</span><span lang="en">illustration</span></em></span><span class="g-eq"><span lang="zh">一场考试 = 10 天 × 10 个请求</span><span lang="en">one exam = 10 days × 10 requests</span></span></figcaption>
+        <figcaption><span><span class="g-now" id="g-now"></span><span class="g-what" id="g-what"></span></span><span class="g-cap"><i class="k-done"></i><span lang="zh">成功</span><span lang="en">success</span><i class="k-miss"></i><span lang="zh">失败</span><span lang="en">fail</span><em><span lang="zh">示意</span><span lang="en">illustration</span></em></span><span class="g-eq"><span lang="zh">一场考试 = 10 天 × 10 项子任务</span><span lang="en">one exam = 10 days × 10 subtasks</span></span></figcaption>
       </figure>
       <ol class="facts">
         <li>
-          <h3><span lang="zh">一天，十个请求</span><span lang="en">One day, ten requests</span></h3>
-          <p><span lang="zh">发生在同一个世界里，中途不复位。</span><span lang="en">All in one world, with no reset in between.</span></p>
+          <h3><span lang="zh">每天十项子任务</span><span lang="en">One day, ten subtasks</span></h3>
+          <p><span lang="zh">在同一场景中依次进行，中途不复位。</span><span lang="en">All in one scene, with no reset in between.</span></p>
         </li>
         <li>
-          <h3><span lang="zh">连考十天</span><span lang="en">Ten days in a row</span></h3>
-          <p><span lang="zh">留到第二天的，只有它自己写下的代码和笔记。</span><span lang="en">Only the code and notes it wrote carry over to the next day.</span></p>
+          <h3><span lang="zh">连续十天</span><span lang="en">Ten consecutive days</span></h3>
+          <p><span lang="zh">跨天保留的只有智能体自己写下的代码与笔记。</span><span lang="en">Only the code and notes the agent wrote carry over to the next day.</span></p>
         </li>
         <li>
-          <h3><span lang="zh">按世界的状态评分</span><span lang="en">Scored on the state of the world</span></h3>
-          <p><span lang="zh">东西到位、立着、完好，才算做成。</span><span lang="en">Done means in place, upright and intact.</span></p>
+          <h3><span lang="zh">按场景的最终状态评分</span><span lang="en">Scored on the final state of the scene</span></h3>
+          <p><span lang="zh">物品到位、直立且完好，才计为完成。</span><span lang="en">Done means in place, upright and intact.</span></p>
         </li>
         <li>
-          <h3><span lang="zh">约定俗成的做法</span><span lang="en">Ways of doing things</span></h3>
-          <p><span lang="zh">没有人写下来，机器人从抱怨和差错中得知。</span><span lang="en">Nobody writes them down. The robot learns them from complaints and mistakes.</span></p>
+          <h3><span lang="zh">环境隐藏信息</span><span lang="en">Hidden context</span></h3>
+          <p><span lang="zh">任务中不作说明，智能体从用户反馈与失误中掌握。</span><span lang="en">The subtasks do not state it. The agent learns it from users’ feedback and its own mistakes.</span></p>
         </li>
       </ol>
     </div>
@@ -140,8 +140,8 @@
       <p class="eyebrow"><b>02</b><span lang="zh">场景</span><span lang="en">Scenes</span></p>
       <h2><span lang="zh">六个场景，各自的一天</span><span lang="en">Six scenes, a day in each</span></h2>
       <p class="lead">
-        <span lang="zh">真值机器人（我们的参考解法）完成各场景第 1 天的跟拍。点选请求，跳到对应的片段。</span>
-        <span lang="en">The ground-truth robot, our reference solution, through day 1 of each scene. Select a request to jump to it.</span>
+        <span lang="zh">真值机器人（我们的参考解法）完成各场景第 1 天的跟拍。点选子任务，跳到对应的片段。</span>
+        <span lang="en">The ground-truth robot, our reference solution, through day 1 of each scene. Select a subtask to jump to it.</span>
       </p>
     </header>
 
@@ -183,10 +183,10 @@
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="eyebrow"><b>03</b><span lang="zh">机器人</span><span lang="en">Robots</span></p>
-      <h2><span lang="zh">五款机器人，两种控制模式</span><span lang="en">Five robots, two control modes</span></h2>
+      <h2><span lang="zh">五种机器人本体，两种控制模式</span><span lang="en">Five embodiments, two control modes</span></h2>
       <p class="lead">
-        <span lang="zh">同一个世界可以换上不同的机器人。计入成绩的考试使用 Galaxea R1 Pro，单任务考试 <code>mini-v2</code> 覆盖全部五款。</span>
-        <span lang="en">The same world takes different robots. The exams that count use the Galaxea R1 Pro; the one-request exam <code>mini-v2</code> covers all five.</span>
+        <span lang="zh">同一场景可更换不同的机器人本体。正式考试使用 Galaxea R1 Pro，单任务考试 <code>mini-v2</code> 覆盖全部五种。</span>
+        <span lang="en">The same scene takes different embodiments. The exams that count use the Galaxea R1 Pro; the one-subtask exam <code>mini-v2</code> covers all five.</span>
       </p>
     </header>
 
@@ -216,15 +216,15 @@
     <div class="modes reveal">
       <article class="mode">
         <h3><code>nav</code></h3>
-        <p class="mode-sum"><span lang="zh">内置行走与伸手的基本能力</span><span lang="en">Built-in primitives for driving and reaching</span></p>
+        <p class="mode-sum"><span lang="zh">内置移动与伸臂的动作原语</span><span lang="en">Built-in primitives for driving and reaching</span></p>
         <p class="chips"><code>go_to()</code><code>move_eef()</code><code>localize()</code></p>
-        <p class="mode-left"><span lang="zh">看、抓、放，由智能体自己写代码完成。</span><span lang="en">Seeing, grasping and placing are code the agent writes.</span></p>
+        <p class="mode-left"><span lang="zh">感知、抓取与放置由智能体自行编写代码完成。</span><span lang="en">Perception, grasping and placing are code the agent writes.</span></p>
       </article>
       <article class="mode">
         <h3><code>motors</code></h3>
-        <p class="mode-sum"><span lang="zh">只有电机指令和传感器</span><span lang="en">Motor commands and sensors only</span></p>
+        <p class="mode-sum"><span lang="zh">电机级控制：仅有电机指令与传感器</span><span lang="en">Motor-level control: motor commands and sensors only</span></p>
         <p class="chips"><span><span lang="zh">关节</span><span lang="en">joints</span></span><span><span lang="zh">夹爪</span><span lang="en">grippers</span></span><span><span lang="zh">底盘</span><span lang="en">base</span></span></p>
-        <p class="mode-left"><span lang="zh">定位、路径规划、手臂怎样运动，也由智能体完成。</span><span lang="en">Localisation, path planning and arm motion are the agent's job too.</span></p>
+        <p class="mode-left"><span lang="zh">定位、路径规划与手臂运动同样由智能体完成。</span><span lang="en">Localisation, path planning and arm motion are the agent's job too.</span></p>
       </article>
     </div>
   </div>
@@ -415,6 +415,6 @@ harbor upload runs/&lt;name&gt; --public</code></pre><button class="copy" type="
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20261208f" defer></script>
+<script src="assets/js/main.js?v=20261210a" defer></script>
 </body>
 </html>

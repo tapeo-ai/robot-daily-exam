@@ -895,7 +895,7 @@
             if (x == null) { cells += '<span class="cell na">·</span>'; continue; }
             var tip = (zh ? '第 ' + (d + 1) + ' 天 · ' : 'Day ' + (d + 1) + ' · ') + Number(x.toFixed(2)) + '/100' +
               (scene === ALL ? (zh ? ' · 六个场景平均' : ' · mean of six scenes') : '') +
-              (dn[d] != null ? (zh ? ' · 做成 ' + dn[d] + '/' + lb.requestsPerDay : ' · ' + dn[d] + '/' + lb.requestsPerDay + ' done') : '');
+              (dn[d] != null ? (zh ? ' · 完成 ' + dn[d] + '/' + lb.requestsPerDay : ' · ' + dn[d] + '/' + lb.requestsPerDay + ' done') : '');
             cells += '<span class="cell' + (x >= 46 ? ' hi' : '') + (d < 3 ? ' tip-l' : d > days - 4 ? ' tip-r' : '') + '" style="--v:' + (x / 100).toFixed(2) + '" data-tip="' + tip + '">' + Number(formatScore(x)) + '</span>';
           }
           return (ki === 0 ? '<div class="b-name"><b>' + esc(m.name) + '</b><small>' + esc(under(m) + (m.unv ? ' · ' + unvWord : '')) + '</small></div>' : '') +
