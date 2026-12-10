@@ -44,9 +44,9 @@ A package is about 150 KB of text and runs on the released images, so nothing ha
 
 ### B. A new scene or a new robot
 
-Scenes, robots and objects live in the images, so this kind comes with images of your own.
+Scenes, robots and objects live in the images, so this kind comes with images of your own. The released images are the reference for how they are laid out.
 
-1. Open the issue, or write to us, before you start, with what you plan. We will tell you how a scene and a robot are laid out in the images.
+1. Look at how the released images hold a scene and a robot. A scene is one folder, `/assets/scenes/<scene>/` in the world image and `/drawn/scenes/<scene>/` in the render image, with the same content: the drawn scene (`scene.usdc`, its materials and textures) and its collision model (`mjcf/`). A robot is one folder under `robots/` beside them, and a profile in `/app/env_server/venue/robots/` of the world image.
 2. Build your images on the released ones (`ghcr.io/haochen2115/rde:1204-world`, `:1204-render`) and push them to a public registry such as ghcr.io or Docker Hub. A package picks its images with `RDE_WORLD_IMAGE` and `RDE_RENDER_IMAGE`, so yours run without any other change.
 3. Write the package for the new scene and validate it as described under [First validation](#first-validation).
 4. Give the names of the images together with a link to the Dockerfiles and the files you added. The released images are built by us from these files; an image alone cannot be merged.
