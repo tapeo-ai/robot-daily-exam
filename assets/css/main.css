@@ -70,7 +70,46 @@ html[data-lang="zh"] .eyebrow { letter-spacing: .1em; font-size: 12.5px; }
 .nav.stuck { background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--line); }
 .nav-in { height: 64px; display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 500 19px/1 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
-.mark { width: 22px; height: 22px; flex: none; }
+.brand em { font-style: italic; color: var(--red); }
+.brand-mark { width: 25px; height: 25px; flex: none; margin-top: -2px; }
+
+/* ── the mark: the calendar with a face, as on GitHub (same shapes, same line weights).
+   In the hero it opens the page (.play): the frame draws itself, the sheet rolls through days 1 to 10, the face
+   appears, the tick is drawn, sparks fly and "Exam" turns red. A click runs it again from the roll (.cheer).
+   The face turns towards the pointer as one piece; it blinks now and then. main.js adds the days and the sparks. ── */
+.rde-mark { overflow: visible; }
+.rde-mark .rm-chk { stroke: var(--red); stroke-width: 9; }
+.rde-mark [pathLength] { stroke-dasharray: 1; }
+.rde-mark .rm-eye { transform-box: fill-box; transform-origin: center; }
+.rde-mark .rm-face, .rde-mark .rm-eyes { transition: transform .2s ease-out; }
+.rde-mark .rm-days { opacity: 0; fill: currentColor; stroke: none; transform-origin: 60px 77px; font: 500 46px/1 var(--serif); font-variation-settings: "opsz" 72; letter-spacing: 0; text-anchor: middle; }
+.rde-mark .rm-burst > * { opacity: 0; transform-origin: 60px 64px; stroke-width: 5; }
+.rde-mark .rm-burst .r { stroke: var(--red); }
+.rde-mark .rm-burst circle { stroke: none; fill: currentColor; }
+.rde-mark .rm-burst circle.r { fill: var(--red); }
+@keyframes rm-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 6% { opacity: 1; } 100% { stroke-dashoffset: 0; } }
+@keyframes rm-pop { 0% { transform: scale(0); } 70% { transform: scale(1.45); } 100% { transform: scale(1); } }
+@keyframes rm-drop { from { transform: translateY(-26px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rm-blink { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.1); } }
+@keyframes rm-days { 0% { opacity: 0; transform: scale(.6); } 8%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.2); } }
+@keyframes rm-roll { to { transform: translateY(-540px); } }
+@keyframes rm-ray { 0% { opacity: 0; transform: rotate(var(--a)) translateX(56px) scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)); } }
+@keyframes rm-bounce { 0%, 100% { transform: none; } 28% { transform: scale(1.12, .9); } 55% { transform: scale(.95, 1.07) rotate(-4deg); } 80% { transform: scale(1.02, .98); } }
+.js .rde-mark.play .rm-body { animation: rm-draw .65s .2s var(--ease) both; }
+.js .rde-mark.play .rm-rings { animation: rm-drop .4s .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+.js .rde-mark.play .rm-line { animation: rm-draw .25s .78s ease-out both; }
+.js .rde-mark.play, .rde-mark.cheer { animation: rm-bounce .6s calc(var(--t0, 0s) + 1.7s) both; }
+.js .rde-mark.play .rm-days, .rde-mark.cheer .rm-days { animation: rm-days 1.15s var(--t0, 0s) linear both; }
+.js .rde-mark.play .rm-roll, .rde-mark.cheer .rm-roll { animation: rm-roll .9s calc(var(--t0, 0s) + .06s) cubic-bezier(.55, 0, .15, 1) both; }
+.js .rde-mark.play .e1, .rde-mark.cheer .e1 { animation: rm-pop .3s calc(var(--t0, 0s) + 1.1s) both, rm-blink .26s calc(var(--t0, 0s) + 2.6s); }
+.js .rde-mark.play .e2, .rde-mark.cheer .e2 { animation: rm-pop .3s calc(var(--t0, 0s) + 1.18s) both, rm-blink .26s calc(var(--t0, 0s) + 2.6s); }
+.js .rde-mark.play .rm-chk, .rde-mark.cheer .rm-chk { animation: rm-draw .36s calc(var(--t0, 0s) + 1.42s) ease-out both; }
+.js .rde-mark.play .rm-burst > *, .rde-mark.cheer .rm-burst > * { animation: rm-ray .75s calc(var(--t0, 0s) + 1.7s) cubic-bezier(.15, .7, .3, 1) both; }
+.rde-mark.blink .rm-eye { animation: rm-blink .26s; }
+.rde-mark.wink .e2 { animation: rm-blink .3s; }
+.rde-mark.wink .rm-chk { animation: rm-draw .4s ease-out both; }
+.still .rde-mark *, .still .rde-mark { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .rde-mark, .rde-mark * { animation: none !important; transition: none !important; } }
 .nav-links { display: flex; gap: 26px; margin-left: auto; }
 .nav-links a { text-decoration: none; font-size: 14px; color: var(--ink-2); padding: 6px 0; position: relative; white-space: nowrap; transition: color .2s; }
 .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
@@ -87,10 +126,21 @@ html[data-lang="zh"] .lang [data-l="zh"], html[data-lang="en"] .lang [data-l="en
 /* ── hero ── */
 .hero { padding: 132px 0 0; }
 .hero h1 {
-  font: 400 clamp(54px, 10.6vw, 150px)/.9 var(--serif); letter-spacing: -.035em;
+  font: 400 clamp(54px, 9.5vw, 138px)/.9 var(--serif); letter-spacing: -.035em;
   font-variation-settings: "opsz" 72; margin: 22px 0 0 -.04em; text-wrap: balance;
 }
-.hero h1 em { font-style: italic; font-weight: 300; letter-spacing: -.04em; }
+.hero h1 em { font-style: italic; font-weight: 300; letter-spacing: -.04em; color: var(--red); }
+.hero h1 { --t0: 1s; }
+.hero h1.again { --t0: 0s; }
+.hero h1 .w { display: inline-block; }
+@keyframes word-up { from { opacity: 0; transform: translateY(.42em) rotate(3deg); } to { opacity: 1; transform: none; } }
+@keyframes exam-ink { 0% { color: var(--ink); scale: 1; } 55% { color: var(--red); scale: 1.07; } 100% { color: var(--red); scale: 1; } }
+.js .hero h1:not(.again) .w { animation: word-up .85s calc(var(--i) * 110ms + 180ms) var(--ease) both; }
+.js .hero h1:not(.again) em.w { animation: word-up .85s calc(var(--i) * 110ms + 180ms) var(--ease) both, exam-ink .5s calc(var(--t0) + 1.68s) both; }
+.js .hero h1.again.intro em.w { animation: exam-ink .5s calc(var(--t0) + 1.68s) both; }
+.still .hero h1 .w { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .hero h1 .w { animation: none !important; } }
+.hero-mark { display: inline-block; width: .8em; height: .8em; vertical-align: -.07em; margin-right: .17em; cursor: pointer; transform-origin: 50% 92%; }
 .hero-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; margin-top: clamp(28px, 4vw, 48px); }
 .hero-lead { font-size: clamp(17px, 1.55vw, 20px); line-height: 1.6; color: var(--ink-2); max-width: 40em; text-wrap: pretty; }
 html[data-lang="zh"] .hero-lead { line-height: 1.85; }

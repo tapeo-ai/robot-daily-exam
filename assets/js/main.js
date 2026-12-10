@@ -20,6 +20,56 @@
   var data = function (name) { return cache[name] || (cache[name] = json('data/' + name + '.json')); };
   var rerender = [];   // functions to call again when the language changes
 
+  /* ── the mark (the calendar with a face). The one in the hero gets its sheet of days and its sparks here (the digits live outside
+     the heading and are only referenced from it, so that its text stays "Robot Daily Exam"); a click runs the roll and the tick again.
+     Both marks turn their face towards the pointer; the small one in the bar winks when the pointer comes to it ── */
+  (function () {
+    var marks = $$('.rde-mark'); if (!marks.length) return;
+    var calm = root.classList.contains('still') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (calm) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var make = function (tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+    var again = function (el, c) { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+    var hero = $('.hero-mark'), brand = $('.brand'), busy = Date.now() + 4600;
+    if (hero) {
+      var h1 = hero.parentNode, i;
+      make('path', { d: 'M17 51h86v52H17z' }, make('clipPath', { id: 'rm-clip' }, hero));
+      var digits = make('g', { id: 'rm-digits' }, make('defs', {}, make('svg', { width: 0, height: 0, 'aria-hidden': 'true', style: 'position:absolute' }, document.body)));
+      for (i = 0; i < 10; i++) make('text', { x: 60, y: 93 + 60 * i }, digits).textContent = i + 1;
+      var days = make('g', { 'class': 'rm-days', 'clip-path': 'url(#rm-clip)' }); make('use', { 'class': 'rm-roll', href: '#rm-digits' }, days);
+      hero.insertBefore(days, $('.rm-face', hero));
+      var burst = make('g', { 'class': 'rm-burst' }, hero);
+      [[-165, 86], [-135, 96, 1, 1], [-105, 90, 1], [-75, 90], [-45, 96, 1, 1], [-15, 80, 1], [15, 80], [45, 94, 1, 1], [75, 86, 1], [105, 86], [135, 94, 1, 1], [165, 86, 1]].forEach(function (s) {
+        var n = s[3] ? make('circle', { cx: 60, cy: 64, r: 3.6 }, burst) : make('path', { d: 'M60 64h10' }, burst);
+        if (s[2]) n.setAttribute('class', 'r');
+        n.style.setProperty('--a', s[0] + 'deg'); n.style.setProperty('--d', s[1] + 'px');
+      });
+      hero.addEventListener('click', function () {
+        busy = Date.now() + 3200;
+        hero.classList.remove('play', 'blink', 'wink'); h1.classList.add('again');
+        again(hero, 'cheer'); again(h1, 'intro');
+      });
+      setInterval(function () {
+        if (document.hidden || Date.now() < busy) return;
+        hero.classList.remove('play', 'cheer', 'wink'); again(hero, 'blink');
+      }, 5200);
+    }
+    if (brand) brand.addEventListener('pointerenter', function () { again($('.rde-mark', brand), 'wink'); });
+    if (!window.matchMedia || !matchMedia('(pointer: fine)').matches) return;
+    var px = 0, py = 0, due = false;
+    var look = function () {
+      due = false;
+      marks.forEach(function (m) {
+        var r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height * .6), d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 260);
+        var ux = dx / d * k, uy = dy / d * k;
+        $('.rm-face', m).style.transform = 'translate(' + (ux * 3.5).toFixed(2) + 'px,' + (uy * (uy > 0 ? 1.6 : 2.4)).toFixed(2) + 'px)';
+        $('.rm-eyes', m).style.transform = 'translate(' + (ux * 1.6).toFixed(2) + 'px,' + (uy * 1.2).toFixed(2) + 'px)';
+      });
+    };
+    window.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; if (!due) { due = true; requestAnimationFrame(look); } }, { passive: true });
+  })();
+
   /* ── language ── */
   $('#lang').addEventListener('click', function () {
     var l = lang() === 'zh' ? 'en' : 'zh';
