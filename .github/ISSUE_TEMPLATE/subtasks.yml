@@ -1,0 +1,48 @@
+name: Subtasks for an existing scene
+description: New subtasks, users or hidden context in one of the six scenes, with a package you have run (kind A)
+title: "[Subtasks] <scene>: <one line>"
+labels: ["contribution", "received"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [CONTRIBUTING.md](https://github.com/tapeo-ai/robot-daily-exam/blob/main/CONTRIBUTING.md) says how to change a package and what the first validation is.
+        Remove the keys from a run before you upload it (`bash evals/redact_runs.sh runs/<name>`), and never put an API key into an issue.
+  - type: dropdown
+    id: scene
+    attributes:
+      label: Scene
+      options: [Home, Office, Library, Hospital, Restaurant, Supermarket]
+    validations:
+      required: true
+  - type: textarea
+    id: subtasks
+    attributes:
+      label: Subtasks
+      description: "For each: the time of day, who asks, the words, what counts as done"
+    validations:
+      required: true
+  - type: textarea
+    id: hidden
+    attributes:
+      label: Hidden context
+      description: What the robot is not told, and how the users let it know
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: A link to a fork or a branch that holds the changed package (or attach an archive below)
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: First validation
+      description: Harbor Hub job links; which run and day completed which subtask (or why a subtask is within the robot's reach); camera images or the replay video
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name and affiliation
+      description: As they should appear in the acknowledgments

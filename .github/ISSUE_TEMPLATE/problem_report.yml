@@ -1,0 +1,49 @@
+name: Problem report
+description: An exam does not start, does not run to the end, scores wrongly, or the documentation is wrong
+title: "[Problem] <package>: <one line>"
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you paste anything from a run, remove the keys: `bash evals/redact_runs.sh runs/<name>`. Never put an API key into an issue.
+        [evals/README.md](https://github.com/tapeo-ai/robot-daily-exam/blob/main/evals/README.md) has notes on some failures we have seen; please look there first.
+  - type: input
+    id: package
+    attributes:
+      label: Package and release
+      description: The package (scene and mode) and the release it belongs to
+      placeholder: rdev3-home-10d-motors, release 1204
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Machine and Harbor version
+      placeholder: 16 cores, 32 GB, Ubuntu 22.04, Harbor 0.20.0
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent harness and model
+      placeholder: Codex, <model>
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The lines that show the problem, with the keys removed
+      render: text
+  - type: input
+    id: job
+    attributes:
+      label: Harbor Hub job
+      description: The link of the uploaded run, if there is one
+      placeholder: https://hub.harborframework.com/jobs/<job id>

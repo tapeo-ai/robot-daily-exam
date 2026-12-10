@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Submit results to the leaderboard
+    url: https://github.com/tapeo-ai/robot-daily-exam/blob/main/evals/README.md#submitting-to-the-leaderboard
+    about: Results go through the form on the website, not through an issue
+  - name: How to contribute
+    url: https://github.com/tapeo-ai/robot-daily-exam/blob/main/CONTRIBUTING.md
+    about: The kinds of contribution, the first validation, the titles of issues; email works as well

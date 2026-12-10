@@ -1,0 +1,50 @@
+name: New scene or robot
+description: A new scene or a new robot, with images and a package of your own (kind B). Open it before you start
+title: "[Scene] <place>: <one line>"
+labels: ["contribution", "received"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a robot, begin the title with `[Robot] <robot>:` instead of `[Scene] <place>:`.
+        Open this issue with your plan before you build: we will tell you here how a scene and a robot are laid out in the images. Fill in the rest as it becomes ready.
+        [CONTRIBUTING.md](https://github.com/tapeo-ai/robot-daily-exam/blob/main/CONTRIBUTING.md) says what the first validation is. Never put an API key into an issue.
+  - type: textarea
+    id: plan
+    attributes:
+      label: The scene or the robot
+      description: The place, the robot's job there and who the users are; or the robot and what is different about it
+    validations:
+      required: true
+  - type: textarea
+    id: subtasks
+    attributes:
+      label: Subtasks and hidden context
+      description: "For each subtask: the time of day, who asks, the words, what counts as done. Then what the robot is not told"
+  - type: textarea
+    id: assets
+    attributes:
+      label: Assets and licenses
+      description: Every third-party asset with its source and its license, as in ASSETS.md. The license has to allow redistribution for research
+    validations:
+      required: true
+  - type: textarea
+    id: images
+    attributes:
+      label: Images and their files
+      description: The names of your images on a public registry, and a link to the Dockerfiles and the files you added
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: A link to a fork or a branch that holds the package
+  - type: textarea
+    id: validation
+    attributes:
+      label: First validation
+      description: Harbor Hub job links; which run and day completed which subtask (or why a subtask is within the robot's reach); camera images or the replay video
+  - type: input
+    id: credit
+    attributes:
+      label: Name and affiliation
+      description: As they should appear in the acknowledgments

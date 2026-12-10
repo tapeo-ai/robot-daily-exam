@@ -98,6 +98,10 @@ Because of the scenes' licenses, the simulator images and everything rendered fr
 
 This repository's own files (the documentation, the scripts, the exam definitions) are released under the [MIT License](LICENSE). The third-party assets keep the licenses listed above.
 
+## Contributing
+
+We are collecting subtasks, scenes and robots for the next edition, and results for the leaderboard. Contributions and problem reports come in as issues or by email; [CONTRIBUTING.md](CONTRIBUTING.md) says which form to use, what to put in, and how a contribution proceeds. Accepted contributions are acknowledged in the next edition, and substantial ones come with an invitation to join its paper. Contact: dengjiaji@gmail.com.
+
 ## Citation
 
 The paper is on arXiv: [Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work](https://arxiv.org/abs/2612.15352). If you use the benchmark, please cite it:
