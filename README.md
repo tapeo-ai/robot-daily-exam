@@ -4,6 +4,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.15352"><img height="24" alt="Paper on arXiv" src="https://img.shields.io/badge/Paper-arXiv%3A2612.15352-b31b1b?logo=arxiv&logoColor=white"></a>
   <a href="https://robot-daily-exam.com"><img height="24" alt="Website" src="https://img.shields.io/badge/Website-robot--daily--exam.com-2f6feb?logo=googlechrome&logoColor=white"></a>
   <a href="https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam"><img height="24" alt="Tasks on Harbor Hub" src="https://img.shields.io/badge/Tasks-Harbor%20Hub-d1432a"></a>
   <a href="https://github.com/users/haochen2115/packages/container/package/rde"><img height="24" alt="Images on ghcr.io" src="https://img.shields.io/badge/Images-ghcr.io-6e40c9?logo=docker&logoColor=white"></a>
@@ -96,3 +97,16 @@ The scenes, robots, people and objects are third-party assets, all of them insid
 Because of the scenes' licenses, the simulator images and everything rendered from them (camera images, replay videos, figures) are for non-commercial research and education only. Images and videos of the five GRScenes scenes are adaptations of GRScenes and are shared under CC BY-NC-SA 4.0.
 
 This repository's own files (the documentation, the scripts, the exam definitions) are released under the [MIT License](LICENSE). The third-party assets keep the licenses listed above.
+
+## Citation
+
+The paper is on arXiv: [Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work](https://arxiv.org/abs/2612.15352). If you use the benchmark, please cite it:
+
+```bibtex
+@article{deng2026robotdailyexam,
+  title   = {Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work},
+  author  = {Deng, Jiaji and Chen, Hao and Wu, Yue and Liu, Zhaoyang and Ding, Bolin},
+  journal = {arXiv preprint arXiv:2612.15352},
+  year    = {2026}
+}
+```
