@@ -1,7 +1,7 @@
 {
   "release": "1204",
   "links": {
-    "paper": "",
+    "paper": "https://arxiv.org/abs/2612.15352",
     "github": "https://github.com/tapeo-ai/robot-daily-exam",
     "dataset": "https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam",
     "guide": "https://github.com/tapeo-ai/robot-daily-exam/blob/main/evals/README.md",
