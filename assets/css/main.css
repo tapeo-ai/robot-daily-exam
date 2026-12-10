@@ -682,6 +682,10 @@ html[data-lang="zh"] .run h3 { font-weight: 600; font-size: 21px; letter-spacing
 .sub-msg { flex: 1; min-width: 240px; font-size: 14.5px; color: var(--ink-2); }
 .sub-msg a { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .run-note { margin-left: auto; font-size: 13px; color: var(--ink-3); }
+/* the way in for contributors, under the submit form: a few words and a link to CONTRIBUTING.md on GitHub */
+.contrib { margin-top: clamp(52px, 6.5vw, 88px); padding-top: clamp(26px, 3vw, 38px); border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; }
+.contrib .spend-head { flex: 1 1 26em; min-width: 0; }
+.contrib .btn { flex: none; }
 .lead code { font-size: .88em; background: rgba(22, 21, 15, .06); padding: .12em .4em; border-radius: 4px; }
 
 .code { position: relative; background: var(--ink); border-radius: 12px; color: #e9e6dc; }
