@@ -1,0 +1,3 @@
+#!/bin/sh
+python3 /opt/rde/check/gate.py claude "$@" || exit 3
+exec /opt/rde/bin/claude "$@"
