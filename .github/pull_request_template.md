@@ -18,23 +18,19 @@ A fix to the documentation or a script: the base is main. Say what it fixes and 
 <!-- For a runnable contribution. An idea needs none of this: delete the section. -->
 
 - [ ] The environment starts: `RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/<name>/<package>`
-- [ ] The solution is in the package, as `steps/d<k>/solution/solve.sh`, and calls no model
-- [ ] `harbor run -p envs/contrib/<name>/<package> -a oracle -o runs --job-name <job name> -y` scores full marks on every day
+- [ ] A day has been worked in it — harness and model:
 
-**What the solution scored**
+**How it went**
 
-<!-- The reward.json of each day: {"day": 1, "reward": 1.0, ...}. Every subtask done. -->
-
-```
-```
+<!-- A few lines: what you ran, what the robot got done, anything that did not behave as you meant it to. -->
 
 ## Nice to have
 
 <!-- None of this is required. Delete what you do not have. -->
 
 - Pictures and the day's replay video, dropped in here (up to 10 MB a file; .mp4, .mov or .webm):
-- A model's run — harness, model, the score it reached:
-- That run on Harbor Hub (public, keys removed with `evals/redact_runs.sh`):
+- The score — the `reward.json` of the days:
+- The run on Harbor Hub (public, keys removed with `evals/redact_runs.sh`):
 
 ## New scene or robot
 
