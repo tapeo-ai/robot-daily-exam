@@ -789,7 +789,10 @@
       lb.results[s.id] = s.results;
     });
     var nUnv = lb.models.filter(function (m) { return m.unv; }).length, showUnv = false;
-    var under = function (m) { return [m.org, m.harness].filter(Boolean).join(' · '); };   /* the small line under a model's name */
+    var singleHarness = lb.harness && lb.harness.indexOf('/') < 0 ? lb.harness : '';
+    var modelHarness = function (model) {
+      return (model.harness == null ? singleHarness : model.harness).trim();
+    };
     a[1].scenes.forEach(function (s) { names[s.id] = s.name; });
     var board = $('.board'), rank = $('.rank'), tabs = $('#board-tabs'), legend = $('#board-legend'), charts = $('#board-charts');
     var table = $('#board-table'), note = $('#board-note'), bars = $('#board-bars'), more = $('#board-more'), detail = $('#board-detail'), spend = $('#board-spend');
@@ -911,21 +914,24 @@
       if (bothBtn) bothBtn.setAttribute('aria-pressed', both);
       var nth = 0, unvWord = zh ? '未核验' : 'unverified';   /* only checked results are numbered */
       var ticks = [0, 25, 50, 75, 100].map(function (t) { return '<i style="left:' + t + '%">' + t + '</i>'; }).join('');
-      bars.innerHTML = '<div class="rk-row rk-head"><span></span><span class="rk-h">' + (zh ? '模型' : 'Model') + '</span>' +
-        '<div class="rk-cells"><div class="rk-cell"><span class="bar-k"></span><div class="rk-top"><div class="rk-keys">' + seen.map(function (k) {
+      bars.innerHTML = '<table class="rk-table" aria-label="' + (zh ? '各模型得分' : 'Scores by model') + '"><thead><tr class="rk-row rk-head">' +
+        '<th scope="col" class="rk-h" aria-label="' + (zh ? '排名' : 'Rank') + '">#</th><th scope="col" class="rk-h">' + (zh ? '模型' : 'Model') + '</th>' +
+        '<th scope="col" class="rk-h">Harness</th><th scope="col" class="rk-cells" aria-label="' + (zh ? '得分' : 'Score') + '">' +
+        '<div class="rk-cell"><span class="bar-k"></span><div class="rk-top"><div class="rk-keys">' + seen.map(function (k) {
           return '<code data-k="' + esc(k) + '">' + esc(k) + '</code>';
-        }).join('') + '</div><div class="ticks">' + ticks + '</div></div><span></span></div></div></div>' + ranked.map(function (p, i) {
+        }).join('') + '</div><div class="ticks">' + ticks + '</div></div><span></span></div></th></tr></thead><tbody>' + ranked.map(function (p, i) {
         var u = p.m.unv, job = scene !== ALL && p.m.jobs && p.m.jobs[scene] && p.m.jobs[scene][seen[0]], href = job ? 'https://hub.harborframework.com/jobs/' + job : p.m.link;
         var tag = !u ? '' : href ? '<a class="unv-tag" href="' + esc(href) + '" target="_blank" rel="noopener">' + unvWord + '</a>' : '<span class="unv-tag">' + unvWord + '</span>';
         if (!u) nth++;
-        return '<div class="rk-row' + (u ? ' unv' : nth === 1 ? ' top' : '') + '"><span class="bar-rank">' + (u ? '–' : ('0' + nth).slice(-2)) + '</span>' +
-          '<div class="bar-name"><b>' + esc(p.m.name) + '</b><small>' + esc(under(p.m)) + '</small>' + tag + '</div><div class="rk-cells">' +
+        return '<tr class="rk-row' + (u ? ' unv' : nth === 1 ? ' top' : '') + '"><td class="bar-rank">' + (u ? '–' : ('0' + nth).slice(-2)) + '</td>' +
+          '<th scope="row" class="bar-name"><b>' + esc(p.m.name) + '</b>' + tag + '</th>' +
+          '<td class="bar-harness">' + esc(modelHarness(p.m) || '—') + '</td><td class="rk-cells">' +
           seen.map(function (k, ki) {
             var v = p.v[ki];
             return '<div class="rk-cell"><span class="bar-k">' + esc(k) + '</span><div class="track" style="--w:' + (v == null ? 0 : v).toFixed(1) + '%;--i:' + i + '">' +
               (v == null ? '' : '<i data-k="' + esc(k) + '"></i>') + '</div><em' + (v == null ? ' class="none">·' : '>' + formatScore(v)) + '</em></div>';
-          }).join('') + '</div></div>';
-      }).join('');
+          }).join('') + '</td></tr>';
+      }).join('') + '</tbody></table>';
       legend.innerHTML = models.map(function (m) {
         return '<button type="button" data-m="' + esc(m.id) + '" style="--c:' + color[m.id] + '"><i></i>' + esc(m.name) + '</button>';
       }).join('');
@@ -934,7 +940,7 @@
         return '<figure class="chart"><figcaption><code>' + esc(k) + '</code><span>' + (zh ? '当日得分（满分 100）' : 'daily score (out of 100)') + '</span></figcaption><div class="plot" data-k="' + esc(k) + '"></div></figure>';
       }).join('');
 
-      var head = '<div class="b-row b-head"><span>' + (zh ? '模型' : 'Model') + '</span><span>' + (zh ? '模式' : 'Mode') + '</span>';
+      var head = '<div class="b-row b-head"><span>' + (zh ? '模型' : 'Model') + '</span><span>Harness</span><span>' + (zh ? '模式' : 'Mode') + '</span>';
       for (var d = 1; d <= days; d++) head += '<span>D' + d + '</span>';
       head += '</div>';
       var body = models.map(function (m) {
@@ -948,7 +954,8 @@
               (dn[d] != null ? (zh ? ' · 完成 ' + dn[d] + '/' + lb.requestsPerDay : ' · ' + dn[d] + '/' + lb.requestsPerDay + ' done') : '');
             cells += '<span class="cell' + (x >= 46 ? ' hi' : '') + (d < 3 ? ' tip-l' : d > days - 4 ? ' tip-r' : '') + '" style="--v:' + (x / 100).toFixed(2) + '" data-tip="' + tip + '">' + Number(formatScore(x)) + '</span>';
           }
-          return (ki === 0 ? '<div class="b-name"><b>' + esc(m.name) + '</b><small>' + esc(under(m) + (m.unv ? ' · ' + unvWord : '')) + '</small></div>' : '') +
+          return (ki === 0 ? '<div class="b-name"><b>' + esc(m.name) + '</b>' + (m.unv ? '<small>' + unvWord + '</small>' : '') + '</div>' +
+            '<div class="b-harness">' + esc(modelHarness(m) || '—') + '</div>' : '') +
             '<span class="b-kit">' + esc(k) + '</span>' + cells;
         });
         return '<div class="b-model" data-m="' + esc(m.id) + '" style="--c:' + color[m.id] + '"><div class="b-row b-rows">' + rows.join('') + '</div></div>';
@@ -958,8 +965,8 @@
         ? '得分取十天平均，满分 100；' + (scene === ALL ? '六个场景等权，' : '') + '按 ' + first + ' 得分排序。框架 ' + lb.harness + '，NPC 使用 ' + lb.npcModel + '。数据截至 ' + lb.asOf + '。'
         : 'Scores are ten-day means out of 100' + (scene === ALL ? '; the six scenes carry equal weight' : '') + '. Ranked by ' + first + ' score. Harness: ' + lb.harness + '. NPC: ' + lb.npcModel + '. Results as of ' + lb.asOf + '.';
       if (showUnv && nUnv) note.textContent += zh
-        ? '标为“未核验”的结果由提交者自行运行并上传，运行记录尚未核对，不参与排名；所用框架列在机构名之后。'
-        : ' Entries marked unverified were run and uploaded by their submitters; their runs have not been checked yet, so they carry no rank. Their harness is given after the organization.';
+        ? '标为“未核验”的结果由提交者自行运行并上传，运行记录尚未核对，不参与排名。'
+        : ' Entries marked unverified were run and uploaded by their submitters; their runs have not been checked yet, so they carry no rank.';
       drawDetail();
     };
     draw(); rerender.push(draw);
@@ -1023,11 +1030,24 @@
       /* the models of the mode on show, and the frontier, cheapest first: a model is on it when it beats every cheaper one */
       var pfState = function () {
         var ax = pfAxes[pfX], best = -1, front = [];
-        var set = models.map(function (mo) { return { m: mo, x: ax.f(mo, pfMode), y: meanAll(mo, pfMode), on: false }; }).filter(function (q) { return q.x > 0 && q.y != null; });
+        var set = models.map(function (mo) {
+          var harness = modelHarness(mo).toLowerCase().replace(/\s+/g, '-');
+          return { m: mo, harness: harness, x: ax.f(mo, pfMode), y: meanAll(mo, pfMode), on: false };
+        }).filter(function (q) { return q.x > 0 && q.y != null; });
         set.slice().sort(function (p, q) { return p.x - q.x || q.y - p.y; }).forEach(function (q) { if (!q.m.unv && q.y > best) { best = q.y; q.on = true; front.push(q); } });
         return { ax: ax, set: set, front: front };
       };
       var pfFind = function (st, id) { return id ? st.set.filter(function (q) { return q.m.id === id; })[0] || null : null; };
+
+      var writeModelLabel = function (node, point) {
+        node.textContent = point.m.name;
+        if (point.harness) {
+          var suffix = node.namespaceURI === NS ? document.createElementNS(NS, 'tspan') : document.createElement('span');
+          suffix.setAttribute('class', 'pf-harness');
+          suffix.textContent = '\u00a0/\u00a0' + point.harness;
+          node.appendChild(suffix);
+        }
+      };
 
       var drawPf = function (st) {
         var plot = pfPlot, ax = st.ax, set = st.set, W = plot.clientWidth, H = plot.clientHeight;
@@ -1082,7 +1102,7 @@
            Whoever is placed first gets the best spot, so a few orders are tried and the one with the least crowding is kept. */
         var hit = function (bs, b, own) { return bs.filter(function (c, i) { return i !== own && b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]; }).length; };
         var spots = [];
-        [13, 25, 39, 55, 73, 93, 115].forEach(function (r) {
+        [13, 25, 39, 55, 73, 93, 115, 143, 175, 211, 251, 295, 343].forEach(function (r) {
           [0, 180, -45, 45, -90, 90, -135, 135, -22.5, 22.5, -157.5, 157.5, -67.5, 67.5, -112.5, 112.5].forEach(function (deg, i) {
             var an = deg * Math.PI / 180; spots.push([Math.cos(an) * r, Math.sin(an) * r, r, i, 0]);
           });
@@ -1091,10 +1111,15 @@
         });
         var labs = set.map(function (q, qi) {
           var tx = el('text', { class: 'pf-name' }, q.g), w = 0;
-          el('tspan', { class: 'n' }, tx).textContent = q.m.name;
+          writeModelLabel(el('tspan', { class: 'n' }, tx), q);
           if (q.on && !slim) el('tspan', { class: 'v', dx: 7 }, tx).textContent = ax.fmt(q.x);
           try { w = tx.getBBox().width; } catch (e) {}
-          return { q: q, i: qi, tx: tx, w: w || q.m.name.length * 7 + 50, h: 16 };
+          if (w > W - 10) {
+            w = W - 10;
+            tx.setAttribute('textLength', w);
+            tx.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+          }
+          return { q: q, i: qi, tx: tx, w: w || tx.textContent.length * 7, h: 16 };
         });
         var lead = function (q, b) {   /* from the point to the nearest edge of its name */
           var x = Math.max(b[0] + 3, Math.min(b[2] - 3, q.cx)), y = Math.max(b[1] + 2, Math.min(b[3] - 2, q.cy));
@@ -1102,7 +1127,7 @@
           return [q.cx + dx / dl * 8, q.cy + dy / dl * 8, x, y];
         };
         var place = function (order, cap) {
-          var bs = boxes.slice(), keep = boxes, total = 0, out = [];
+          var bs = boxes.slice(), keep = boxes, names = [], total = 0, out = [];
           order.forEach(function (L) {
             if (total >= cap) return;   /* already worse than the best so far */
             var q = L.q, pick = null;
@@ -1110,9 +1135,11 @@
               if (pick && c[2] >= pick.n) return;   /* no spot this far out can do better */
               var sx = c[0] > .1 ? 1 : c[0] < -.1 ? -1 : 0, sy = c[1] > .1 ? 1 : c[1] < -.1 ? -1 : 0;
               var bx = q.cx + c[0] + sx * L.w / 2 + c[4] * L.w, by = q.cy + c[1] + sy * L.h / 2;
+              var leftEdge = Math.min(m.l + 1, Math.max(1, W - L.w - 8));
+              bx = Math.max(leftEdge + L.w / 2 + 3, Math.min(W - L.w / 2 - 4, bx));
               var b = [bx - L.w / 2 - 3, by - L.h / 2 - 2, bx + L.w / 2 + 3, by + L.h / 2 + 2];
-              var off = b[0] < m.l + 1 || b[2] > W - 1 || b[1] < 1 || b[3] > floor + 1;
-              var n = hit(bs, b, L.i) * 400 + c[2] + c[3] * .8 + (off ? 4000 : 0);
+              var off = b[0] < leftEdge - .1 || b[2] > W - .9 || b[1] < (slim ? 20 : 1) || b[3] > floor + 1;
+              var n = (off ? 24000 : 0) + hit(names, b, -1) * 20000 + hit(bs, b, -1) * 400 + c[2] + c[3] * .8;
               if (c[2] > 14 && (!pick || n < pick.n)) {   /* the thin line back to the point should cross nothing either */
                 var l = lead(q, b), cross = 0;
                 for (var s = 1; s < 6; s++) { var lx = l[0] + (l[2] - l[0]) * s / 6, ly = l[1] + (l[3] - l[1]) * s / 6; cross += hit(bs, [lx - 2, ly - 2, lx + 2, ly + 2], L.i); }
@@ -1120,6 +1147,7 @@
               }
               if (!pick || n < pick.n) pick = { n: n, b: b, r: c[2], sx: sx, bx: bx, by: by };
             });
+            names.push(pick.b);
             bs.push(pick.b); total += (pick.n + (pick.r > 14 ? pick.r * 2 : 0)) * (q.on ? 2 : 1);   /* the frontier's names matter most */
             if (pick.r > 14) { var l = lead(q, pick.b); boxes = bs; along(l[0], l[1], l[2], l[3]); boxes = keep; }
             out.push([L, pick]);
@@ -1136,7 +1164,7 @@
         ];
         /* and a fixed set of shuffles, the same on every draw */
         var seed = 7, rnd = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-        for (var o = 0; o < 160; o++) {
+        for (var o = 0; o < 32; o++) {
           var sh = labs.slice();
           for (var si = sh.length - 1; si > 0; si--) { var sj = Math.floor(rnd() * (si + 1)), tmp = sh[si]; sh[si] = sh[sj]; sh[sj] = tmp; }
           orders.push(sh);
@@ -1193,10 +1221,16 @@
           back.setAttribute('width', (wmax + 10).toFixed(1)); back.setAttribute('height', 74);
           /* the name under the rings, or over them when the floor is too near */
           var nm = el('text', { class: 'nm', 'text-anchor': 'middle' }, g), nw = 0;
-          nm.textContent = s.m.name;
+          writeModelLabel(nm, s);
           try { nw = nm.getBBox().width; } catch (e) {}
-          nw = nw || s.m.name.length * 8;
-          nm.setAttribute('x', Math.max(m.l + nw / 2 + 2, Math.min(W - nw / 2 - 2, cx)).toFixed(1));
+          nw = nw || nm.textContent.length * 8;
+          var left = nw + m.l + 4 <= W ? m.l + 2 : 3, room = W - left - 3;
+          if (nw > room) {
+            nm.setAttribute('textLength', room);
+            nm.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+            nw = room;
+          }
+          nm.setAttribute('x', Math.max(left + nw / 2, Math.min(W - nw / 2 - 3, cx)).toFixed(1));
           nm.setAttribute('y', (cy + 60 <= floor ? cy + 57 : cy - 47).toFixed(1));
         };
         pfApply = function () {
@@ -1227,7 +1261,11 @@
           if (!near) return;
           var z = lang() === 'zh';
           tip.textContent = '';
-          var head = document.createElement('b'); head.textContent = near.m.name + ' · ' + pfMode + (near.m.unv ? (z ? ' · 未核验' : ' · unverified') : ''); tip.appendChild(head);
+          var head = document.createElement('b'), mode = document.createElement('small');
+          writeModelLabel(head, near);
+          mode.className = 'pf-mode';
+          mode.textContent = pfMode + (near.m.unv ? (z ? ' · 未核验' : ' · unverified') : '');
+          tip.appendChild(head); tip.appendChild(mode);
           [[z ? '得分' : 'Score', formatScore(near.y)], [z ? '费用' : 'Cost', fmtUsd(usd(near.m, pfMode))], [z ? '用时' : 'Latency', fmtH(hours(near.m, pfMode))]].forEach(function (p) {
             var line = document.createElement('div'), nm = document.createElement('span'), val = document.createElement('strong');
             nm.textContent = p[0]; val.textContent = p[1]; line.appendChild(nm); line.appendChild(val); tip.appendChild(line);

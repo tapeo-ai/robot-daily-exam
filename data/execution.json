@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-11",
   "currency": "CNY",
   "usdToCny": 7,
   "daysPerModelMode": 60,
-  "daysPerSceneMode": 80,
+  "daysPerSceneMode": 130,
   "modelCosts": {
     "gpt-6.2-astra": {
       "label": "gpt-6.2-astra",
@@ -44,77 +44,105 @@
       "label": "qwen3.8-27b",
       "nav": 32.05,
       "motors": 35.07
+    },
+    "deepseek-v4.1-flash--deepseek-harness": {
+      "label": "deepseek-v4.1-flash--deepseek-harness",
+      "motors": 3.57099,
+      "nav": 3.30932
+    },
+    "kimi-k3.1-pro--claude-code": {
+      "label": "kimi-k3.1-pro--claude-code",
+      "nav": 18.90706
+    },
+    "qwen4-max--claude-code": {
+      "label": "qwen4-max--claude-code",
+      "motors": 27.44847,
+      "nav": 20.30741
+    },
+    "kimi-k3--claude-code": {
+      "label": "kimi-k3--claude-code",
+      "motors": 120.45408
+    },
+    "qwen3.8-27b--claude-code": {
+      "label": "qwen3.8-27b--claude-code",
+      "motors": 21.40213,
+      "nav": 22.07026
+    },
+    "qwen3.8-flash--claude-code": {
+      "label": "qwen3.8-flash--claude-code",
+      "motors": 5.68809,
+      "nav": 3.96847
     }
   },
   "executionMinutes": {
     "home": {
       "nav": {
-        "wall": 158,
-        "robot": 14.4
+        "wall": 130,
+        "robot": 12.4
       },
       "motors": {
-        "wall": 165,
-        "robot": 12.9
+        "wall": 150,
+        "robot": 12.7
       }
     },
     "office": {
       "nav": {
-        "wall": 103,
-        "robot": 11.0
+        "wall": 93,
+        "robot": 12.0
       },
       "motors": {
-        "wall": 122,
-        "robot": 15.9
+        "wall": 111,
+        "robot": 15.0
       }
     },
     "hospital": {
       "nav": {
-        "wall": 101,
-        "robot": 12.3
+        "wall": 97,
+        "robot": 15.8
       },
       "motors": {
-        "wall": 99,
-        "robot": 13.9
+        "wall": 104,
+        "robot": 16.8
       }
     },
     "library": {
       "nav": {
-        "wall": 118,
-        "robot": 14.1
+        "wall": 107,
+        "robot": 13.9
       },
       "motors": {
-        "wall": 136,
-        "robot": 17.2
+        "wall": 118,
+        "robot": 17.6
       }
     },
     "restaurant": {
       "nav": {
-        "wall": 106,
-        "robot": 17.1
+        "wall": 94,
+        "robot": 14.8
       },
       "motors": {
-        "wall": 141,
-        "robot": 19.3
+        "wall": 124,
+        "robot": 17.4
       }
     },
     "supermarket": {
       "nav": {
-        "wall": 141,
-        "robot": 15.3
+        "wall": 123,
+        "robot": 13.8
       },
       "motors": {
-        "wall": 174,
-        "robot": 15.8
+        "wall": 154,
+        "robot": 14.4
       }
     },
     "all": {
       "nav": {
-        "wall": 121,
-        "robot": 14.0
+        "wall": 107,
+        "robot": 13.8
       },
       "motors": {
-        "wall": 139,
-        "robot": 15.8
+        "wall": 127,
+        "robot": 15.6
       }
     }
   },
@@ -150,6 +178,28 @@
     "qwen3.8-27b": {
       "nav": 23398992,
       "motors": 26082393
+    },
+    "deepseek-v4.1-flash--deepseek-harness": {
+      "motors": 11312208,
+      "nav": 9356509
+    },
+    "kimi-k3.1-pro--claude-code": {
+      "nav": 2343293
+    },
+    "qwen4-max--claude-code": {
+      "motors": 8806145,
+      "nav": 7290791
+    },
+    "kimi-k3--claude-code": {
+      "motors": 12445514
+    },
+    "qwen3.8-27b--claude-code": {
+      "motors": 16601778,
+      "nav": 17545113
+    },
+    "qwen3.8-flash--claude-code": {
+      "motors": 10570658,
+      "nav": 8619353
     }
   },
   "modelExecutionMinutes": {
@@ -231,6 +281,58 @@
       "motors": {
         "wall": 132.553455,
         "robot": 16.8376666
+      }
+    },
+    "deepseek-v4.1-flash--deepseek-harness": {
+      "motors": {
+        "wall": 69.8146342,
+        "robot": 14.4555972
+      },
+      "nav": {
+        "wall": 61.014859,
+        "robot": 14.2567361
+      }
+    },
+    "kimi-k3.1-pro--claude-code": {
+      "nav": {
+        "wall": 65.6875339,
+        "robot": 7.2354861
+      }
+    },
+    "qwen4-max--claude-code": {
+      "motors": {
+        "wall": 82.2449638,
+        "robot": 26.5804028
+      },
+      "nav": {
+        "wall": 70.2166208,
+        "robot": 20.1162917
+      }
+    },
+    "kimi-k3--claude-code": {
+      "motors": {
+        "wall": 139.7570409,
+        "robot": 15.3275139
+      }
+    },
+    "qwen3.8-27b--claude-code": {
+      "motors": {
+        "wall": 152.9392997,
+        "robot": 7.7716389
+      },
+      "nav": {
+        "wall": 149.8653581,
+        "robot": 9.2681111
+      }
+    },
+    "qwen3.8-flash--claude-code": {
+      "motors": {
+        "wall": 89.7585038,
+        "robot": 12.6235833
+      },
+      "nav": {
+        "wall": 80.8089184,
+        "robot": 16.4550694
       }
     }
   }
