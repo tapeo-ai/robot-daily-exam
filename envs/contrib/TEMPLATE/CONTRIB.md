@@ -22,17 +22,19 @@
 
 <What the robot is not told, and how the users let it know: a complaint, an answer to a question, something going wrong.>
 
-<!-- An idea ends here. The sections below are for a runnable contribution. Its first validation (runs, pictures, video) goes into the description of the pull request, not into this file. -->
+<!-- An idea ends here. The sections below are for a runnable contribution. The day its solution scored goes into the description of the pull request, not into this file. -->
 
 ## How to run
 
 | | |
 |---|---|
 | Packages | `<package>` (mode), ... |
+| Solution | `steps/d<k>/solution/solve.sh`, <one line on how it works> |
 | Images | the released ones / `<your world image>`, `<your render image>` |
 | Machine | <cores and memory it needs, if more than the released exams> |
 
 ```bash
+harbor run -p envs/contrib/<name>/<package> -a oracle -o runs --job-name <job name> -y       # the solution, full marks
 harbor run -p envs/contrib/<name>/<package> -a <harness> -m <model> -o runs --job-name <job name> -y
 ```
 
