@@ -18,7 +18,7 @@ If you would rather not use GitHub, email is just as welcome: send the same cont
 ```
 envs/contrib/<name>/
   CONTRIB.md        what it is, who made it, how to run it
-  <package>/        a Harbor package, once there is one (or several, such as one per mode)
+  <package>/        a Harbor package with its solution, once there is one (or several, such as one per mode)
   docker/           for a new scene or robot: the Dockerfiles of your images
 ```
 
@@ -29,8 +29,8 @@ How much the folder holds is up to you. It can grow over several pull requests, 
 | Stage | The folder holds | What it takes |
 |---|---|---|
 | Idea | `CONTRIB.md` only: the place, the robot's job, the users, the subtasks, the hidden context | Nothing has to run |
-| Runnable | The package as well, on the released images | The [first validation](#first-validation) |
-| Runnable, with a new scene or robot | The package, your images on a public registry, their Dockerfiles, the list of assets and licenses | The first validation |
+| Runnable | The package and its solution as well, on the released images | The [validation](#validation) |
+| Runnable, with a new scene or robot | The package and its solution, your images on a public registry, their Dockerfiles, the list of assets and licenses | The validation |
 
 ### The pull request
 
@@ -50,7 +50,7 @@ How much the folder holds is up to you. It can grow over several pull requests, 
    ```
 
 3. Open the pull request with `2.0.0-dev` as its base. GitHub proposes `main`: change it in the "base" menu above the title. If it went to `main` all the same, we move it; nothing has to be opened again.
-4. Fill in the description. For a runnable contribution it carries the [first validation](#first-validation): the links to the runs, and the pictures and the video, dropped straight into the description box.
+4. Fill in the description. For a runnable contribution it carries the [validation](#validation): the day its solution scored, and whatever else you want to show, dropped straight into the description box.
 5. Give it one of these titles:
 
 | Title | For |
@@ -71,6 +71,7 @@ A package is about 200 KB of text and runs on the released images, so nothing ha
 1. Copy the package of the scene, for example `envs/robot-daily-exam/rdev3-home-10d-motors`, into your folder. [envs/README.md](envs/README.md) describes what each file is.
 2. Give it a name of its own, as the folder's name and as `name` in `task.toml`, so that it is not taken for one of the released exams.
 3. Change the day. The users, the items, the subtasks (the files call them requests), the hidden context and the scoring are in `environment/world/world.yaml`; what the cameras draw is in `environment/render/stage.json`. Items come from the objects already in the images, listed in [ASSETS.md](ASSETS.md). The released packages are the reference for the format.
+4. Write the solution, `steps/d<k>/solution/solve.sh`, and run it until the day scores full marks. The released packages carry none, so this file is yours to write; the [validation](#validation) says what it is.
 
 ### A new scene or a new robot
 
@@ -81,27 +82,27 @@ Scenes, robots and objects live in the images, so this kind comes with images of
 3. Put the Dockerfiles into `docker/` in your folder. The files they add (scenes, meshes, textures) are too large for git: say in `CONTRIB.md` where they can be downloaded.
 4. List every third-party asset with its source and its license, in the form of [ASSETS.md](ASSETS.md). The license has to allow redistribution for research.
 
-### First validation
+### Validation
 
-A runnable contribution shows, in the description of its pull request, that the day can be run and that its subtasks can be done. The description comes with these points to fill in.
+A runnable contribution comes with a solution: a script that works the day without a model and scores full marks. It is what shows that the day is within the robot's reach and that the scoring is right, and it is the one thing we ask for. Harbor runs it with its own `oracle` agent, which needs no model and no key, so it costs nothing to run and anyone can repeat it.
 
-| What | How |
-|---|---|
-| The environment starts | `RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/<name>/<package>` |
-| An agent has worked one full day in it | `harbor run -p envs/contrib/<name>/<package> -a <harness> -m <model> -o runs --job-name <job name> -y`, with any model and harness. Set the users' model as in [evals/README.md](evals/README.md) |
-| The run can be inspected | Remove the keys and upload it to Harbor Hub as public: `bash evals/redact_runs.sh runs/<job name>`, then `harbor upload runs/<job name> --public`. Give the job link |
-| Every subtask can be done | For each subtask, name a run and the day in which it was completed. For a subtask no run has completed yet, a few lines on why it is within the robot's reach: where the item is, its size and weight, the way there |
-| What it looks like | A few camera images and the day's replay video, dropped into the description box of the pull request, where they play in the page. GitHub takes up to 10 MB a file, `.mp4`, `.mov` or `.webm` (H.264 plays everywhere) |
+| | What | How |
+|---|---|---|
+| Required | The environment starts | `RDE_NPC_BACKEND=off harbor task start-env -p envs/contrib/<name>/<package>` |
+| Required | The solution scores full marks | Put it in the package as `steps/d<k>/solution/solve.sh`, one per day, then `harbor run -p envs/contrib/<name>/<package> -a oracle -o runs --job-name <job name> -y`. Every day ends at `"reward": 1.0` with every subtask done; paste those `reward.json` lines into the description |
+| Optional | What it looks like | A few camera images and the day's replay video, dropped into the description box of the pull request, where they play in the page. GitHub takes up to 10 MB a file, `.mp4`, `.mov` or `.webm` (H.264 plays everywhere) |
+| Optional | A model has worked the day | `harbor run -p envs/contrib/<name>/<package> -a <harness> -m <model> -o runs --job-name <job name> -y`, with the users' model set as in [evals/README.md](evals/README.md). A low score is fine, and tells us the day is not trivial: today's models complete few subtasks, and that is what the benchmark measures |
+| Optional | A run can be inspected | Remove the keys and upload it to Harbor Hub as public: `bash evals/redact_runs.sh runs/<job name>`, then `harbor upload runs/<job name> --public`. Give the job link |
 
-One run by one model is enough. A low score is fine: today's models complete few subtasks, and that is what the benchmark measures.
+The solution is written the way the agent's own work would be: it drives the robot through `client.py`, the interface the package's `instruction.md` describes, and it may be no more than an ordered list of calls. It may not call a model. A subtask the solution leaves undone is not validated, and the day counts as unfinished.
 
 Runs, pictures and videos stay out of git. A run folder holds your model's key until `redact_runs.sh` has removed it, so a pull request carries links to Harbor Hub and never the folder itself; pictures and videos belong in the description, where they stay with the pull request and do not grow the repository.
 
 ### What happens next
 
-1. We look at the pull request and answer in it. For a runnable contribution we run it on our machines and check that every subtask can be done, that the scoring is fair, and that the licenses allow redistribution. We may ask for changes.
+1. We look at the pull request and answer in it. For a runnable contribution we run its solution on our machines and read the day it scores: that every subtask is really done, that the scoring is fair, and that the licenses allow redistribution. We may ask for changes.
 2. We merge it into `2.0.0-dev`. A merged contribution is a candidate for 2.0 and is there for everyone to run and to build on.
-3. For the release we choose among the candidates, regenerate the packages and rebuild the images ourselves, so the released files may differ in detail from yours. The chosen ones move to `envs/robot-daily-exam/`.
+3. For the release we choose among the candidates, regenerate the packages and rebuild the images ourselves, so the released files may differ in detail from yours. The chosen ones move to `envs/robot-daily-exam/`, without their solution: a released exam is sat, not solved from a script.
 4. Contributions that go into 2.0 are acknowledged in its release notes and in its paper. For substantial contributions we invite the contributors to join the paper as authors.
 
 By opening a pull request you agree that the files in it are released under this repository's [MIT license](LICENSE).
