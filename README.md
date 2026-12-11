@@ -7,6 +7,7 @@
   <a href="https://arxiv.org/abs/2612.15352"><img height="24" alt="Paper on arXiv" src="https://img.shields.io/badge/Paper-arXiv%3A2612.15352-b31b1b?logo=arxiv&logoColor=white"></a>
   <a href="https://robot-daily-exam.com"><img height="24" alt="Website" src="https://img.shields.io/badge/Website-robot--daily--exam.com-2f6feb?logo=googlechrome&logoColor=white"></a>
   <a href="https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam"><img height="24" alt="Tasks on Harbor Hub" src="https://img.shields.io/badge/Tasks-Harbor%20Hub-d1432a"></a>
+  <a href="https://huggingface.co/datasets/robot-daily-exam/robot-daily-exam"><img height="24" alt="Dataset on Hugging Face" src="https://img.shields.io/badge/Dataset-Hugging%20Face-ffb000?logo=huggingface&logoColor=white"></a>
   <a href="https://github.com/users/haochen2115/packages/container/package/rde"><img height="24" alt="Images on ghcr.io" src="https://img.shields.io/badge/Images-ghcr.io-6e40c9?logo=docker&logoColor=white"></a>
   <a href="evals/README.md"><img height="24" alt="Quick start" src="https://img.shields.io/badge/Quick%20start-evals%2FREADME-2da44e"></a>
   <a href="LICENSE"><img height="24" alt="License: MIT" src="https://img.shields.io/badge/License-MIT-0969da"></a>
@@ -14,7 +15,7 @@
 
 Robot Daily Exam (RDE) is a benchmark for LLM agents that control a robot. An agent, meaning a model plus a harness such as Claude Code or Codex, works one day as the robot of a simulated place. Through the day the people there ask it for about ten things. The score is the share of those things that were actually done, checked on the state of the simulated world.
 
-The release has six scenes. An exam is ten days in one scene, with ten requests a day. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks: the exam packages are the dataset [`robot-daily-exam/robot-daily-exam@v1204`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam) on Harbor Hub, and the simulator is three prebuilt images on GitHub's container registry (`ghcr.io/haochen2115/rde:1204-world`, `:1204-render`, `:1204-agent`).
+The release has six scenes. An exam is ten days in one scene, with ten requests a day. Environments are packaged as [Harbor](https://github.com/laude-institute/harbor) tasks: the exam packages are in [envs/robot-daily-exam/](envs/robot-daily-exam/), on Harbor Hub as the dataset [`robot-daily-exam/robot-daily-exam@v1204`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam) and on [Hugging Face](https://huggingface.co/datasets/robot-daily-exam/robot-daily-exam), and the simulator is three prebuilt images on GitHub's container registry (`ghcr.io/haochen2115/rde:1204-world`, `:1204-render`, `:1204-agent`).
 
 ## Running the exams
 
