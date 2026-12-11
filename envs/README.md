@@ -4,7 +4,7 @@ One environment is one exam: one scene, several days, packaged as a [Harbor](htt
 
 | What | Where |
 |---|---|
-| The exams | [robot-daily-exam/](robot-daily-exam/) in this folder: the 17 packages of release `1204`. The same files are the Harbor Hub dataset [`robot-daily-exam/robot-daily-exam@v1204`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam) |
+| The exams | [robot-daily-exam/](robot-daily-exam/) in this folder: the 17 packages of release `1204`. The same files are the Harbor Hub dataset [`robot-daily-exam/robot-daily-exam@v1204`](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam) and the Hugging Face dataset [`robot-daily-exam/robot-daily-exam`](https://huggingface.co/datasets/robot-daily-exam/robot-daily-exam) |
 | The images | `ghcr.io/haochen2115/rde:1204-world`, `:1204-render`, `:1204-agent`, pulled by `setup.sh` |
 
 Packages and images belong together: a package names the three images it runs on.
