@@ -870,15 +870,18 @@
       var last = -1;
       var show = function (d) {
         if (d === last) return; last = d;
+        var zh = lang() === 'zh';
         cross.setAttribute('x1', X(d)); cross.setAttribute('x2', X(d));
         $$('circle', svg).forEach(function (c) { c.setAttribute('r', +c.dataset.d === d ? 4.6 : 3.2); });
         tip.textContent = '';
-        var head = document.createElement('b'); head.textContent = (lang() === 'zh' ? '第 ' + (d + 1) + ' 天 · ' : 'Day ' + (d + 1) + ' · ') + k; tip.appendChild(head);
+        var head = document.createElement('b'); head.textContent = (zh ? '第 ' + (d + 1) + ' 天 · ' : 'Day ' + (d + 1) + ' · ') + k; tip.appendChild(head);
         models.map(function (mo) { return { m: mo, v: (row(mo, k).score || [])[d] }; })
           .sort(function (p, q) { return (q.v == null ? -1 : q.v) - (p.v == null ? -1 : p.v); })
           .forEach(function (p) {
             var line = document.createElement('div'), key = document.createElement('i'), nm = document.createElement('span'), val = document.createElement('strong');
-            key.style.setProperty('--c', color[p.m.id]); nm.textContent = p.m.name; val.textContent = p.v == null ? '·' : Number(p.v.toFixed(2)) + '/100';
+            key.style.setProperty('--c', color[p.m.id]); nm.textContent = p.m.name;
+            if (p.v == null) { val.className = 'pending'; val.textContent = zh ? '评测进行中' : 'In progress'; }
+            else val.textContent = Number(p.v.toFixed(2)) + '/100';
             line.appendChild(key); line.appendChild(nm); line.appendChild(val); tip.appendChild(line);
           });
         var tw = tip.offsetWidth, x = X(d) + 14;
@@ -912,7 +915,9 @@
         .sort(function (p, q) { return (q.v[0] == null ? -1 : q.v[0]) - (p.v[0] == null ? -1 : p.v[0]); });
       bars.classList.toggle('one', seen.length === 1);
       if (bothBtn) bothBtn.setAttribute('aria-pressed', both);
-      var nth = 0, unvWord = zh ? '未核验' : 'unverified';   /* only checked results are numbered */
+      var nth = 0, unvWord = zh ? '未核验' : 'unverified';   /* only checked results with a leading score are numbered */
+      var pendingText = zh ? '评测进行中' : 'Evaluation in progress';
+      var unrankedLabel = zh ? '暂未排名' : 'Not ranked yet';
       var ticks = [0, 25, 50, 75, 100].map(function (t) { return '<i style="left:' + t + '%">' + t + '</i>'; }).join('');
       bars.innerHTML = '<table class="rk-table" aria-label="' + (zh ? '各模型得分' : 'Scores by model') + '"><thead><tr class="rk-row rk-head">' +
         '<th scope="col" class="rk-h" aria-label="' + (zh ? '排名' : 'Rank') + '">#</th><th scope="col" class="rk-h">' + (zh ? '模型' : 'Model') + '</th>' +
@@ -920,16 +925,23 @@
         '<div class="rk-cell"><span class="bar-k"></span><div class="rk-top"><div class="rk-keys">' + seen.map(function (k) {
           return '<code data-k="' + esc(k) + '">' + esc(k) + '</code>';
         }).join('') + '</div><div class="ticks">' + ticks + '</div></div><span></span></div></th></tr></thead><tbody>' + ranked.map(function (p, i) {
-        var u = p.m.unv, job = scene !== ALL && p.m.jobs && p.m.jobs[scene] && p.m.jobs[scene][seen[0]], href = job ? 'https://hub.harborframework.com/jobs/' + job : p.m.link;
+        var u = p.m.unv, noLead = p.v[0] == null, hasRank = !u && !noLead;
+        var job = scene !== ALL && p.m.jobs && p.m.jobs[scene] && p.m.jobs[scene][seen[0]], href = job ? 'https://hub.harborframework.com/jobs/' + job : p.m.link;
         var tag = !u ? '' : href ? '<a class="unv-tag" href="' + esc(href) + '" target="_blank" rel="noopener">' + unvWord + '</a>' : '<span class="unv-tag">' + unvWord + '</span>';
-        if (!u) nth++;
-        return '<tr class="rk-row' + (u ? ' unv' : nth === 1 ? ' top' : '') + '"><td class="bar-rank">' + (u ? '–' : ('0' + nth).slice(-2)) + '</td>' +
+        if (hasRank) nth++;
+        return '<tr class="rk-row' + (u ? ' unv' : hasRank && nth === 1 ? ' top' : '') + (noLead ? ' pending-lead' : '') + '"><td class="bar-rank"' +
+          (hasRank ? '' : ' aria-label="' + esc(unrankedLabel) + '"') + '>' + (hasRank ? ('0' + nth).slice(-2) : '–') + '</td>' +
           '<th scope="row" class="bar-name"><b>' + esc(p.m.name) + '</b>' + tag + '</th>' +
           '<td class="bar-harness">' + esc(modelHarness(p.m) || '—') + '</td><td class="rk-cells">' +
           seen.map(function (k, ki) {
             var v = p.v[ki];
-            return '<div class="rk-cell"><span class="bar-k">' + esc(k) + '</span><div class="track" style="--w:' + (v == null ? 0 : v).toFixed(1) + '%;--i:' + i + '">' +
-              (v == null ? '' : '<i data-k="' + esc(k) + '"></i>') + '</div><em' + (v == null ? ' class="none">·' : '>' + formatScore(v)) + '</em></div>';
+            if (v == null) {
+              return '<div class="rk-cell is-pending"><span class="bar-k">' + esc(k) + '</span>' +
+                '<div class="pending-bar" data-k="' + esc(k) + '"><i aria-hidden="true"></i>' +
+                '<span class="pb-mode">' + esc(k) + '</span><span class="pb-text">' + esc(pendingText) + '</span></div></div>';
+            }
+            return '<div class="rk-cell"><span class="bar-k">' + esc(k) + '</span><div class="track" style="--w:' + v.toFixed(1) + '%;--i:' + i + '">' +
+              '<i data-k="' + esc(k) + '"></i></div><em>' + formatScore(v) + '</em></div>';
           }).join('') + '</td></tr>';
       }).join('') + '</tbody></table>';
       legend.innerHTML = models.map(function (m) {
@@ -945,14 +957,19 @@
       head += '</div>';
       var body = models.map(function (m) {
         var rows = seen.map(function (k, ki) {
-          var sc = row(m, k).score || [], dn = row(m, k).done || [], cells = '';
-          for (var d = 0; d < days; d++) {
-            var x = sc[d];
-            if (x == null) { cells += '<span class="cell na">·</span>'; continue; }
-            var tip = (zh ? '第 ' + (d + 1) + ' 天 · ' : 'Day ' + (d + 1) + ' · ') + Number(x.toFixed(2)) + '/100' +
-              (scene === ALL ? (zh ? ' · 六个场景平均' : ' · mean of six scenes') : '') +
-              (dn[d] != null ? (zh ? ' · 完成 ' + dn[d] + '/' + lb.requestsPerDay : ' · ' + dn[d] + '/' + lb.requestsPerDay + ' done') : '');
-            cells += '<span class="cell' + (x >= 46 ? ' hi' : '') + (d < 3 ? ' tip-l' : d > days - 4 ? ' tip-r' : '') + '" style="--v:' + (x / 100).toFixed(2) + '" data-tip="' + tip + '">' + Number(formatScore(x)) + '</span>';
+          var sc = row(m, k).score || [], dn = row(m, k).done || [], cells = '', hasAny = false;
+          for (var d = 0; d < days; d++) if (sc[d] != null) { hasAny = true; break; }
+          if (!hasAny) {
+            cells = '<span class="cell pending">' + esc(pendingText) + '</span>';
+          } else {
+            for (var d = 0; d < days; d++) {
+              var x = sc[d];
+              if (x == null) { cells += '<span class="cell na">–</span>'; continue; }
+              var tip = (zh ? '第 ' + (d + 1) + ' 天 · ' : 'Day ' + (d + 1) + ' · ') + Number(x.toFixed(2)) + '/100' +
+                (scene === ALL ? (zh ? ' · 六个场景平均' : ' · mean of six scenes') : '') +
+                (dn[d] != null ? (zh ? ' · 完成 ' + dn[d] + '/' + lb.requestsPerDay : ' · ' + dn[d] + '/' + lb.requestsPerDay + ' done') : '');
+              cells += '<span class="cell' + (x >= 46 ? ' hi' : '') + (d < 3 ? ' tip-l' : d > days - 4 ? ' tip-r' : '') + '" style="--v:' + (x / 100).toFixed(2) + '" data-tip="' + tip + '">' + Number(formatScore(x)) + '</span>';
+            }
           }
           return (ki === 0 ? '<div class="b-name"><b>' + esc(m.name) + '</b>' + (m.unv ? '<small>' + unvWord + '</small>' : '') + '</div>' +
             '<div class="b-harness">' + esc(modelHarness(m) || '—') + '</div>' : '') +
