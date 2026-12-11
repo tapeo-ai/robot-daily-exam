@@ -22,7 +22,7 @@
 
 <What the robot is not told, and how the users let it know: a complaint, an answer to a question, something going wrong.>
 
-<!-- An idea ends here. The sections below are for a runnable contribution. -->
+<!-- An idea ends here. The sections below are for a runnable contribution. Its first validation (runs, pictures, video) goes into the description of the pull request, not into this file. -->
 
 ## How to run
 
@@ -41,17 +41,5 @@ harbor run -p envs/contrib/<name>/<package> -a <harness> -m <model> -o runs --jo
 <Only for a new scene or robot. The Dockerfiles are in `docker/`. Where the files they add can be downloaded.>
 
 | Asset | Source | License |
-|---|---|---|
-| | | |
-
-## First validation
-
-| | |
-|---|---|
-| The environment starts | yes / no |
-| Runs on Harbor Hub | <job links, with harness and model> |
-| Pictures or video | <links> |
-
-| Subtask | Completed in (run, day) | If not yet: why it is within the robot's reach |
 |---|---|---|
 | | | |

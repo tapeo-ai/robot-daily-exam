@@ -4,7 +4,7 @@ This folder is where Robot Daily Exam 2.0 is put together. Every folder in it is
 
 ```
 envs/contrib/<name>/
-  CONTRIB.md        what it is, who made it, how to run it, how it was validated
+  CONTRIB.md        what it is, who made it, how to run it
   <package>/        a Harbor package, once there is one (or several, such as one per mode)
   docker/           for a new scene or robot: the Dockerfiles of the images
 ```
@@ -12,7 +12,7 @@ envs/contrib/<name>/
 | Stage | The folder holds |
 |---|---|
 | Idea | `CONTRIB.md` only. Anyone may take it further |
-| Runnable | The package as well, with a first validation in `CONTRIB.md` |
+| Runnable | The package as well. Its first validation (runs, pictures, video) is in the pull request that added it |
 
 To start one, copy [TEMPLATE/CONTRIB.md](TEMPLATE/CONTRIB.md) into a folder of your own and open a pull request to `2.0.0-dev`.
 
