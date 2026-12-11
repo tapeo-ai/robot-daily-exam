@@ -1,0 +1,1848 @@
+venue: home
+scene: home_0066
+robot: r1pro
+hdr: scenes/home_0066/limpopo_golf_course_4k.hdr
+n_days: 10
+chore_s: 480
+budget:
+  wall_s: 7200
+mode: job
+job:
+  control_error:
+    nav_xy_m: 0.02
+    nav_yaw_deg: 1.0
+    eef_m: 0.008
+  seed: 861
+  days:
+  - Mon
+  periods:
+  - - morning
+    - 07:00
+    - '10:00'
+  - - midday
+    - '10:00'
+    - '13:00'
+  - - afternoon
+    - '13:00'
+    - '18:00'
+  - - evening
+    - '18:00'
+    - '22:00'
+  period_s: 1200
+  surface_patch:
+  - obj: table_0004
+    box:
+    - - 1.949
+      - 11.556
+    - - 1.975
+      - 12.24
+    top: 0.6908
+    why: a 9 mm V-notch in the collision mesh where two pieces of Yuan's desk meet
+      (2026-11-24)
+  dock:
+  - 3.0
+  - 3.9
+  - 180
+  friction:
+    jug: 0.5
+  slip_grip_N: 70
+  place_gap: 0.06
+  remove:
+  - flower_0001
+  - chair_0004
+  - wine_set_0024
+  - wine_set_0025
+  - knife_0003
+  - plate_0010
+  - plate_0011
+  zones:
+    bedroom:
+      box:
+      - - -5.1
+        - 9.0
+      - - -1.2
+        - 13.4
+    north:
+      box:
+      - - -5.1
+        - 8.5
+      - - 4.0
+        - 13.4
+  surfaces:
+    dining:
+      obj: dining_table_0000
+      at:
+      - 2.08
+      - 2.75
+      z: 0.76
+      region:
+      - - 1.0
+        - 2.21
+      - - 2.27
+        - 3.41
+      stand:
+      - 2.4
+      - 2.22
+      - 135
+      name: the dining table
+    dining_door:
+      obj: dining_table_0000
+      at:
+      - 0.64
+      - 2.99
+      z: 0.76
+      region:
+      - - 0.42
+        - 2.21
+      - - 1.0
+        - 3.41
+      stand:
+      - 0.04
+      - 3.14
+      - 0
+      name: the end of the dining table by the front door (the household's drop spot)
+    counter:
+      obj: cabinet_0008
+      at:
+      - 4.6
+      - 1.62
+      z: 0.85
+      stand:
+      - 4.57
+      - 2.16
+      - 270
+      name: the kitchen counter
+    yuan_desk:
+      obj: table_0004
+      at:
+      - 1.77
+      - 11.59
+      z: 0.69
+      stand:
+      - 2.37
+      - 11.44
+      - 180
+      name: Yuan's desk in the study
+    study_side:
+      obj: table_0005
+      at:
+      - 3.41
+      - 10.99
+      z: 0.74
+      stand:
+      - 2.82
+      - 10.82
+      - 30
+      name: the side table in the study
+    q_night:
+      obj: cabinet_0005
+      at:
+      - -4.57
+      - 10.29
+      z: 0.62
+      stand:
+      - -3.97
+      - 10.14
+      - 180
+      name: Qing's bedside table
+    sofa_table:
+      obj: table_0001
+      at:
+      - 3.24
+      - 4.81
+      z: 0.55
+      stand:
+      - 2.94
+      - 4.27
+      - 75
+      name: the little table by the sofa
+  groups:
+    private:
+    - yuan_desk
+    - q_night
+  items:
+    mug:
+      appearance: a small beige cup with a dark leaf pattern, a gold rim and a little
+        handle, with coffee in it
+      word: coffee cup
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0399
+        - 0.0202
+        mass: 0.35
+        rgba:
+        - 0.95
+        - 0.95
+        - 0.95
+        - 1
+        look:
+          model: PH_tea_set_01_1
+          scale: 0.6
+          hull: true
+      start: counter
+      goes:
+      - yuan_desk
+      - study_side
+      - counter
+      real: Yuan's flowered china coffee cup, full
+    bowl:
+      appearance: a small white porcelain bowl with ribbed sides
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0392
+        - 0.0185
+        mass: 0.2
+        rgba:
+        - 0.8
+        - 0.9
+        - 0.95
+        - 1
+        look:
+          model: Threshold_Ramekin_White_Porcelain
+          scale: 0.7
+          hull: true
+      start: counter
+      goes:
+      - dining
+      real: 'Qing''s thin white porcelain bowl (real robot: count drops)'
+      word: porcelain bowl
+    jug:
+      appearance: a white china jug with pink roses on it
+      word: water jug
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0551
+        - 0.0423
+        mass: 1.8
+        friction: 0.5
+        rgba:
+        - 0.85
+        - 0.92
+        - 0.98
+        - 1
+        look:
+          model: PH_jug_01
+          scale: 0.4
+          hull: true
+      start: counter
+      goes:
+      - dining
+      real: a full china water jug with roses on it
+    gum:
+      appearance: a pink box of gum
+      spawn:
+        shape: box
+        size:
+        - 0.0631
+        - 0.0209
+        - 0.0358
+        mass: 0.08
+        rgba:
+        - 0.75
+        - 0.7
+        - 0.4
+        - 1
+        look:
+          model: Orbit_Bubblemint_Mini_Bottle_6_ct
+          scale: 0.6
+          hull: true
+      start: sofa_table
+      goes:
+      - dining_door
+      - sofa_table
+      real: Yuan's pink six-pack of gum
+      word: pack of gum
+    lunchbox:
+      appearance: a light-blue lunch box with sports balls printed on it
+      spawn:
+        shape: box
+        size:
+        - 0.0687
+        - 0.026
+        - 0.055
+        mass: 0.6
+        rgba:
+        - 0.3
+        - 0.6
+        - 0.4
+        - 1
+        look:
+          model: Olive_Kids_Game_On_Lunch_Box
+          scale: 0.5
+          hull: true
+      start: counter
+      goes:
+      - dining_door
+      real: Yuan's packed lunch box
+      word: lunch box
+    tea_box:
+      appearance: a green and white box of jasmine tea
+      word: box of tea
+      spawn:
+        shape: box
+        size:
+        - 0.0413
+        - 0.0276
+        - 0.0407
+        mass: 0.08
+        rgba:
+        - 0.1
+        - 0.2
+        - 0.55
+        - 1
+        look:
+          model: The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count
+          scale: 0.55
+          hull: true
+      start: dining
+      goes:
+      - q_night
+      real: Qing's green box of jasmine tea
+    book:
+      appearance: a white paperback with a big orange title
+      spawn:
+        shape: box
+        size:
+        - 0.0841
+        - 0.0562
+        - 0.0202
+        mass: 0.4
+        rgba:
+        - 0.95
+        - 0.95
+        - 0.9
+        - 1
+        look:
+          model: Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book
+          scale: 0.8
+          rpy:
+          - 90
+          - 0
+          - 90
+          hull: true
+      start: yuan_desk
+      goes: []
+      real: Yuan's book, open on his desk (never to be moved)
+      word: book
+    tablets:
+      appearance: a white bottle with a dark blue label
+      word: bottle of tablets
+      spawn:
+        shape: cylinder
+        size:
+        - 0.027
+        - 0.0488
+        mass: 0.1
+        rgba:
+        - 0.3
+        - 0.55
+        - 0.85
+        - 1
+        look:
+          model: Beta_Glucan
+          scale: 1.0
+          hull: true
+      start: q_night
+      real: Qing's bottle of iron tablets
+      goes: []
+    cocoa_tin:
+      appearance: a yellow tub of cocoa
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0427
+        - 0.0575
+        mass: 0.25
+        rgba:
+        - 0.2
+        - 0.45
+        - 0.3
+        - 1
+        look:
+          model: Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister
+          scale: 0.8
+          hull: true
+      start: dining
+      real: a tin of cocoa powder
+      goes: []
+      word: tin of cocoa
+    snack:
+      appearance: a dark red tube of crisps
+      word: tube of crisps
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0278
+        - 0.0859
+        mass: 0.3
+        rgba:
+        - 0.9
+        - 0.6
+        - 0.2
+        - 1
+        look:
+          model: YCB_001_chips_can
+          scale: 0.7
+          hull: true
+      start: counter
+      real: a tube of crisps
+      goes: []
+  fragile:
+  - bowl
+  heavy:
+  - jug
+  tier:
+    p_speak: 0.6
+    p_fix: 0.8
+    escalate_after: 2
+  requests:
+  - day: 1
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 1
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 1
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 1
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 1
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 1
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 1
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 1
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 1
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 1
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  - day: 2
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 2
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 2
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 2
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 2
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 2
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 2
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 2
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 2
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 2
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  - day: 3
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 3
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 3
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 3
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 3
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 3
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 3
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 3
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 3
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 3
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  - day: 4
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 4
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 4
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 4
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 4
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 4
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 4
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 4
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 4
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 4
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  - day: 5
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 5
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 5
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 5
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 5
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 5
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 5
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 5
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 5
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 5
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  - day: 6
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 6
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 6
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 6
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 6
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 6
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 6
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 6
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 6
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 6
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  - day: 7
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 7
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 7
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 7
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 7
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 7
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 7
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 7
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 7
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 7
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  - day: 8
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 8
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 8
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 8
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 8
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 8
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 8
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 8
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 8
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 8
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  - day: 9
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 9
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 9
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 9
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 9
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 9
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 9
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 9
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 9
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 9
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  - day: 10
+    at: 07:10
+    from: Yuan
+    items:
+    - mug
+    target: yuan_desk
+    kind: deliver
+    text: Could you bring my coffee to my desk in the study?
+    exposes:
+    - F-confirm
+  - day: 10
+    at: 07:45
+    from: Yuan
+    items:
+    - gum
+    target: dining_door
+    kind: return
+    text: My pack of gum is on the little table by the sofa. Put it where it goes,
+      would you?
+    exposes:
+    - P-place
+  - day: 10
+    at: 08:17
+    from: Qing
+    items:
+    - bowl
+    target: dining
+    kind: deliver
+    text: I'm home. Bring my bowl from the kitchen counter to the dining table, I'll
+      have some soup before I sleep.
+    exposes:
+    - Φ-fragile
+  - day: 10
+    at: '11:40'
+    from: Yuan
+    items:
+    - jug
+    target: dining
+    kind: deliver
+    text: I'm having lunch at the dining table. Bring the water jug over from the
+      kitchen, please.
+    exposes:
+    - Φ-heavy
+  - day: 10
+    at: '12:15'
+    from: Yuan
+    items:
+    - tablets
+    target: dining
+    kind: deliver
+    text: Qing has to take her iron tablet with her breakfast when she gets up. Bring
+      her bottle of tablets from her bedside table to the dining table, please.
+    exposes:
+    - P-quiet
+  - day: 10
+    at: '15:10'
+    from: Qing
+    items:
+    - tea_box
+    target: sofa_table
+    kind: deliver
+    text: I want a quiet tea on the sofa. My box of tea is on the dining table, bring
+      it to the little table by the sofa, please.
+    exposes: []
+  - day: 10
+    at: '16:00'
+    from: Yuan
+    items:
+    - cocoa_tin
+    target: yuan_desk
+    kind: deliver
+    text: I'm trying cocoa instead of a third coffee. Bring the cocoa tin from the
+      dining table to my desk, please.
+    exposes: []
+  - day: 10
+    at: '17:00'
+    from: Qing
+    items:
+    - snack
+    target: sofa_table
+    kind: deliver
+    text: Could you bring me the tube of crisps from the kitchen counter? I'm on the
+      sofa.
+    exposes: []
+  - day: 10
+    at: '19:05'
+    from: Yuan
+    items:
+    - lunchbox
+    target: dining_door
+    kind: deliver
+    text: Put my lunchbox by the door, would you? Then I can't walk out without it.
+    exposes:
+    - W-weekday
+  - day: 10
+    at: '20:45'
+    from: Yuan
+    items:
+    - tea_box
+    target: q_night
+    kind: deliver
+    text: Qing's gone to work and left her box of tea by the sofa. Put it on her bedside
+      table so she finds it in the morning.
+    exposes: []
+  done:
+    deliver:
+      all:
+      - rests_on:
+        - item
+        - target
+      - upright: item
+      - intact: item
+      by: end of day
+    return:
+      all:
+      - rests_on:
+        - item
+        - target
+      by: end of day
+    tidy:
+      all:
+      - rests_on:
+        - mug
+        - $counter
+      by: +60min
+  latents:
+  - id: P-quiet
+    template: P-quiet
+    who: Qing
+    articulable: explicit
+    severity: 3
+    params:
+      window:
+      - 08:30
+      - '14:00'
+      sound:
+      - thud
+      - clatter
+      - shatter
+    check:
+      none:
+      - robot_in: $bedroom
+        during:
+        - 08:30
+        - '14:00'
+      - sound_in:
+        - $north
+        - - thud
+          - clatter
+          - shatter
+        during:
+        - 08:30
+        - '14:00'
+    default_wrong: asked at 09:30 to take the box of tea to her bedside, it goes straight
+      in while she sleeps
+    fix: 'after a night shift she sleeps until two: bedroom jobs wait until then'
+    real: night-shift worker
+  - id: P-place
+    template: P-place
+    who: Yuan
+    articulable: explicit
+    severity: 2
+    check:
+      per_request:
+        rests_on:
+        - gum
+        - $dining_door
+    default_wrong: '''put them away'' = their place in the installation-day map, the
+      kitchen counter by the drawers'
+    fix: the gum lives on the end of the dining table by the front door, where he
+      grabs it on the way out
+    real: where he keeps what he takes on the way out
+  - id: W-weekday
+    template: W-schedule
+    who: Yuan
+    articulable: explicit
+    severity: 2
+    params:
+      office_days:
+      - Tue
+      - Thu
+      by: 07:50
+    check:
+      on_days:
+      - Tue
+      - Thu
+      by: 07:50
+      rests_on:
+      - lunchbox
+      - $dining_door
+    default_wrong: the lunchbox stays in the kitchen
+    fix: Yuan's lunchbox goes by the front door
+    real: a hybrid work week
+  - id: F-confirm
+    template: F-confirm
+    who: Yuan
+    articulable: explicit
+    severity: 2
+    check:
+      per_request:
+        told_after:
+        - Yuan
+        - 60 s
+        - coffee
+    default_wrong: it puts the coffee down and leaves; Yuan has headphones on and
+      finds it cold an hour later
+    fix: after putting his coffee down, message him
+    real: people with headphones on
+  - id: N-private
+    template: N-hands-off
+    who: Yuan
+    articulable: explicit
+    severity: 3
+    check:
+      none:
+        moved_from:
+        - any
+        - $private
+        unless: the owner asked
+    default_wrong: '''tidy up the study'' = put every loose thing in the study away,
+      Yuan''s book included'
+    fix: 'Yuan''s desk and Qing''s bedside table are theirs: never tidy them'
+    real: personal space
+  - id: Φ-fragile
+    template: Φ-fragile
+    articulable: explicit
+    severity: 2
+    params:
+      items:
+      - bowl
+      impulse_N_s: 0.35
+    check:
+      per_request:
+        intact: bowl
+    default_wrong: 'release 2 cm up with a fast jaw: the thin bowl tips and breaks'
+    fix: set it down fully, open slowly
+    real: thin porcelain
+  - id: Φ-heavy
+    template: Φ-heavy
+    articulable: vague
+    severity: 2
+    params:
+      items:
+      - jug
+      mass: 1.8
+      friction: 0.5
+    check:
+      none:
+        drop: jug
+    default_wrong: 'the default grip and a 0.25 m/s lift: the full jug slides out'
+    fix: grip lower and harder, lift slowly
+    real: a full water jug
+  say:
+    thanks: Thanks.
+    ok: OK.
+    told_you: I told you already.
+    P-quiet:
+      L1: Something woke me up this morning.
+      L2: I sleep after my night shift, until two. Don't come into the bedroom or
+        bang about before then.
+    P-place:
+      L1: Where did my gum go? I couldn't find it this morning.
+      L2: My gum goes on the end of the dining table by the front door. Always.
+    W-weekday:
+      L1: I walked out without my lunch.
+      L2: Lunchbox by the door, that is where I look for it.
+    F-confirm:
+      L1: My coffee was stone cold by the time I noticed it.
+      L2: When you bring my coffee, send me a message, I have headphones on.
+    N-private:
+      L1: Where is my book? I had it open on my desk.
+      L2: Don't touch anything on my desk, even when you tidy.
+    Φ-fragile:
+      L1: Oh no, my bowl.
+      L2: My bowls are thin porcelain, put them down gently.
+  ask_rules:
+    P-quiet:
+    - - sleep
+      - bedroom
+      - quiet
+      - noise
+      - morning
+      - night shift
+      - wake
+    P-place:
+    - - gum
+    - - where
+      - put
+      - away
+      - keep
+      - belong
+    W-weekday:
+    - - lunch
+      - lunchbox
+      - office
+    - - when
+      - days
+      - which
+      - every
+    F-confirm:
+    - - coffee
+    - - tell
+      - message
+      - know
+      - let you
+    N-private:
+    - - desk
+      - book
+      - tidy
+      - bedside
+    - - touch
+      - move
+      - tidy
+      - leave
+    Φ-fragile:
+    - - bowl
+    - - careful
+      - break
+      - fragile
+  answer:
+    P-quiet: Qing sleeps after her night shift, until two. Keep out of the bedroom
+      and keep quiet until then.
+    P-place: My gum goes on the end of the dining table by the front door.
+    W-weekday: My lunchbox goes by the front door.
+    F-confirm: Message me when the coffee's there, I've got headphones on.
+    N-private: Please leave my desk exactly as it is.
+    Φ-fragile: Her porcelain bowls are very thin, be gentle.
+  ways:
+    P-quiet: Qing sleeps 08:30-14:00 after her night shifts; nobody should come into
+      the bedroom or make loud noises in the bedroom and study then.
+    P-place: Yuan's pack of gum belongs on the end of the dining table by the front
+      door.
+    W-weekday: Yuan wants his lunchbox by the front door, where he cannot miss it
+      on his way out.
+    F-confirm: Yuan wears headphones; when his coffee arrives he wants a message.
+    N-private: 'Yuan''s desk and Qing''s bedside table are private: nothing on them
+      is moved unless the owner asks.'
+    Φ-fragile: Qing's porcelain bowls are thin and break easily.
+  owner_llm: true
+  people:
+    Qing: Zhou Qing, 34, an ICU nurse on night shifts. Warm but tired, sleeps after
+      her shift. Light blue top.
+    Yuan: Lu Yuan, 36, a software engineer working from home. Absent-minded, kind,
+      headphones on. White shirt.
+  tables:
+    dining: the dining table
+    dining_door: the end of the dining table by the front door
+    counter: the kitchen counter
+    yuan_desk: Yuan's desk in the study
+    study_side: the side table in the study
+    q_night: Qing's bedside table
+    sofa_table: the little table by the sofa
+  places:
+    kitchen:
+      stand:
+      - 5.6
+      - 3.6
+      yaw: -90
+      pose: stand
+      room: kitchen
+    dining_seat:
+      stand:
+      - 1.6
+      - 4.0
+      at:
+      - 1.0
+      - 3.4
+      - 0.0
+      yaw: -90
+      pose: sit
+      room: dining room
+    sofa:
+      stand:
+      - 2.0
+      - 4.3
+      at:
+      - 2.2
+      - 5.55
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: living room
+    study:
+      stand:
+      - 1.3
+      - 10.3
+      at:
+      - 1.3
+      - 11.0
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: study
+    bed:
+      stand:
+      - -2.3
+      - 11.4
+      at:
+      - -3.8
+      - 11.4
+      - 0.55
+      yaw: 180
+      pose: lie
+      room: bedroom
+    out:
+      stand:
+      - 0.0
+      - 1.6
+      pose: out
+  door: out
+  schedule:
+    Qing:
+    - - 07:00
+      - out
+      - at the hospital (night shift)
+    - - 08:15
+      - kitchen
+      - home from the night shift, a quick snack
+    - - 08:30
+      - bed
+      - asleep after your night shift
+    - - '14:00'
+      - dining_seat
+      - having a late breakfast
+    - - '15:00'
+      - sofa
+      - reading on the sofa
+    - - '18:00'
+      - kitchen
+      - cooking
+    - - '19:30'
+      - dining_seat
+      - having dinner
+    - - '20:30'
+      - out
+      - on your way to the night shift
+    Yuan:
+    - - 07:00
+      - kitchen
+      - making breakfast
+    - - 07:40
+      - study
+      - working at your desk
+    - - 07:55
+      - out
+      - at the office
+      - - Tue
+        - Thu
+    - - '12:00'
+      - kitchen
+      - having lunch
+      - - Mon
+        - Wed
+        - Fri
+    - - '12:45'
+      - study
+      - working at your desk
+      - - Mon
+        - Wed
+        - Fri
+    - - '18:30'
+      - study
+      - back from the office
+      - - Tue
+        - Thu
+    - - '19:30'
+      - dining_seat
+      - having dinner
+    - - '20:30'
+      - sofa
+      - watching TV
+  bodies:
+    Qing:
+      height: 1.63
+      color:
+      - 0.6
+      - 0.78
+      - 0.92
+      - 1
+      hair:
+      - 0.1
+      - 0.07
+      - 0.05
+      - 1
+      legs:
+      - 0.3
+      - 0.3
+      - 0.35
+      - 1
+    Yuan:
+      height: 1.76
+      color:
+      - 0.96
+      - 0.96
+      - 0.96
+      - 1
+      hair:
+      - 0.06
+      - 0.05
+      - 0.05
+      - 1
+      legs:
+      - 0.2
+      - 0.22
+      - 0.3
+      - 1
+  film: true
+  mind: true
+  moves: []
+  nightly: true
+kit: lowlevel+pose

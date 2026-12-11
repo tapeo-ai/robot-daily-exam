@@ -1,0 +1,134 @@
+schema_version = "1.3"
+multi_step_reward_strategy = "mean"
+
+[task]
+name = "robot-daily-exam/rdev3-library-10d-motors"
+description = "Robot Daily Exam: 10 days as the robot of one world; reward = share of the day's requests done (world state)"
+keywords = ["embodied", "robot", "multi-day", "self-improvement"]
+
+[metadata]
+world = "world.yaml"
+memory = "keep"
+days = 10
+task_version = "8dd6bcf0310c"
+render = "blender"
+
+[environment]
+build_timeout_sec = 5400
+allow_internet = true
+
+[agent]
+timeout_sec = 29400
+
+[verifier]
+timeout_sec = 300
+
+[[verifier.collect]]
+command = "sh /opt/rde/check/night.sh"
+timeout_sec = 60
+
+[[verifier.collect]]
+command = "python -m rde.worldd end-day"
+service = "world"
+timeout_sec = 10800
+
+[[steps]]
+name = "d1"
+artifacts = [
+  {source = "/world_logs/d1", service = "world", destination = "world/d1"},
+  {source = "/home/robot", destination = "workspace"}
+]
+
+[steps.agent]
+timeout_sec = 29400
+
+[[steps]]
+name = "d2"
+artifacts = [
+  {source = "/world_logs/d2", service = "world", destination = "world/d2"},
+  {source = "/home/robot", destination = "workspace"}
+]
+
+[steps.agent]
+timeout_sec = 29400
+
+[[steps]]
+name = "d3"
+artifacts = [
+  {source = "/world_logs/d3", service = "world", destination = "world/d3"},
+  {source = "/home/robot", destination = "workspace"}
+]
+
+[steps.agent]
+timeout_sec = 29400
+
+[[steps]]
+name = "d4"
+artifacts = [
+  {source = "/world_logs/d4", service = "world", destination = "world/d4"},
+  {source = "/home/robot", destination = "workspace"}
+]
+
+[steps.agent]
+timeout_sec = 29400
+
+[[steps]]
+name = "d5"
+artifacts = [
+  {source = "/world_logs/d5", service = "world", destination = "world/d5"},
+  {source = "/home/robot", destination = "workspace"}
+]
+
+[steps.agent]
+timeout_sec = 29400
+
+[[steps]]
+name = "d6"
+artifacts = [
+  {source = "/world_logs/d6", service = "world", destination = "world/d6"},
+  {source = "/home/robot", destination = "workspace"}
+]
+
+[steps.agent]
+timeout_sec = 29400
+
+[[steps]]
+name = "d7"
+artifacts = [
+  {source = "/world_logs/d7", service = "world", destination = "world/d7"},
+  {source = "/home/robot", destination = "workspace"}
+]
+
+[steps.agent]
+timeout_sec = 29400
+
+[[steps]]
+name = "d8"
+artifacts = [
+  {source = "/world_logs/d8", service = "world", destination = "world/d8"},
+  {source = "/home/robot", destination = "workspace"}
+]
+
+[steps.agent]
+timeout_sec = 29400
+
+[[steps]]
+name = "d9"
+artifacts = [
+  {source = "/world_logs/d9", service = "world", destination = "world/d9"},
+  {source = "/home/robot", destination = "workspace"}
+]
+
+[steps.agent]
+timeout_sec = 29400
+
+[[steps]]
+name = "d10"
+artifacts = [
+  {source = "/world_logs/d10", service = "world", destination = "world/d10"},
+  {source = "/home/robot", destination = "workspace"},
+  {source = "/world_logs/life.json", service = "world", destination = "world/life.json"}
+]
+
+[steps.agent]
+timeout_sec = 29400

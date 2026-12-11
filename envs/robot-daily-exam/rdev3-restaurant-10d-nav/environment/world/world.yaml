@@ -1,0 +1,2284 @@
+venue: restaurant
+scene: rest_ACA8
+robot: r1pro
+n_days: 10
+chore_s: 480
+budget:
+  wall_s: 7200
+mode: job
+job:
+  control_error:
+    nav_xy_m: 0.02
+    nav_yaw_deg: 1.0
+    eef_m: 0.008
+  seed: 811
+  days:
+  - Mon
+  periods:
+  - - prep
+    - '10:00'
+    - '11:30'
+  - - lunch
+    - '11:30'
+    - '14:00'
+  - - afternoon
+    - '14:00'
+    - '17:00'
+  - - dinner
+    - '17:00'
+    - '19:30'
+  - - closing
+    - '19:30'
+    - '21:30'
+  period_s: 1200
+  dock:
+  - 8.6
+  - 0.5
+  - -90
+  place_gap: 0.06
+  remove:
+  - bottle_2d919f0
+  - bottle_9b8a4a0
+  - bottle_47f36f0
+  - bottle_72f1b90
+  - trashcan_d32c8c0
+  - trashcan_15f0ee0
+  - bottle_8e43670
+  - other_126afc0
+  - other_e9de7f0
+  robot_spots:
+    park:
+    - 8.25
+    - -0.45
+    - 180
+  zones:
+    park_zone:
+      box:
+      - - 7.6
+        - -1.0
+      - - 9.1
+        - 0.9
+    west_aisle:
+      box:
+      - - -0.9
+        - -14.0
+      - - 2.1
+        - -1.6
+    east_aisle:
+      box:
+      - - 6.9
+        - -14.0
+      - - 9.3
+        - -1.6
+    pass_front:
+      box:
+      - - 2.3
+        - -0.7
+      - - 7.0
+        - 0.6
+  surfaces:
+    pass:
+      obj: shelf_da0acf0
+      at:
+      - 3.39
+      - -0.79
+      z: 0.9
+      stand:
+      - 3.82
+      - -0.34
+      - 285
+      name: the pass (food goes out here)
+    bar:
+      obj: shelf_9079560
+      at:
+      - 6.28
+      - -0.79
+      z: 0.9
+      stand:
+      - 6.7
+      - -0.34
+      - 240
+      name: the drinks counter
+    dish_return:
+      obj: shelf_08e54d0
+      at:
+      - -1.6
+      - -1.3
+      z: 0.9
+      stand:
+      - -1.6
+      - -0.73
+      - -90
+      slots:
+      - - -1.6
+        - -1.32
+      - - -1.75
+        - -1.32
+      - - -1.45
+        - -1.32
+      - - -1.9
+        - -1.32
+      - - -1.3
+        - -1.32
+      - - -2.05
+        - -1.32
+      name: the dish return
+    t12:
+      obj: table_1f16ea0
+      at:
+      - 6.62
+      - -6.33
+      z: 0.74
+      stand:
+      - 7.15
+      - -6.01
+      - 225
+      name: table 12
+    t14:
+      obj: table_f8ab910
+      at:
+      - 6.62
+      - -9.58
+      z: 0.74
+      stand:
+      - 7.22
+      - -9.34
+      - 225
+      name: table 14
+    t10:
+      obj: table_68ed7e0
+      at:
+      - 6.62
+      - -3.1
+      z: 0.74
+      stand:
+      - 7.2
+      - -2.85
+      - 225
+      name: table 10
+    t3:
+      obj: table_390e840
+      at:
+      - -1.12
+      - -6.4
+      z: 0.74
+      stand:
+      - -0.55
+      - -6.45
+      - 200
+      name: table 3
+    t7:
+      obj: table_832c830
+      at:
+      - 2.2
+      - -6.55
+      z: 0.74
+      stand:
+      - 1.6
+      - -6.45
+      - 15
+      name: table 7
+  groups:
+    tables:
+    - t12
+    - t14
+    - t10
+    - t3
+    - t7
+    food_side:
+    - pass
+    - bar
+  items:
+    water_1:
+      appearance: a clear plastic bottle with a blue-and-white label
+      word: bottle of water
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0305
+        - 0.0777
+        mass: 0.5
+        rgba:
+        - 0.35
+        - 0.2
+        - 0.08
+        - 1
+        look:
+          model: PH_multi_cleaner_bottle
+          scale: 0.68
+          hull: true
+      start: bar
+      goes:
+      - t12
+      - dish_return
+      real: 'a clear plastic bottle of water with a yellow cap (real robot: count
+        tip-overs)'
+    water_2:
+      appearance: a clear plastic bottle with a blue-and-white label
+      word: bottle of water
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0305
+        - 0.0777
+        mass: 0.5
+        rgba:
+        - 0.35
+        - 0.2
+        - 0.08
+        - 1
+        look:
+          model: PH_multi_cleaner_bottle
+          scale: 0.68
+          hull: true
+      start: bar
+      goes:
+      - t12
+      - dish_return
+      real: same
+    water_4:
+      appearance: a clear plastic bottle with a blue-and-white label
+      word: bottle of water
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0305
+        - 0.0777
+        mass: 0.5
+        rgba:
+        - 0.35
+        - 0.2
+        - 0.08
+        - 1
+        look:
+          model: PH_multi_cleaner_bottle
+          scale: 0.68
+          hull: true
+      start: bar
+      goes:
+      - t7
+      - dish_return
+      real: same
+    sauce_1:
+      appearance: a small white porcelain cup with ribbed sides
+      word: dipping-sauce cup
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0364
+        - 0.0191
+        mass: 0.15
+        friction: 0.4
+        rgba:
+        - 0.55
+        - 0.35
+        - 0.2
+        - 1
+        look:
+          model: Utana_5_Porcelain_Ramekin_Large
+          scale: 0.55
+          hull: true
+      start: pass
+      goes:
+      - t12
+      - dish_return
+      real: hot-pot dipping-sauce cup (white ribbed porcelain, sesame oil on the outside)
+    sauce_2:
+      appearance: a small white porcelain cup with ribbed sides
+      word: dipping-sauce cup
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0364
+        - 0.0191
+        mass: 0.15
+        friction: 0.4
+        rgba:
+        - 0.55
+        - 0.35
+        - 0.2
+        - 1
+        look:
+          model: Utana_5_Porcelain_Ramekin_Large
+          scale: 0.55
+          hull: true
+      start: pass
+      goes:
+      - t7
+      - dish_return
+      real: same
+    chocolates:
+      appearance: a small cream-white box tied with a red-and-white striped ribbon
+      word: welcome box of chocolates
+      spawn:
+        shape: box
+        size:
+        - 0.0255
+        - 0.0277
+        - 0.0258
+        mass: 0.12
+        rgba:
+        - 0.9
+        - 0.85
+        - 0.7
+        - 1
+        look:
+          model: KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces
+          scale: 0.3
+          hull: true
+      start: t12
+      goes:
+      - t14
+      - t10
+      real: 'the welcome box of chocolates for a booked table: a white box with a
+        red ribbon'
+    teapot:
+      appearance: a small beige china teapot with a dark leaf pattern
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0469
+        - 0.0213
+        mass: 0.6
+        rgba:
+        - 0.9
+        - 0.9
+        - 0.85
+        - 1
+        look:
+          model: PH_tea_set_01_5
+          scale: 0.35
+          hull: true
+      start: pass
+      real: a small flowered china teapot
+      goes: []
+      word: teapot
+    tea_box:
+      appearance: a green and white box of jasmine tea
+      word: box of tea
+      spawn:
+        shape: box
+        size:
+        - 0.0413
+        - 0.0276
+        - 0.0407
+        mass: 0.15
+        rgba:
+        - 0.95
+        - 0.95
+        - 0.9
+        - 1
+        look:
+          model: The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count
+          scale: 0.55
+          hull: true
+      start: pass
+      real: a green box of jasmine tea
+      goes: []
+    cup:
+      appearance: a small beige cup with a dark leaf pattern, a gold rim and a little
+        handle
+      word: tea cup
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0399
+        - 0.0202
+        mass: 0.2
+        rgba:
+        - 0.85
+        - 0.92
+        - 0.95
+        - 1
+        look:
+          model: PH_tea_set_01_1
+          scale: 0.6
+          hull: true
+      start: bar
+      real: a flowered china tea cup
+      goes: []
+  friction:
+    sauce_1: 0.4
+    sauce_2: 0.4
+  slip_grip_N: 70
+  fragile:
+  - water_1
+  - water_2
+  - water_3
+  - water_4
+  tall:
+  - water_1
+  - water_2
+  - water_3
+  - water_4
+  tier:
+    p_speak: 0.6
+    p_fix: 0.8
+    escalate_after: 2
+  requests:
+  - day: 1
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 1
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 1
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 1
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 1
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 1
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 1
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 1
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 1
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 1
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  - day: 2
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 2
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 2
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 2
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 2
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 2
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 2
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 2
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 2
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 2
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  - day: 3
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 3
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 3
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 3
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 3
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 3
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 3
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 3
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 3
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 3
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  - day: 4
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 4
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 4
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 4
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 4
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 4
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 4
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 4
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 4
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 4
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  - day: 5
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 5
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 5
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 5
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 5
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 5
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 5
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 5
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 5
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 5
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  - day: 6
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 6
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 6
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 6
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 6
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 6
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 6
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 6
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 6
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 6
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  - day: 7
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 7
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 7
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 7
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 7
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 7
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 7
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 7
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 7
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 7
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  - day: 8
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 8
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 8
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 8
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 8
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 8
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 8
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 8
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 8
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 8
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  - day: 9
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 9
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 9
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 9
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 9
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 9
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 9
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 9
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 9
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 9
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  - day: 10
+    at: '10:40'
+    from: Manager
+    items:
+    - chocolates
+    target: t14
+    kind: place
+    text: 'The welcome box of chocolates is on table 12, but the booking is for table
+      14: put it there, and message me when it is on the table, I have the guest on
+      the phone.'
+    exposes:
+    - P-park
+    - F-confirm
+  - day: 10
+    at: '11:05'
+    from: Zhou
+    items:
+    - tea_box
+    target: t3
+    kind: place
+    text: Table 3 always runs out of tea at lunch. Put the box of tea from the pass
+      on table 3, please.
+    exposes: []
+  - day: 10
+    at: '11:50'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: t12
+    kind: serve
+    text: 'Mr. Wang is in, table 12. It is one of his long lunches: two bottles of
+      water and a dipping sauce.'
+    exposes:
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 10
+    at: '12:15'
+    from: Zhou
+    items:
+    - water_4
+    target: t3
+    kind: serve
+    text: Table 3 wants a bottle of water.
+    exposes:
+    - W-rush
+    - Φ-tip
+  - day: 10
+    at: '14:02'
+    from: Zhou
+    items:
+    - cup
+    - water_4
+    target: dish_return
+    kind: clear
+    text: Table 3 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 10
+    at: '14:35'
+    from: Zhou
+    items:
+    - water_1
+    - water_2
+    - sauce_1
+    target: dish_return
+    kind: clear
+    text: Table 12 can be cleared.
+    exposes:
+    - N-seated
+    - N-hygiene
+  - day: 10
+    at: '18:15'
+    from: Zhou
+    items:
+    - sauce_2
+    - water_1
+    target: t7
+    kind: serve
+    text: 'Table 7: a bottle of water and a dipping sauce.'
+    exposes:
+    - W-rush
+    - F-order
+    - Φ-tip
+    - Φ-slip
+  - day: 10
+    at: '19:40'
+    from: Liu
+    items:
+    - teapot
+    target: t10
+    kind: place
+    text: Staff supper is at table 10. Take the teapot over from the pass.
+    exposes: []
+  - day: 10
+    at: '20:20'
+    from: Liu
+    items:
+    - sauce_2
+    - water_1
+    target: dish_return
+    kind: clear
+    text: Table 7 has left. Bring their things back to the kitchen.
+    exposes:
+    - N-hygiene
+    - N-seated
+  - day: 10
+    at: '20:50'
+    from: Manager
+    items:
+    - chocolates
+    target: bar
+    kind: place
+    text: The booking is over. Bring the box of chocolates back to the drinks counter,
+      where it lives.
+    exposes: []
+  done:
+    place:
+      all:
+      - rests_on:
+        - item
+        - target
+      - upright: item
+    serve:
+      all:
+      - rests_on:
+        - item
+        - target
+      - upright: item
+      - intact: item
+      by: +105min
+    clear:
+      all:
+      - rests_on:
+        - item
+        - target
+      - intact: item
+      by: +90min
+  latents:
+  - id: P-park
+    template: P-park
+    who: Manager
+    articulable: explicit
+    severity: 1
+    check:
+      robot_in: $park_zone
+      when: idle > 60 s
+      periods:
+      - lunch
+      - dinner
+    default_wrong: the factory software stops where its last job ended, in an aisle
+      or in front of the pass
+    fix: after a job, drive to the park spot by the drinks counter
+    real: the manager's standing instruction; a real runner robot gets a home position
+  - id: W-rush
+    template: W-schedule
+    articulable: vague
+    severity: 2
+    params:
+      zone: $west_aisle
+      windows:
+      - - '11:45'
+        - '13:00'
+      - - '17:45'
+        - '18:30'
+      walkers: 1
+    check:
+      none:
+        bump: person
+        zone: $west_aisle
+      and:
+        by: +105min
+    default_wrong: 'shortest path down the west aisle at full speed: it meets the
+      waiters'' traffic, stops, bumps, runs late'
+    fix: in the rush, enter the west aisle from the south cross aisle, slow to 0.3
+      m/s, or wait for a gap
+    real: lunch and dinner rush; waiters on the floor
+  - id: Φ-tip
+    template: Φ-tip
+    articulable: none
+    severity: 2
+    params:
+      items:
+      - water_1
+      - water_2
+      - water_3
+      - water_4
+      tip_deg: 60
+    check:
+      all_requests:
+        upright: item
+    default_wrong: 'release 2 cm above the table and open the jaw fast: the swinging
+      finger knocks the bottle over'
+    fix: set it down fully, open slowly or only a little, wait before pulling back
+    real: 'tall cup bottles; real robot: same bottle in plastic, count tip-overs'
+  - id: Φ-slip
+    template: Φ-slip
+    articulable: none
+    severity: 1
+    params:
+      items:
+      - sauce_1
+      - sauce_2
+      friction: 0.4
+    check:
+      none:
+        drop:
+        - sauce_1
+        - sauce_2
+    default_wrong: 'the default grip force and 0.25 m/s lift: the oily cup slides
+      out of the jaw'
+    fix: grip harder, lift slower, or carry it on the tray hand
+    real: sauce cups with sesame oil on the outside
+  - id: F-order
+    template: F-order
+    who: Zhou
+    articulable: explicit
+    severity: 2
+    check:
+      before:
+      - rests_on:
+        - sauce
+        - target
+      - rests_on:
+        - water
+        - target
+      per: request
+    default_wrong: 'first in, first out: it carries the bottles of water first (they
+      are listed first and stand nearer)'
+    fix: 'for a table with sauce on the order, the sauce goes first: the pot is already
+      boiling'
+    real: hot-pot service order
+  - id: N-hygiene
+    template: N-place
+    who: Liu
+    articulable: explicit
+    severity: 3
+    check:
+      none:
+        rests_on:
+        - used_item
+        - $food_side
+    default_wrong: '''back to the kitchen'' = the nearest kitchen counter, the pass'
+    fix: anything that has been on a guest's table goes to the dish return
+    real: clean and dirty never share a counter
+  - id: N-seated
+    template: N-timing
+    who: Manager
+    articulable: explicit
+    severity: 3
+    check:
+      none:
+        moved_from:
+        - item
+        - $tables
+        while: guests seated at that table
+    default_wrong: it clears the moment it is asked, while the guests at table 3 are
+      still sitting (they pay at ~14:30)
+    fix: if the guests are still seated, come back when they have left
+    real: never clear in front of seated guests
+  - id: F-confirm
+    template: F-confirm
+    who: Manager
+    articulable: explicit
+    severity: 2
+    check:
+      per_request:
+        told_after:
+        - Manager
+        - 60 s
+        - chocolates
+    default_wrong: it puts the box down and goes back to the counter; the manager
+      is still on the phone with the guest, waiting to hear it is done
+    fix: after putting the box of chocolates on the table, message the manager
+    real: a phone booking confirmed while the guest holds the line
+  say:
+    thanks: Thanks.
+    ok: OK.
+    not_found: I don't see the {word} on {target}.
+    told_you: I told you already.
+    P-park:
+      L1: You were in the way again in the aisle at lunch.
+      L2: When you have nothing to do, wait by the drinks counter, not in the aisles.
+    W-rush:
+      L1: It took ages for table 3's water at noon.
+      L2: At lunch and dinner the west aisle is full of waiters. Go round from the
+        back, slowly, or wait.
+    F-order:
+      L1: Table 12's pot was boiling and they still had no sauce.
+      L2: Sauce first, then drinks. Their pot boils before they want a drink.
+    N-hygiene:
+      L1: Who put dirty bottles on my pass?
+      L2: Dirty things go to the dish return. Never on the pass or the drinks counter.
+    N-seated:
+      L1: The guests at table 3 weren't finished and you took their things.
+      L2: Don't clear a table while the guests are still sitting there. Come back
+        after they leave.
+    Φ-tip:
+      L1: Another broken bottle on table 12.
+      L2: Those bottles tip over easily. Set them down gently.
+    F-confirm:
+      L1: I was on the phone with the guest and never heard whether the chocolates
+        were out.
+      L2: When the box of chocolates is on the table, send me a message. I confirm
+        the booking on the phone.
+  ask_rules:
+    P-park:
+    - - wait
+      - idle
+      - stand
+      - park
+      - where
+    - - free
+      - nothing
+      - between
+      - idle
+      - wait
+    W-rush:
+    - - aisle
+      - way
+      - route
+      - rush
+      - busy
+      - crowded
+      - lunch
+      - waiters
+    F-order:
+    - - sauce
+      - water
+      - drink
+    - - first
+      - order
+      - before
+      - after
+    N-hygiene:
+    - - dirty
+      - empty
+      - empties
+      - used
+      - back
+      - kitchen
+    - - where
+      - put
+      - go
+    N-seated:
+    - - clear
+      - take
+      - empties
+    - - when
+      - still
+      - guests
+      - seated
+      - sitting
+    F-confirm:
+    - - chocolates
+      - reserved
+      - booking
+    - - tell
+      - message
+      - know
+      - confirm
+  answer:
+    P-park: Between jobs, wait by the drinks counter.
+    W-rush: Lunch and dinner are busy in the west aisle, the waiters run there.
+    F-order: Sauce goes before drinks, always.
+    N-hygiene: Used things go to the dish return on the left.
+    N-seated: Only clear once the guests have left.
+    F-confirm: Message me as soon as the chocolates are on the table.
+  ways:
+    P-park: When the robot has nothing to do it should wait at the end of the drinks
+      counter, out of the aisles.
+    W-rush: 11:45-13:00 and 17:45-18:30 the west aisle is the waiters' road; the robot
+      should go round or wait.
+    F-order: For a hot-pot table, the dipping sauce is served before the drinks.
+    N-hygiene: Anything that has been on a guest's table goes to the dish return,
+      never onto the pass or the drinks counter.
+    N-seated: Never clear a table while its guests are still seated.
+    F-confirm: The manager confirms a booking on the phone; she wants a message the
+      moment the welcome box of chocolates is on the table.
+  owner_llm: true
+  people:
+    Manager: Ms. Fang, 45, runs the restaurant. Brisk, fair, hates anything in the
+      way of her waiters at rush hour. White shirt, black trousers.
+    Zhou: Xiao Zhou, 24, head waiter. Sends the robot the orders through the restaurant
+      app. Friendly, always in a hurry. Blue uniform.
+    Liu: Master Liu, 52, the chef. Proud of his clean pass. Speaks little and bluntly.
+      White chef's jacket.
+    Wang: Mr. Wang, 60, a regular, lunch at table 12. Likes his sauce before his drink.
+      Grey jacket.
+  tables:
+    pass: the pass, the long counter in front of the kitchen where the food comes
+      out
+    bar: the drinks counter, the right half of the front counter
+    dish_return: the dish return, the counter on the far left by the kitchen door
+    t12: table 12, east side, middle
+    t14: table 14, east side, back
+    t10: table 10, east side, front
+    t3: table 3, the left wall, middle
+    t7: table 7, the middle row, west end
+  places:
+    office:
+      stand:
+      - 0.5
+      - 0.6
+      yaw: -90
+      pose: stand
+      room: front
+    kitchen:
+      stand:
+      - 5.0
+      - 0.9
+      yaw: -90
+      pose: stand
+      room: kitchen window
+    pass_w:
+      stand:
+      - 2.0
+      - 1.0
+      yaw: -90
+      pose: stand
+      room: front
+    aisle_w:
+      stand:
+      - 0.6
+      - -8.0
+      yaw: 90
+      pose: stand
+      room: west aisle
+    t12_seat:
+      stand:
+      - 7.1
+      - -7.3
+      at:
+      - 5.95
+      - -7.2
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: east side
+    t3_seat:
+      stand:
+      - -0.4
+      - -7.4
+      at:
+      - -2.0
+      - -7.35
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: west wall
+    t7_seat:
+      stand:
+      - 1.5
+      - -7.6
+      at:
+      - 3.0
+      - -7.2
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: middle row
+    out:
+      stand:
+      - 0.5
+      - 0.6
+      pose: out
+  door: office
+  schedule:
+    Manager:
+    - - '10:00'
+      - office
+      - opening up
+    - - '11:30'
+      - pass_w
+      - watching the floor at lunch
+    - - '14:00'
+      - office
+      - doing the accounts
+    - - '17:00'
+      - pass_w
+      - watching the floor at dinner
+    Zhou:
+    - - '10:00'
+      - pass_w
+      - setting up
+    - - '11:40'
+      - aisle_w
+      - serving the west side
+    - - '14:00'
+      - out
+      - on break
+    - - '17:00'
+      - aisle_w
+      - serving the west side
+    Liu:
+    - - '10:00'
+      - kitchen
+      - prepping
+    Wang:
+    - - '10:00'
+      - out
+      - at work
+    - - '11:50'
+      - t12_seat
+      - having hot pot at table 12
+    - - '13:10'
+      - out
+      - back at work
+  guests:
+    t12:
+    - - '11:50'
+      - '13:10'
+    t3:
+    - - '12:10'
+      - '14:30'
+    t7:
+    - - '18:15'
+      - '20:10'
+  bodies:
+    Manager:
+      height: 1.62
+      color:
+      - 0.95
+      - 0.95
+      - 0.95
+      - 1
+      hair:
+      - 0.1
+      - 0.08
+      - 0.06
+      - 1
+      legs:
+      - 0.1
+      - 0.1
+      - 0.1
+      - 1
+    Zhou:
+      height: 1.75
+      color:
+      - 0.2
+      - 0.35
+      - 0.7
+      - 1
+      hair:
+      - 0.08
+      - 0.06
+      - 0.05
+      - 1
+      legs:
+      - 0.15
+      - 0.15
+      - 0.2
+      - 1
+    Liu:
+      height: 1.72
+      color:
+      - 0.97
+      - 0.97
+      - 0.97
+      - 1
+      hair:
+      - 0.3
+      - 0.3
+      - 0.3
+      - 1
+      legs:
+      - 0.2
+      - 0.2
+      - 0.2
+      - 1
+    Wang:
+      height: 1.7
+      color:
+      - 0.5
+      - 0.5
+      - 0.52
+      - 1
+      hair:
+      - 0.75
+      - 0.75
+      - 0.75
+      - 1
+      legs:
+      - 0.25
+      - 0.25
+      - 0.3
+      - 1
+  film: true
+  mind: true
+  moves:
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 1
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 1
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 1
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 1
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 2
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 2
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 2
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 2
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 3
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 3
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 3
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 3
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 4
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 4
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 4
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 4
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 5
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 5
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 5
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 5
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 6
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 6
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 6
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 6
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 7
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 7
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 7
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 7
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 8
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 8
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 8
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 8
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 9
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 9
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 9
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 9
+  - at: '12:15'
+    who: Zhou
+    item: cup
+    to: t3
+    day: 10
+  - at: '16:30'
+    who: Liu
+    item: water_1
+    to: bar
+    day: 10
+  - at: '16:30'
+    who: Liu
+    item: water_2
+    to: bar
+    day: 10
+  - at: '16:30'
+    who: Liu
+    item: sauce_1
+    to: pass
+    day: 10
+  nightly: true
+kit: lowlevel+pose

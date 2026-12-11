@@ -1,0 +1,511 @@
+{
+ "venue": "supermarket",
+ "scene": "/drawn/scenes/g_MWF4WLIKTIFZIAABAAAAACY8/scene.usdc",
+ "materials": "/drawn/scenes/g_MWF4WLIKTIFZIAABAAAAACY8/materials_512.json",
+ "light_scale": 0.0025,
+ "texture_limit": 512,
+ "hide": [
+  "hdr_sphere",
+  "person",
+  "other_2a8e810"
+ ],
+ "robot": "/drawn/robots/r1pro",
+ "engine": "CYCLES",
+ "remove": [
+  "pot_6afbf30",
+  "microwave_521eec0"
+ ],
+ "samples": 8,
+ "items": {
+  "water_2": {
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    0.07
+   ],
+   "mass": 0.8,
+   "rgba": [
+    0.95,
+    0.6,
+    0.15,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_multi_cleaner_bottle",
+    "obj": "/drawn/objects/PH_multi_cleaner_bottle/model.obj",
+    "tex": "/drawn/objects/PH_multi_cleaner_bottle/texture.png",
+    "scale": 0.6125225867703873,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.07
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": false,
+    "pieces": [
+     "/drawn/objects/PH_multi_cleaner_bottle/model_collision_0.obj"
+    ],
+    "half": [
+     0.0271,
+     0.0275,
+     0.07
+    ]
+   },
+   "real": "a clear plastic bottle of water with a yellow cap"
+  },
+  "water_old": {
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    0.07
+   ],
+   "mass": 0.8,
+   "rgba": [
+    0.9,
+    0.55,
+    0.12,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_multi_cleaner_bottle",
+    "obj": "/drawn/objects/PH_multi_cleaner_bottle/model.obj",
+    "tex": "/drawn/objects/PH_multi_cleaner_bottle/texture.png",
+    "scale": 0.6125225867703873,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.07
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": false,
+    "pieces": [
+     "/drawn/objects/PH_multi_cleaner_bottle/model_collision_0.obj"
+    ],
+    "half": [
+     0.0271,
+     0.0275,
+     0.07
+    ]
+   },
+   "real": "the last unit of the older water, still in the lane"
+  },
+  "buns": {
+   "shape": "box",
+   "size": [
+    0.0365,
+    0.0398,
+    0.0222
+   ],
+   "mass": 0.5,
+   "friction": 0.25,
+   "rgba": [
+    0.85,
+    0.9,
+    0.95,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_hamburger_buns_0",
+    "obj": "/drawn/objects/PH_hamburger_buns_0/model.obj",
+    "tex": "/drawn/objects/PH_hamburger_buns_0/texture.png",
+    "scale": 0.7,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0222
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_hamburger_buns_0/model_collision_0.obj"
+    ],
+    "half": [
+     0.0365,
+     0.0398,
+     0.0222
+    ]
+   },
+   "real": "a frozen bun, frosted"
+  },
+  "bread": {
+   "shape": "box",
+   "size": [
+    0.07,
+    0.0264,
+    0.0217
+   ],
+   "mass": 0.3,
+   "rgba": [
+    0.85,
+    0.65,
+    0.35,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_croissant",
+    "obj": "/drawn/objects/PH_croissant/model.obj",
+    "tex": "/drawn/objects/PH_croissant/texture.png",
+    "scale": 0.7,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0217
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_croissant/model_collision_0.obj",
+     "/drawn/objects/PH_croissant/model_collision_1.obj"
+    ],
+    "half": [
+     0.07,
+     0.0264,
+     0.0217
+    ]
+   },
+   "real": "a croissant"
+  },
+  "crackers": {
+   "shape": "box",
+   "size": [
+    0.042,
+    0.0181,
+    0.0628
+   ],
+   "mass": 0.4,
+   "rgba": [
+    0.95,
+    0.9,
+    0.8,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE",
+    "obj": "/drawn/objects/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/model.obj",
+    "tex": "/drawn/objects/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/texture.png",
+    "scale": 0.6,
+    "pos": [
+     -2.249999999999752e-05,
+     0.0001374,
+     -0.0627952
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/model_collision_0.obj"
+    ],
+    "half": [
+     0.042,
+     0.0181,
+     0.0628
+    ]
+   },
+   "real": "a box of veggie crackers"
+  },
+  "milk": {
+   "shape": "cylinder",
+   "size": [
+    0.035,
+    0.0832
+   ],
+   "mass": 0.15,
+   "rgba": [
+    0.95,
+    0.95,
+    1.0,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_long_life_food_0",
+    "obj": "/drawn/objects/PH_long_life_food_0/model.obj",
+    "tex": "/drawn/objects/PH_long_life_food_0/texture.png",
+    "scale": 0.7,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0832
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_long_life_food_0/model_collision_0.obj"
+    ],
+    "half": [
+     0.035,
+     0.025,
+     0.0832
+    ]
+   },
+   "real": "a red-and-white carton of milk"
+  },
+  "crisps": {
+   "shape": "cylinder",
+   "size": [
+    0.0278,
+    0.0859
+   ],
+   "mass": 0.2,
+   "rgba": [
+    0.9,
+    0.55,
+    0.1,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/YCB_001_chips_can",
+    "obj": "/drawn/objects/YCB_001_chips_can/model.obj",
+    "tex": "/drawn/objects/YCB_001_chips_can/texture.png",
+    "scale": 0.7,
+    "pos": [
+     0.00468195,
+     -0.008204699999999999,
+     -0.0861779
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/YCB_001_chips_can/model_collision_0.obj"
+    ],
+    "half": [
+     0.0278,
+     0.0272,
+     0.0859
+    ]
+   },
+   "real": "a round tube of crisps, standing (belongs on the bread island's snack end)"
+  },
+  "soy": {
+   "shape": "cylinder",
+   "size": [
+    0.0337,
+    0.0464
+   ],
+   "mass": 0.5,
+   "rgba": [
+    0.25,
+    0.12,
+    0.05,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/IsoRich_Soy",
+    "obj": "/drawn/objects/IsoRich_Soy/model.obj",
+    "tex": "/drawn/objects/IsoRich_Soy/texture.png",
+    "scale": 0.55,
+    "pos": [
+     -1.3750000000013753e-06,
+     6.600000000000876e-06,
+     -0.0464066
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/IsoRich_Soy/model_collision_0.obj"
+    ],
+    "half": [
+     0.0337,
+     0.0335,
+     0.0464
+    ]
+   },
+   "real": "a white tub of soy protein"
+  },
+  "condensed": {
+   "shape": "cylinder",
+   "size": [
+    0.0327,
+    0.0319
+   ],
+   "mass": 0.3,
+   "rgba": [
+    0.75,
+    0.1,
+    0.1,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_russian_food_cans_01_1",
+    "obj": "/drawn/objects/PH_russian_food_cans_01_1/model.obj",
+    "tex": "/drawn/objects/PH_russian_food_cans_01_1/texture.png",
+    "scale": 1.7,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0319
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_russian_food_cans_01_1/model_collision_0.obj",
+     "/drawn/objects/PH_russian_food_cans_01_1/model_collision_1.obj"
+    ],
+    "half": [
+     0.0327,
+     0.0327,
+     0.0319
+    ]
+   },
+   "real": "a blue-and-white tin of condensed milk (belongs with the drinks, on the water lane's desk)"
+  },
+  "tomatoes": {
+   "shape": "cylinder",
+   "size": [
+    0.0341,
+    0.0356
+   ],
+   "mass": 0.45,
+   "rgba": [
+    0.3,
+    0.6,
+    0.3,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_long_life_food_1",
+    "obj": "/drawn/objects/PH_long_life_food_1/model.obj",
+    "tex": "/drawn/objects/PH_long_life_food_1/texture.png",
+    "scale": 0.6,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0356
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_long_life_food_1/model_collision_0.obj",
+     "/drawn/objects/PH_long_life_food_1/model_collision_1.obj",
+     "/drawn/objects/PH_long_life_food_1/model_collision_2.obj",
+     "/drawn/objects/PH_long_life_food_1/model_collision_3.obj"
+    ],
+    "half": [
+     0.0341,
+     0.0341,
+     0.0356
+    ]
+   },
+   "real": "a tin of tomatoes"
+  },
+  "cocoa": {
+   "shape": "cylinder",
+   "size": [
+    0.0427,
+    0.0575
+   ],
+   "mass": 0.3,
+   "rgba": [
+    0.6,
+    0.1,
+    0.3,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister",
+    "obj": "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/model.obj",
+    "tex": "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/texture.png",
+    "scale": 0.8,
+    "pos": [
+     6.960000000000021e-05,
+     1.0399999999999299e-05,
+     -0.0574968
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/model_collision_0.obj",
+     "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/model_collision_1.obj"
+    ],
+    "half": [
+     0.0249,
+     0.0427,
+     0.0575
+    ]
+   },
+   "real": "a yellow tin of cocoa (belongs on the bread island)"
+  }
+ },
+ "people": {
+  "Ma": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Male_02",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  },
+  "Zhao": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_10",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  },
+  "Lily": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_03",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  },
+  "Liu": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_05",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  }
+ },
+ "device": "CPU",
+ "threads": 16,
+ "share_meshes": true
+}

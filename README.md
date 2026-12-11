@@ -21,7 +21,7 @@ The release has six scenes. An exam is ten days in one scene, with ten requests 
 [evals/README.md](evals/README.md) takes a machine from nothing to a score, step by step. In short:
 
 ```bash
-bash setup.sh                 # once: pulls the three images, downloads the 17 exam packages into envs/robot-daily-exam/
+bash setup.sh                 # once: pulls the three images; the 17 exam packages are in envs/robot-daily-exam/
 harbor run -p envs/robot-daily-exam/rdev3-home-10d-motors -a claude-code -m <model> -o runs --job-name <name> -y
 python evals/leaderboard.py   # when the runs are done: one row per run, one cell per day
 ```
@@ -77,8 +77,8 @@ Every day of every exam leaves a short replay video of the robot at work, drawn 
 | Path | What it holds |
 |---|---|
 | [evals/](evals/) | How to run the exams, step by step, and `leaderboard.py`, the table of all runs |
-| [setup.sh](setup.sh) | Pulls the prebuilt images and downloads the exam packages |
-| [envs/](envs/) | The exams as Harbor tasks. [envs/examples/](envs/examples/) holds a one-request exam; the full set is downloaded to `envs/robot-daily-exam/` by `setup.sh` and is not in git |
+| [setup.sh](setup.sh) | Pulls the prebuilt images and checks the exam packages against them |
+| [envs/](envs/) | The exams as Harbor tasks: the 17 packages of the release are in [envs/robot-daily-exam/](envs/robot-daily-exam/) |
 | [runs/](runs/) | Where every run writes its results (not in git) |
 | [ASSETS.md](ASSETS.md) | Every third-party asset in the simulator images: source, license, changes |
 
@@ -100,7 +100,7 @@ This repository's own files (the documentation, the scripts, the exam definition
 
 ## Contributing
 
-We are collecting subtasks, scenes and robots for the next edition, and results for the leaderboard. Contributions and problem reports come in as issues or by email; [CONTRIBUTING.md](CONTRIBUTING.md) says which form to use, what to put in, and how a contribution proceeds. Accepted contributions are acknowledged in the next edition, and substantial ones come with an invitation to join its paper. Contact: dengjiaji@gmail.com.
+The next release, 2.0, is put together in the open on the branch [`2.0.0-dev`](https://github.com/tapeo-ai/robot-daily-exam/tree/2.0.0-dev). An idea, new subtasks, a new scene or a new robot comes in as a pull request that adds one folder under `envs/contrib/`; [CONTRIBUTING.md](CONTRIBUTING.md) says how. Contributions that go into 2.0 are acknowledged there, and substantial ones come with an invitation to join its paper. Problems are reported as issues. Contact: dengjiaji@gmail.com.
 
 ## Citation
 

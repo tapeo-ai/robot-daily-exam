@@ -1,0 +1,69 @@
+services:
+  main:                   # the examinee: its harness calls the model's API itself, as Harbor runs it (no gateway)
+    environment:
+      RDE_DIRECT: "1"       # (the agent image's claude / codex: use the endpoint Harbor was given)
+      RDE_CODEX_NATIVE: ${RDE_CODEX_NATIVE:-}   # 1: Codex exactly as Harbor configures it (check/bin/codex)
+    depends_on:
+      world:
+        condition: service_healthy
+  world:
+    image: ${RDE_WORLD_IMAGE:-ghcr.io/haochen2115/rde:1204-world}
+    networks: [default, sim]
+    depends_on:
+      render:
+        condition: service_healthy
+    environment:
+      VERIFIER_KEY: "20d7c824c294c470883e2c8f2cbdf69a"
+      # the NPC model (interface B): its URL and key go into this container only
+      NPC_BACKEND: ${RDE_NPC_BACKEND:-openai}
+      NPC_BASE_URL: ${RDE_NPC_BASE_URL:-}
+      NPC_API_KEY: ${RDE_NPC_API_KEY:-}
+      NPC_MODEL: ${RDE_NPC_MODEL:-deepseek-v4.1-flash}
+      NPC_EXTRA_BODY: ${RDE_NPC_EXTRA_BODY:-}
+      NPC_ENDPOINT: ${RDE_NPC_ENDPOINT:-}
+      VENUE_RENDER_DIR: /venue_assets
+      VENUE_CACHE_DIR: /venue_cache   # compiled once per machine (the supermarket takes 10 min and more)
+      VENUE_VISUAL: "1"   # the scene as drawn (mjvis) for the film, when exported
+      VENUE_RGB_URL: http://render:8790   # the drawn venue (render_server.py): the robot's colour cameras
+      CLAUDE_CODE_OAUTH_TOKEN: ${RDE_NPC_OAUTH_TOKEN:-}
+      RDE_REPLAY: ${RDE_REPLAY:-1}   # the day's replay video (rde/autoreplay.py); 0: none
+      RDE_REPLAY_DAY_S: ${RDE_REPLAY_DAY_S:-90}   # at most this long at the end of a day
+      RDE_REPLAY_FPS: ${RDE_REPLAY_FPS:-2}   # replay states per robot second
+    volumes:
+      - ./world/world.yaml:/app/world.yaml:ro
+      - ./world/check_model.py:/check_model.py:ro
+      - ${RDE_VENUE_CACHE:-rde-scene-cache}:/venue_cache
+    # first one small call to the NPC model (chat completions): a wrong address, key or name stops the exam here
+    command:
+      - sh
+      - -c
+      - |
+        if [ "$$NPC_BACKEND" = openai ]; then
+          python /check_model.py "$$NPC_BASE_URL" "$$NPC_MODEL" NPC_API_KEY || exit 1
+        fi
+        exec python -m rde.worldd --world /app/world.yaml --logs /world_logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request as u; assert json.load(u.urlopen('http://127.0.0.1:8801/health'))['ok']"]
+      interval: 5s
+      timeout: 5s
+      retries: 720
+      start_period: 30s
+  render:                 # the robot's colour cameras, drawn (env_server/home/render/render_server.py; CPU)
+    image: ${RDE_RENDER_IMAGE:-ghcr.io/haochen2115/rde:1204-render}
+    cpu_shares: 512         # (half the others' weight: its camera images and replay frames never crowd out the world)
+    restart: on-failure     # killed (memory): back up, and the world waits for it (env_server/venue/cams.py)
+    networks: [sim]         # reachable from the world only, never from the examinee's container
+    volumes:                # (the assets are in the image, at /drawn)
+      - ./render/stage.json:/stage/stage.json:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://127.0.0.1:8790/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 120
+      start_period: 60s
+volumes:
+  rde-scene-cache:
+    external: true
+networks:
+  sim:
+    internal: true

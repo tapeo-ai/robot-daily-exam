@@ -4,12 +4,13 @@
 #
 #   bash setup.sh [<rde-images-1204.tar>]
 #
-# It makes two things ready and leaves alone what is already there, so it is safe to run again.
+# It makes the images ready, checks the packages, and leaves alone what is already there, so it is safe to run again.
 #   The three prebuilt images: pulled from ghcr.io. When the file rde-images-1204.tar is in this folder (or is named
 #     on the command line), they are loaded from it instead, with no network. They are the same bytes on every
 #     machine: rde:1204-world (the venue, the people, the judge, every asset), rde:1204-render (Blender: the robot's
 #     colour cameras and the day's replay video), rde:1204-agent (the examinee's container with Claude Code and Codex).
-#   The 17 exam packages: downloaded from Harbor Hub into envs/robot-daily-exam/.
+#   The 17 exam packages: they come with the repository, in envs/robot-daily-exam/. They are checked against the
+#     images; when they are missing or belong to another release, they are fetched again from Harbor Hub.
 set -euo pipefail
 cd "$(dirname "$0")"
 export PATH=$PATH:$HOME/.local/bin
@@ -47,9 +48,9 @@ pk_ok() {
   for d in $PK/rdev3-*; do grep -qs "$REPO:$REL-world" "$d/environment/docker-compose.yaml" || return 1; done
 }
 if pk_ok; then
-  say "the exam packages are already in $PK/"
+  say "the exam packages in $PK/ go with these images"
 else
-  say "downloading the exam packages ($DATASET) into $PK/"
+  say "the exam packages in $PK/ are missing or belong to another release: fetching $DATASET from Harbor Hub"
   harbor download "$DATASET" -o envs --overwrite > /dev/null
   pk_ok || { echo "the download did not leave the 17 packages of $DATASET in $PK/" >&2; exit 1; }
 fi

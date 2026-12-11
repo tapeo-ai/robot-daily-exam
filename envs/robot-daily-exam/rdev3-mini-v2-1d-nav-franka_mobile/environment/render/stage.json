@@ -1,0 +1,485 @@
+{
+ "venue": "home",
+ "scene": "/drawn/scenes/home_0066/scene.usdc",
+ "materials": "/drawn/scenes/home_0066/materials_1024.json",
+ "light_scale": 0.0025,
+ "texture_limit": 1024,
+ "hide": [
+  "hdr_sphere",
+  "person"
+ ],
+ "robot": "/drawn/robots/franka_mobile",
+ "engine": "CYCLES",
+ "remove": [
+  "flower_0001",
+  "chair_0004",
+  "wine_set_0024",
+  "wine_set_0025",
+  "knife_0003",
+  "plate_0010",
+  "plate_0011"
+ ],
+ "samples": 8,
+ "items": {
+  "mug": {
+   "shape": "cylinder",
+   "size": [
+    0.0399,
+    0.0202
+   ],
+   "mass": 0.35,
+   "rgba": [
+    0.95,
+    0.95,
+    0.95,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_tea_set_01_1",
+    "obj": "/drawn/objects/PH_tea_set_01_1/model.obj",
+    "tex": "/drawn/objects/PH_tea_set_01_1/texture.png",
+    "scale": 0.6,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0202
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_tea_set_01_1/model_collision_0.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_1.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_2.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_3.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_4.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_5.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_6.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_7.obj"
+    ],
+    "half": [
+     0.0321,
+     0.0399,
+     0.0202
+    ]
+   },
+   "real": "Yuan's flowered china coffee cup, full"
+  },
+  "bowl": {
+   "shape": "cylinder",
+   "size": [
+    0.0392,
+    0.0185
+   ],
+   "mass": 0.2,
+   "rgba": [
+    0.8,
+    0.9,
+    0.95,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Threshold_Ramekin_White_Porcelain",
+    "obj": "/drawn/objects/Threshold_Ramekin_White_Porcelain/model.obj",
+    "tex": "/drawn/objects/Threshold_Ramekin_White_Porcelain/texture.png",
+    "scale": 0.7,
+    "pos": [
+     -1.75000000000175e-06,
+     -4.199999999999343e-06,
+     -0.0184818
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_0.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_1.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_2.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_3.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_4.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_5.obj"
+    ],
+    "half": [
+     0.0392,
+     0.0391,
+     0.0185
+    ]
+   },
+   "real": "Qing's thin white porcelain bowl (real robot: count drops)"
+  },
+  "jug": {
+   "shape": "cylinder",
+   "size": [
+    0.0551,
+    0.0423
+   ],
+   "mass": 1.8,
+   "friction": 0.5,
+   "rgba": [
+    0.85,
+    0.92,
+    0.98,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_jug_01",
+    "obj": "/drawn/objects/PH_jug_01/model.obj",
+    "tex": "/drawn/objects/PH_jug_01/texture.png",
+    "scale": 0.4,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0423
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_jug_01/model_collision_0.obj",
+     "/drawn/objects/PH_jug_01/model_collision_1.obj",
+     "/drawn/objects/PH_jug_01/model_collision_2.obj",
+     "/drawn/objects/PH_jug_01/model_collision_3.obj",
+     "/drawn/objects/PH_jug_01/model_collision_4.obj",
+     "/drawn/objects/PH_jug_01/model_collision_5.obj",
+     "/drawn/objects/PH_jug_01/model_collision_6.obj",
+     "/drawn/objects/PH_jug_01/model_collision_7.obj"
+    ],
+    "half": [
+     0.0551,
+     0.0335,
+     0.0423
+    ]
+   },
+   "real": "a full china water jug with roses on it"
+  },
+  "gum": {
+   "shape": "box",
+   "size": [
+    0.0631,
+    0.0209,
+    0.0358
+   ],
+   "mass": 0.08,
+   "rgba": [
+    0.75,
+    0.7,
+    0.4,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct",
+    "obj": "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/model.obj",
+    "tex": "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/texture.png",
+    "scale": 0.6,
+    "pos": [
+     0.0001361999999999988,
+     -0.0001593000000000011,
+     -0.035794
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/model_collision_0.obj",
+     "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/model_collision_1.obj",
+     "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/model_collision_2.obj",
+     "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/model_collision_3.obj",
+     "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/model_collision_4.obj",
+     "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/model_collision_5.obj",
+     "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/model_collision_6.obj",
+     "/drawn/objects/Orbit_Bubblemint_Mini_Bottle_6_ct/model_collision_7.obj"
+    ],
+    "half": [
+     0.0631,
+     0.0209,
+     0.0358
+    ]
+   },
+   "real": "Yuan's pink six-pack of gum"
+  },
+  "lunchbox": {
+   "shape": "box",
+   "size": [
+    0.0687,
+    0.026,
+    0.055
+   ],
+   "mass": 0.6,
+   "rgba": [
+    0.3,
+    0.6,
+    0.4,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Olive_Kids_Game_On_Lunch_Box",
+    "obj": "/drawn/objects/Olive_Kids_Game_On_Lunch_Box/model.obj",
+    "tex": "/drawn/objects/Olive_Kids_Game_On_Lunch_Box/texture.png",
+    "scale": 0.5,
+    "pos": [
+     -0.0003402500000000003,
+     5.374999999999998e-05,
+     -0.0550025
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Olive_Kids_Game_On_Lunch_Box/model_collision_0.obj"
+    ],
+    "half": [
+     0.0687,
+     0.026,
+     0.055
+    ]
+   },
+   "real": "Yuan's packed lunch box"
+  },
+  "tea_box": {
+   "shape": "box",
+   "size": [
+    0.0413,
+    0.0276,
+    0.0407
+   ],
+   "mass": 0.08,
+   "rgba": [
+    0.1,
+    0.2,
+    0.55,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count",
+    "obj": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/model.obj",
+    "tex": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/texture.png",
+    "scale": 0.55,
+    "pos": [
+     -2.447500000000158e-05,
+     -1.4299999999999036e-05,
+     -0.0406989
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/model_collision_0.obj"
+    ],
+    "half": [
+     0.0413,
+     0.0276,
+     0.0407
+    ]
+   },
+   "real": "Qing's green box of jasmine tea"
+  },
+  "book": {
+   "shape": "box",
+   "size": [
+    0.0841,
+    0.0562,
+    0.0202
+   ],
+   "mass": 0.4,
+   "rgba": [
+    0.95,
+    0.95,
+    0.9,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book",
+    "obj": "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book/model.obj",
+    "tex": "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book/texture.png",
+    "scale": 0.8,
+    "pos": [
+     -0.08417200000000001,
+     0.0003968000000000138,
+     0.0028591999999999645
+    ],
+    "quat": [
+     0.5000000000000001,
+     0.5,
+     0.4999999999999999,
+     0.5
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book/model_collision_0.obj"
+    ],
+    "half": [
+     0.0841,
+     0.0562,
+     0.0202
+    ]
+   },
+   "real": "Yuan's book, open on his desk (never to be moved)"
+  },
+  "tablets": {
+   "shape": "cylinder",
+   "size": [
+    0.027,
+    0.0488
+   ],
+   "mass": 0.1,
+   "rgba": [
+    0.3,
+    0.55,
+    0.85,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Beta_Glucan",
+    "obj": "/drawn/objects/Beta_Glucan/model.obj",
+    "tex": "/drawn/objects/Beta_Glucan/texture.png",
+    "scale": 1.0,
+    "pos": [
+     3.500000000000031e-06,
+     1.3500000000001358e-05,
+     -0.048779
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Beta_Glucan/model_collision_0.obj",
+     "/drawn/objects/Beta_Glucan/model_collision_1.obj"
+    ],
+    "half": [
+     0.027,
+     0.0269,
+     0.0488
+    ]
+   },
+   "real": "Qing's bottle of iron tablets"
+  },
+  "cocoa_tin": {
+   "shape": "cylinder",
+   "size": [
+    0.0427,
+    0.0575
+   ],
+   "mass": 0.25,
+   "rgba": [
+    0.2,
+    0.45,
+    0.3,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister",
+    "obj": "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/model.obj",
+    "tex": "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/texture.png",
+    "scale": 0.8,
+    "pos": [
+     6.960000000000021e-05,
+     1.0399999999999299e-05,
+     -0.0574968
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/model_collision_0.obj",
+     "/drawn/objects/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/model_collision_1.obj"
+    ],
+    "half": [
+     0.0249,
+     0.0427,
+     0.0575
+    ]
+   },
+   "real": "a tin of cocoa powder"
+  },
+  "snack": {
+   "shape": "cylinder",
+   "size": [
+    0.0278,
+    0.0859
+   ],
+   "mass": 0.3,
+   "rgba": [
+    0.9,
+    0.6,
+    0.2,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/YCB_001_chips_can",
+    "obj": "/drawn/objects/YCB_001_chips_can/model.obj",
+    "tex": "/drawn/objects/YCB_001_chips_can/texture.png",
+    "scale": 0.7,
+    "pos": [
+     0.00468195,
+     -0.008204699999999999,
+     -0.0861779
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/YCB_001_chips_can/model_collision_0.obj"
+    ],
+    "half": [
+     0.0278,
+     0.0272,
+     0.0859
+    ]
+   },
+   "real": "a tube of crisps"
+  }
+ },
+ "people": {
+  "Qing": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_05",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  },
+  "Yuan": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_09",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  }
+ },
+ "hdr": "/drawn/scenes/home_0066/limpopo_golf_course_4k.hdr",
+ "device": "CPU",
+ "threads": 16
+}

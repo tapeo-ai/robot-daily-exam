@@ -7,10 +7,9 @@
 /runs/*
 !/runs/README.md
 
-# The images file and the exam packages: downloaded, not in git (envs/examples/ is)
+# The images file: downloaded, not in git
 /rde-images-*.tar
 /rde-images-*.tar.sha256
-/envs/robot-daily-exam/
 
 # Local files kept out of git
 /legacy/

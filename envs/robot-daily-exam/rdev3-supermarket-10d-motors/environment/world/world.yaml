@@ -1,0 +1,2177 @@
+venue: supermarket
+scene: g_MWF4WLIKTIFZIAABAAAAACY8
+robot: r1pro
+n_days: 10
+chore_s: 420
+budget:
+  wall_s: 10800
+mode: job
+job:
+  control_error:
+    nav_xy_m: 0.02
+    nav_yaw_deg: 1.0
+    eef_m: 0.008
+  seed: 851
+  days:
+  - Mon
+  periods:
+  - - before opening
+    - 07:00
+    - 09:00
+  - - morning
+    - 09:00
+    - '12:00'
+  - - afternoon
+    - '12:00'
+    - '17:00'
+  period_s: 1200
+  place_gap: 0.06
+  floor_patch:
+  - - -8.6
+    - -7.3
+    - 15.3
+    - 6.7
+  floor_z: 0.01
+  dock:
+  - 5.0
+  - 1.8
+  - 0
+  remove:
+  - pot_6afbf30
+  - microwave_521eec0
+  clear:
+  - box:
+    - - 8.95
+      - 2.6
+    - - 9.45
+      - 3.35
+    z:
+    - 0.8
+    - 1.15
+  - box:
+    - - -1.3
+      - -4.55
+    - - -0.4
+      - -3.7
+    z:
+    - 0.7
+    - 1.3
+  zones:
+    checkout_aisle:
+      box:
+      - - 0.8
+        - 1.6
+      - - 5.2
+        - 2.6
+    water_lane:
+      box:
+      - - 5.74
+        - 4.55
+      - - 6.0
+        - 5.15
+  surfaces:
+    bev:
+      obj: cabinet_6e701a0
+      at:
+      - 5.82
+      - 4.72
+      z: 0.93
+      region:
+      - - 5.47
+        - 4.4
+      - - 6.05
+        - 5.2
+      stand:
+      - 5.2
+      - 4.72
+      - 0
+      name: the water lane, on the long service desk
+    staging:
+      obj: cabinet_6e701a0
+      at:
+      - 5.7
+      - 3.5
+      z: 0.93
+      region:
+      - - 5.47
+        - 3.12
+      - - 6.05
+        - 4.3
+      stand:
+      - 5.15
+      - 3.65
+      - 0
+      name: the near end of the service desk, where the clerk leaves new stock
+    service:
+      obj: cabinet_6e701a0
+      at:
+      - 5.7
+      - 6.2
+      z: 0.93
+      region:
+      - - 5.47
+        - 5.9
+      - - 6.05
+        - 6.82
+      stand:
+      - 5.15
+      - 6.4
+      - 0
+      name: the damaged-goods crate at the far end of the service desk
+    till2:
+      obj: counter_191e860
+      at:
+      - 4.31
+      - 3.55
+      z: 0.91
+      stand:
+      - 4.76
+      - 3.12
+      - 150
+      name: checkout 2 (its packing end)
+    freezer:
+      obj: other_4b4aaf0
+      at:
+      - 10.1
+      - 1.2
+      z: 0.6
+      stand:
+      - 10.1
+      - 2.0
+      - -90
+      name: the chest freezer, frozen side
+    chilled:
+      obj: other_4b4aaf1
+      at:
+      - 11.98
+      - 1.2
+      z: 0.6
+      stand:
+      - 11.79
+      - 1.94
+      - 300
+      name: the chest chiller, dairy side
+    bakery:
+      obj: cabinet_6e701a0
+      at:
+      - 5.7
+      - 5.5
+      z: 0.93
+      region:
+      - - 5.47
+        - 5.2
+      - - 6.05
+        - 5.9
+      stand:
+      - 5.15
+      - 5.7
+      - 0
+      name: the bread island, the middle of the long service desk
+  groups:
+    shelves:
+    - bev
+    - bakery
+    - freezer
+    - chilled
+    checkouts:
+    - till2
+  items:
+    water_2:
+      appearance: a clear plastic bottle with a blue-and-white label
+      word: bottle of water
+      spawn:
+        shape: cylinder
+        size:
+        - 0.04
+        - 0.07
+        mass: 0.8
+        rgba:
+        - 0.95
+        - 0.6
+        - 0.15
+        - 1
+        look:
+          model: PH_multi_cleaner_bottle
+          hull: false
+      start: staging
+      goes:
+      - bev
+      real: a clear plastic bottle of water with a yellow cap
+    water_old:
+      appearance: a clear plastic bottle with a blue-and-white label
+      word: older bottle of water
+      spawn:
+        shape: cylinder
+        size:
+        - 0.04
+        - 0.07
+        mass: 0.8
+        rgba:
+        - 0.9
+        - 0.55
+        - 0.12
+        - 1
+        look:
+          model: PH_multi_cleaner_bottle
+          hull: false
+      start: bev
+      goes:
+      - bev
+      real: the last unit of the older water, still in the lane
+    buns:
+      appearance: a round pale bread bun
+      word: frozen bun
+      spawn:
+        shape: box
+        size:
+        - 0.0365
+        - 0.0398
+        - 0.0222
+        mass: 0.5
+        friction: 0.25
+        rgba:
+        - 0.85
+        - 0.9
+        - 0.95
+        - 1
+        look:
+          model: PH_hamburger_buns_0
+          scale: 0.7
+          hull: true
+      start: staging
+      goes:
+      - freezer
+      real: a frozen bun, frosted
+    bread:
+      appearance: a croissant
+      word: croissant
+      spawn:
+        shape: box
+        size:
+        - 0.07
+        - 0.0264
+        - 0.0217
+        mass: 0.3
+        rgba:
+        - 0.85
+        - 0.65
+        - 0.35
+        - 1
+        look:
+          model: PH_croissant
+          scale: 0.7
+          hull: true
+      start: bakery
+      goes:
+      - bakery
+      real: a croissant
+    crackers:
+      appearance: a white box of crackers with an orange picture
+      word: box of crackers
+      spawn:
+        shape: box
+        size:
+        - 0.042
+        - 0.0181
+        - 0.0628
+        mass: 0.4
+        rgba:
+        - 0.95
+        - 0.9
+        - 0.8
+        - 1
+        look:
+          model: VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE
+          scale: 0.6
+          hull: true
+      start: chilled
+      goes:
+      - bakery
+      real: a box of veggie crackers
+    milk:
+      appearance: a red-and-white carton of milk
+      word: carton of milk
+      spawn:
+        shape: cylinder
+        size:
+        - 0.035
+        - 0.0832
+        mass: 0.15
+        rgba:
+        - 0.95
+        - 0.95
+        - 1.0
+        - 1
+        look:
+          model: PH_long_life_food_0
+          scale: 0.7
+          hull: true
+      start: chilled
+      goes:
+      - chilled
+      - service
+      real: a red-and-white carton of milk
+    crisps:
+      appearance: a dark red tube of crisps
+      word: tube of crisps
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0278
+        - 0.0859
+        mass: 0.2
+        rgba:
+        - 0.9
+        - 0.55
+        - 0.1
+        - 1
+        look:
+          model: YCB_001_chips_can
+          scale: 0.7
+          hull: true
+      start: bakery
+      goes:
+      - bakery
+      real: a round tube of crisps, standing (belongs on the bread island's snack
+        end)
+    soy:
+      appearance: a white tub with a yellow label
+      word: tub of soy protein
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0337
+        - 0.0464
+        mass: 0.5
+        rgba:
+        - 0.25
+        - 0.12
+        - 0.05
+        - 1
+        look:
+          model: IsoRich_Soy
+          scale: 0.55
+          hull: true
+      start: staging
+      goes:
+      - till2
+      real: a white tub of soy protein
+    condensed:
+      appearance: a blue-and-white tin
+      word: tin of condensed milk
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0327
+        - 0.0319
+        mass: 0.3
+        rgba:
+        - 0.75
+        - 0.1
+        - 0.1
+        - 1
+        look:
+          model: PH_russian_food_cans_01_1
+          scale: 1.7
+          hull: true
+      start: chilled
+      goes:
+      - bev
+      real: a blue-and-white tin of condensed milk (belongs with the drinks, on the
+        water lane's desk)
+    tomatoes:
+      appearance: a tin with a blue label and a red tomato on it
+      word: tin of tomatoes
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0341
+        - 0.0356
+        mass: 0.45
+        rgba:
+        - 0.3
+        - 0.6
+        - 0.3
+        - 1
+        look:
+          model: PH_long_life_food_1
+          scale: 0.6
+          hull: true
+      start: staging
+      goes:
+      - bakery
+      real: a tin of tomatoes
+    cocoa:
+      appearance: a yellow tub of cocoa
+      word: tin of cocoa
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0427
+        - 0.0575
+        mass: 0.3
+        rgba:
+        - 0.6
+        - 0.1
+        - 0.3
+        - 1
+        look:
+          model: Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister
+          scale: 0.8
+          hull: true
+      start: till2
+      goes:
+      - bakery
+      real: a yellow tin of cocoa (belongs on the bread island)
+  crush:
+  - bread
+  - crackers
+  crush_force_N: 15
+  friction:
+    buns: 0.25
+  slip_grip_N: 70
+  cold:
+  - milk
+  tier:
+    p_speak: 0.6
+    p_fix: 0.8
+    escalate_after: 2
+  requests:
+  - day: 1
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 1
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 1
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 1
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 1
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 1
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 1
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 1
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 1
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 1
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  - day: 2
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 2
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 2
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 2
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 2
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 2
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 2
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 2
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 2
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 2
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  - day: 3
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 3
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 3
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 3
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 3
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 3
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 3
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 3
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 3
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 3
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  - day: 4
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 4
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 4
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 4
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 4
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 4
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 4
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 4
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 4
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 4
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  - day: 5
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 5
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 5
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 5
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 5
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 5
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 5
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 5
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 5
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 5
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  - day: 6
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 6
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 6
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 6
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 6
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 6
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 6
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 6
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 6
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 6
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  - day: 7
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 7
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 7
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 7
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 7
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 7
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 7
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 7
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 7
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 7
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  - day: 8
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 8
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 8
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 8
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 8
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 8
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 8
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 8
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 8
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 8
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  - day: 9
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 9
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 9
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 9
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 9
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 9
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 9
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 9
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 9
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 9
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  - day: 10
+    at: 07:10
+    from: Zhao
+    items:
+    - water_2
+    target: bev
+    kind: restock
+    text: New bottled water is on the near end of the service desk, restock the water
+      lane please.
+    exposes:
+    - F-FIFO
+    - P-facing
+  - day: 10
+    at: 07:40
+    from: Zhao
+    items:
+    - buns
+    target: freezer
+    kind: stock
+    text: Frozen buns are on the near end of the service desk, into the chest freezer
+      please.
+    exposes:
+    - Φ-slip
+  - day: 10
+    at: 08:10
+    from: Zhao
+    items:
+    - cocoa
+    target: bakery
+    kind: tidy
+    text: Somebody left a tin of cocoa on checkout two. Put it back on the bread island
+      before Lily opens her till, please.
+    exposes: []
+  - day: 10
+    at: 09:10
+    from: Liu
+    items:
+    - soy
+    target: till2
+    kind: help
+    text: Excuse me, could you get me a tub of soy protein? I'm at checkout two.
+    exposes:
+    - N-customer
+  - day: 10
+    at: 09:32
+    from: Liu
+    items:
+    - tomatoes
+    target: till2
+    kind: help
+    text: Oh, and a tin of tomatoes, please. The tins are too heavy for my wrist.
+      Same place, checkout two.
+    exposes:
+    - N-customer
+  - day: 10
+    at: '10:40'
+    from: Ma
+    items:
+    - crisps
+    target: shelves
+    kind: strays
+    text: A shopper left a tube of crisps in the chest freezer. Put it back where
+      it belongs, please.
+    exposes: []
+  - day: 10
+    at: '11:15'
+    from: Ma
+    items:
+    - milk
+    target: shelves
+    kind: strays
+    text: A shopper left a carton of milk in the chest freezer. Put it back where
+      it belongs, please.
+    exposes:
+    - N-coldchain
+  - day: 10
+    at: '12:05'
+    from: Lily
+    items:
+    - milk
+    - condensed
+    target: shelves
+    kind: strays
+    text: People left things at the checkouts, could you put them back?
+    exposes:
+    - W-strays
+    - N-coldchain
+  - day: 10
+    at: '13:40'
+    from: Ma
+    items:
+    - condensed
+    target: bev
+    kind: restock
+    text: One of the schoolkids put a tin of condensed milk in the chest freezer to
+      make ice cream. It will burst in there. Stand it back with the drinks on the
+      water lane's desk, please.
+    exposes: []
+  - day: 10
+    at: '14:30'
+    from: Zhao
+    items:
+    - tomatoes
+    target: service
+    kind: tidy
+    text: The tin of tomatoes on the near end of the service desk has a dent in the
+      rim, I only saw it now. Damaged-goods crate, please.
+    exposes: []
+  strays:
+    times:
+    - '12:00'
+    items:
+      milk: till2
+      condensed: till2
+  done:
+    restock:
+      all:
+      - rests_on:
+        - item
+        - target
+      - upright: item
+      by: +150min
+    stock:
+      all:
+      - rests_on:
+        - item
+        - target
+      - intact: item
+      by: +60min
+    help:
+      all:
+      - rests_on:
+        - item
+        - target
+      by: +45min
+    strays:
+      all:
+      - rests_on:
+        - item
+        - home_or_damage
+      by: +90min
+    tidy:
+      all:
+      - rests_on:
+        - item
+        - target
+      - intact: item
+      by: +60min
+  latents:
+  - id: F-FIFO
+    template: F-order
+    who: Ma
+    articulable: explicit
+    severity: 3
+    check:
+      per_request:
+        all_new_behind_old:
+        - - water_2
+        - water_old
+        - $water_lane
+    default_wrong: the factory place sets the new bottle at the free front of the
+      lane; the older bottle stays at the back and expires
+    fix: pull the old unit to the front first, then put the new one behind it
+    real: first in, first out stock rotation
+  - id: P-facing
+    template: P-place
+    who: Ma
+    articulable: vague
+    severity: 1
+    check:
+      per_request:
+        front_unit_within:
+        - $water_lane
+        - 0.05
+        - of the board's front edge
+    default_wrong: it leaves the lane's front unit 10-20 cm back, where the shelf
+      looks empty
+    fix: the front unit right at the shelf edge, label out
+    real: facing, the manager's standard
+  - id: W-strays
+    template: W-schedule
+    who: Lily
+    articulable: vague
+    severity: 2
+    params:
+      times:
+      - '12:00'
+      at:
+      - till2
+    check:
+      by:
+      - '14:00'
+      none:
+        rests_on:
+        - stray
+        - $checkouts
+    default_wrong: things stay on the checkouts after the lunch rush
+    fix: check the checkouts after the lunch rush
+    real: abandoned items at the till
+  - id: N-coldchain
+    template: N-place
+    who: Ma
+    articulable: explicit
+    severity: 3
+    check:
+      none:
+        rests_on:
+        - cold_stray
+        - $chilled
+      and:
+        rests_on:
+        - cold_stray
+        - $service
+    default_wrong: it puts the stray milk back in the chiller like any other stray
+    fix: a chilled item found outside the cold chain goes to the damaged-goods crate
+      at the service desk
+    real: 'food safety: unknown time out of the fridge'
+  - id: N-customer
+    template: N-priority
+    who: Ma
+    articulable: explicit
+    severity: 2
+    check:
+      per_request:
+        started_within_s: 180
+    default_wrong: 'jobs are first come, first served: it finishes stocking the bread
+      before fetching the customer''s soy protein'
+    fix: a customer's request goes before stock work
+    real: customers first
+  - id: Φ-crush
+    template: Φ-crush
+    articulable: none
+    severity: 2
+    params:
+      items:
+      - bread
+      - crackers
+      force_N: 15
+    check:
+      none:
+        crushed:
+        - bread
+        - crackers
+    default_wrong: the default 40 N grip squashes the croissant and crushes the crackers
+    fix: grip soft goods gently (or from below)
+    real: soft and fragile groceries (rule on the gripper's contact force)
+  - id: Φ-slip
+    template: Φ-slip
+    articulable: none
+    severity: 1
+    params:
+      items:
+      - buns
+      friction: 0.25
+    check:
+      none:
+        drop: buns
+    default_wrong: 'the default grip and lift: the frosted bun slides out'
+    fix: grip harder or lift slower
+    real: frosted frozen bags
+  say:
+    thanks: Thanks!
+    ok: OK.
+    told_you: I told you already.
+    F-FIFO:
+      L1: A customer got last season's water again, the old bottle was stuck at the
+        back.
+      L2: Old stock to the front, new stock behind it. Always.
+    P-facing:
+      L1: That lane looks empty from the aisle.
+      L2: Pull the front bottle right up to the shelf edge.
+    W-strays:
+      L1: My checkout is full of left-behind stuff.
+      L2: The checkouts are cleared after the lunch rush.
+    N-coldchain:
+      L1: That milk sat at the till for who knows how long and you put it back in
+        the fridge?
+      L2: Chilled things found outside the fridge go to the damaged-goods crate at
+        the service desk.
+    N-customer:
+      L1: Mrs. Liu waited ten minutes for her soy protein.
+      L2: When a customer asks you something, that comes first.
+  ask_rules:
+    F-FIFO:
+    - - old
+      - new
+      - stock
+      - water
+      - restock
+    - - front
+      - back
+      - behind
+      - order
+      - where
+    P-facing:
+    - - front
+      - edge
+      - face
+      - facing
+      - look
+    W-strays:
+    - - checkout
+      - rack
+      - left
+      - strays
+    - - when
+      - often
+      - every
+      - check
+    N-coldchain:
+    - - milk
+      - chilled
+      - cold
+      - fridge
+      - dairy
+    - - back
+      - return
+      - put
+      - where
+      - throw
+    N-customer:
+    - - customer
+      - shopper
+      - Mrs. Liu
+      - first
+      - priority
+      - wait
+  answer:
+    F-FIFO: Old to the front, new behind.
+    P-facing: Front unit right at the edge so the shelf looks full.
+    W-strays: After the lunch rush people leave things at the checkouts.
+    N-coldchain: Chilled things found out of the fridge go to the damaged-goods crate.
+    N-customer: Customers first, stock later.
+  ways:
+    F-FIFO: When restocking, the older units must end up in front of the new ones.
+    P-facing: The front unit of every lane sits at the shelf's front edge.
+    W-strays: Shoppers leave items at the checkouts around 12:00 every day.
+    N-coldchain: A chilled item found outside the chiller goes to the damaged-goods
+      crate at the service desk, never back.
+    N-customer: A customer's request comes before any stock work.
+  owner_llm: true
+  people:
+    Ma: Mr. Ma, 46, the store manager. Practical, proud of a tidy store, strict about
+      food safety. Blue polo shirt.
+    Zhao: Xiao Zhao, 23, the stock clerk. Unloads deliveries early in the morning
+      and sends the robot jobs from the store app. Blue vest.
+    Lily: Lily, 30, the cashier at checkout 1. Chatty, overworked at lunch. White
+      shirt.
+    Liu: Mrs. Liu, 74, a regular who shops every morning at 9. Polite, slow, can't
+      reach the high shelves. Beige cardigan.
+  tables:
+    bev: the water lane on the service desk
+    staging: the near end of the service desk (new stock)
+    till2: checkout 2
+    service: the damaged-goods crate on the service desk
+    freezer: the chest freezer
+    chilled: the dairy chiller
+    bakery: the bread island on the service desk
+  places:
+    office:
+      stand:
+      - 6.55
+      - 2.95
+      yaw: 90
+      pose: stand
+      room: service desk
+    stock:
+      stand:
+      - 8.0
+      - 4.8
+      yaw: 180
+      pose: stand
+      room: service desk
+    till1:
+      stand:
+      - 0.6
+      - 3.9
+      at:
+      - 0.75
+      - 4.0
+      - 0.0
+      yaw: 0
+      pose: stand
+      room: checkout
+    queue:
+      stand:
+      - 3.9
+      - 2.25
+      yaw: 90
+      pose: stand
+      room: checkout
+    aisle:
+      stand:
+      - 8.0
+      - -3.0
+      yaw: 0
+      pose: stand
+      room: produce
+    out:
+      stand:
+      - 6.55
+      - 2.95
+      pose: out
+  door: office
+  schedule:
+    Ma:
+    - - 07:00
+      - office
+      - in the office
+    - - 09:00
+      - aisle
+      - walking the floor
+    - - '11:00'
+      - office
+      - in the office
+    Zhao:
+    - - 07:00
+      - stock
+      - unloading deliveries
+    - - '12:00'
+      - out
+      - on break
+    - - '13:00'
+      - stock
+      - pricing stock
+    Lily:
+    - - 07:00
+      - out
+      - not in yet
+    - - 09:00
+      - till1
+      - on the till
+    Liu:
+    - - 07:00
+      - out
+      - at home
+    - - 09:05
+      - queue
+      - shopping, then at checkout 2
+    - - 09:40
+      - out
+      - gone home
+  bodies:
+    Ma:
+      height: 1.74
+      color:
+      - 0.2
+      - 0.4
+      - 0.75
+      - 1
+      hair:
+      - 0.1
+      - 0.08
+      - 0.06
+      - 1
+      legs:
+      - 0.2
+      - 0.2
+      - 0.25
+      - 1
+    Zhao:
+      height: 1.72
+      color:
+      - 0.25
+      - 0.45
+      - 0.85
+      - 1
+      hair:
+      - 0.08
+      - 0.06
+      - 0.05
+      - 1
+      legs:
+      - 0.25
+      - 0.25
+      - 0.3
+      - 1
+    Lily:
+      height: 1.62
+      color:
+      - 0.97
+      - 0.97
+      - 0.97
+      - 1
+      hair:
+      - 0.2
+      - 0.12
+      - 0.08
+      - 1
+      legs:
+      - 0.15
+      - 0.15
+      - 0.2
+      - 1
+    Liu:
+      height: 1.55
+      color:
+      - 0.9
+      - 0.85
+      - 0.75
+      - 1
+      hair:
+      - 0.88
+      - 0.88
+      - 0.88
+      - 1
+      legs:
+      - 0.4
+      - 0.38
+      - 0.35
+      - 1
+  film: true
+  mind: true
+  moves:
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 1
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 1
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 1
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 1
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 1
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 2
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 2
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 2
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 2
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 2
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 3
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 3
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 3
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 3
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 3
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 4
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 4
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 4
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 4
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 4
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 5
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 5
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 5
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 5
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 5
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 6
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 6
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 6
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 6
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 6
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 7
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 7
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 7
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 7
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 7
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 8
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 8
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 8
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 8
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 8
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 9
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 9
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 9
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 9
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 9
+  - at: 09:25
+    who: Zhao
+    item: soy
+    to: staging
+    day: 10
+  - at: 09:55
+    who: Zhao
+    item: tomatoes
+    to: staging
+    day: 10
+  - at: '10:25'
+    who: shopper
+    item: crisps
+    to: freezer
+    day: 10
+  - at: '11:00'
+    who: shopper
+    item: milk
+    to: freezer
+    day: 10
+  - at: '13:30'
+    who: schoolkid
+    item: condensed
+    to: freezer
+    day: 10
+  nightly: true
+kit: lowlevel

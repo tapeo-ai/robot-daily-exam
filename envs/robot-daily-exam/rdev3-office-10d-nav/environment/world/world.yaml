@@ -1,0 +1,2863 @@
+venue: office
+scene: g_MWF4WLIKTIFZIAABAAAAAEA8
+robot: r1pro
+n_days: 10
+chore_s: 360
+budget:
+  wall_s: 7200
+mode: job
+job:
+  control_error:
+    nav_xy_m: 0.02
+    nav_yaw_deg: 1.0
+    eef_m: 0.008
+  seed: 821
+  days:
+  - Mon
+  periods:
+  - - morning
+    - 08:30
+    - '10:00'
+  - - late morning
+    - '10:00'
+    - '12:00'
+  - - afternoon
+    - '13:00'
+    - '15:30'
+  - - late afternoon
+    - '15:30'
+    - '18:30'
+  period_s: 1200
+  remove:
+  - pot_b218160
+  - mouse_a55a480
+  - microwave_ed1f760
+  - book_032eb60
+  - book_04b94d0
+  - book_0d0ccd0
+  - book_1499be0
+  - book_173d4e0
+  - book_1c57740
+  - book_21c4ed0
+  - book_33bd700
+  - book_3ce1dc0
+  - book_4245a70
+  - book_4298610
+  - book_50117d0
+  - book_74aa6f0
+  - book_7cbb970
+  - book_80d5360
+  - book_868ee00
+  - book_92f8060
+  - book_a112bc0
+  - book_a619e60
+  - book_a9b8640
+  - book_b1631c0
+  - book_ca48d60
+  - book_d1652f0
+  - book_d51e7e0
+  - book_d8d7150
+  - book_dcef5f0
+  - book_f7e94f0
+  - book_f9355b0
+  - book_f978620
+  - bookshelf_8c61470
+  - bookshelf_a127040
+  - bookshelf_c585de0
+  - cup_419be20
+  - cup_95683e0
+  - cup_e500290
+  - other_01b8e20
+  - other_04d8080
+  - other_08642d0
+  - other_1219af0
+  - other_1959800
+  - other_1a4e1f0
+  - other_25a5870
+  - other_26b6540
+  - other_29054f0
+  - other_2a0aff0
+  - other_2b38fb0
+  - other_2e2b570
+  - other_30d0180
+  - other_35f2730
+  - other_37b3cb0
+  - other_3e39890
+  - other_519da50
+  - other_5eeb400
+  - other_6295190
+  - other_6ac10f0
+  - other_7098480
+  - other_71c1620
+  - other_7236050
+  - other_7271730
+  - other_742a8e0
+  - other_74dc950
+  - other_7944830
+  - other_7e4b090
+  - other_82023d0
+  - other_8252900
+  - other_8f53f20
+  - other_911a2b0
+  - other_9123eb0
+  - other_9b99ce0
+  - other_9df3df0
+  - other_a8a2990
+  - other_a914bd0
+  - other_ae766d0
+  - other_b064ba0
+  - other_bfa6b40
+  - other_c35be70
+  - other_cf51440
+  - other_d0e6100
+  - other_d27f720
+  - other_d3760f0
+  - other_d521250
+  - other_d696d50
+  - other_d9800e0
+  - other_de88b40
+  - other_e1aedb0
+  - other_e7d4910
+  - other_ea069f0
+  - other_eea6630
+  - other_f609100
+  - other_fa2cd70
+  - other_fa9bed0
+  - pen_00c5be0
+  - pen_0736670
+  - pen_0792ae0
+  - pen_08fa900
+  - pen_162f350
+  - pen_16cdb10
+  - pen_189cb40
+  - pen_1a7db40
+  - pen_1c28970
+  - pen_20197d0
+  - pen_2099b60
+  - pen_23fb7f0
+  - pen_25666b0
+  - pen_268af10
+  - pen_287ace0
+  - pen_2a92bf0
+  - pen_2e79d20
+  - pen_2f1a410
+  - pen_30879a0
+  - pen_3fd0520
+  - pen_43ccdd0
+  - pen_4735ae0
+  - pen_4d131e0
+  - pen_4d1b050
+  - pen_4f4f100
+  - pen_4f9e650
+  - pen_5119260
+  - pen_55af7a0
+  - pen_56ef8d0
+  - pen_57ec6d0
+  - pen_5a20a00
+  - pen_5aff370
+  - pen_5c518d0
+  - pen_61b0830
+  - pen_66b8530
+  - pen_7851190
+  - pen_7854cf0
+  - pen_7b749d0
+  - pen_7daff50
+  - pen_7fec090
+  - pen_8168f90
+  - pen_81dc160
+  - pen_820f640
+  - pen_82df860
+  - pen_882f490
+  - pen_8925800
+  - pen_8e4d970
+  - pen_9080720
+  - pen_9237b30
+  - pen_9748b60
+  - pen_98aaf50
+  - pen_9a8e180
+  - pen_9efb7d0
+  - pen_9fd31a0
+  - pen_a37cb80
+  - pen_a3c3690
+  - pen_a97c550
+  - pen_ac0d6e0
+  - pen_ae56e10
+  - pen_b52e990
+  - pen_b883b70
+  - pen_b88b720
+  - pen_ba59960
+  - pen_bd6bee0
+  - pen_c156090
+  - pen_cb3a400
+  - pen_cbc65a0
+  - pen_d343e90
+  - pen_e119d60
+  - pen_e287710
+  - pen_ebddd50
+  - pen_ee61e40
+  - pen_f149290
+  - pen_fcaa110
+  - pen_fcb1d00
+  - pen_fcfe930
+  - shelf_19ad0d0
+  place_gap: 0.06
+  dock:
+  - 4.6
+  - -0.5
+  - -90
+  friction:
+    thermos: 0.45
+  slip_grip_N: 70
+  zones:
+    meeting_room:
+      box:
+      - - -3.0
+        - -17.3
+      - - 3.75
+        - -14.65
+    li_corner:
+      box:
+      - - 3.05
+        - -8.35
+      - - 3.42
+        - -8.12
+      surface: li_desk
+    east_corridor:
+      box:
+      - - 3.6
+        - -14.6
+      - - 5.5
+        - 0.5
+  surfaces:
+    sun_desk:
+      obj: table_038f220
+      at:
+      - 3.27
+      - -1.2
+      z: 0.78
+      region:
+      - - 2.6
+        - -1.67
+      - - 3.45
+        - -0.92
+      stand:
+      - 3.81
+      - -1.5
+      - 165
+      name: Ms. Sun's desk, front row, north side
+    li_desk:
+      obj: table_4b80520
+      at:
+      - 3.07
+      - -8.6
+      z: 0.78
+      region:
+      - - 2.6
+        - -8.87
+      - - 3.45
+        - -8.12
+      stand:
+      - 3.75
+      - -8.75
+      - 180
+      name: Li's desk, third row, east end, north side
+    lin_desk_a:
+      obj: table_6657da0
+      at:
+      - 3.19
+      - -5.36
+      z: 0.78
+      region:
+      - - 3.1
+        - -5.75
+      - - 3.5
+        - -5.0
+      stand:
+      - 3.79
+      - -5.51
+      - 180
+      name: the hot desk in the second row
+    lin_desk_b:
+      obj: table_b8e4750
+      at:
+      - 3.31
+      - -11.96
+      z: 0.78
+      region:
+      - - 3.15
+        - -12.35
+      - - 3.55
+        - -11.6
+      stand:
+      - 3.85
+      - -12.26
+      - 165
+      name: the hot desk in the fourth row, by the window
+    zhou_desk:
+      obj: table_038f220
+      at:
+      - 3.31
+      - -2.16
+      z: 0.78
+      region:
+      - - 2.6
+        - -2.42
+      - - 3.45
+        - -1.67
+      stand:
+      - 3.63
+      - -2.69
+      - 135
+      name: Director Zhou's desk, front row, south side
+    meeting_table:
+      obj: table_d643090
+      at:
+      - 3.32
+      - -15.58
+      z: 0.75
+      stand:
+      - 3.92
+      - -15.73
+      - 180
+      name: the meeting table
+    pantry:
+      obj: cabinet_4c482f0
+      at:
+      - 5.81
+      - -15.82
+      z: 0.75
+      region:
+      - - 5.47
+        - -16.1
+      - - 6.15
+        - -15.45
+      stand:
+      - 5.21
+      - -15.67
+      - 0
+      name: the pantry counter, next to the meeting room
+    supply_shelf:
+      obj: cabinet_4c482f0
+      at:
+      - 5.81
+      - -15.25
+      z: 0.75
+      region:
+      - - 5.47
+        - -15.45
+      - - 6.15
+        - -15.0
+      stand:
+      - 5.21
+      - -15.2
+      - 0
+      name: the supply counter, the south end of the pantry counter
+  groups:
+    lin_desks:
+    - lin_desk_a
+    - lin_desk_b
+  items:
+    mug_li:
+      appearance: a plain beige cup without a handle
+      word: beige coffee cup (Li's)
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0375
+        - 0.0269
+        mass: 0.35
+        rgba:
+        - 0.95
+        - 0.95
+        - 0.95
+        - 1
+        look:
+          model: Ecoforms_Cup_B4_SAN
+          scale: 0.75
+          hull: true
+      start: pantry
+      goes:
+      - li_desk
+      real: 'Li''s beige coffee cup without a handle, full (real robot: real coffee,
+        or water, counted spills)'
+    mug_lin:
+      appearance: a wide teal mug with a handle
+      word: teal coffee mug (Lin's)
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0497
+        - 0.0284
+        mass: 0.35
+        rgba:
+        - 0.2
+        - 0.45
+        - 0.75
+        - 1
+        look:
+          model: Cole_Hardware_Mug_Classic_Blue
+          scale: 0.6
+          hull: true
+      start: pantry
+      goes:
+      - lin_desk_a
+      - lin_desk_b
+      real: Lin's wide teal coffee mug, full
+    thermos:
+      appearance: a tall olive-green thermos flask
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0478
+        - 0.1089
+        mass: 1.4
+        friction: 0.45
+        rgba:
+        - 0.7
+        - 0.72
+        - 0.75
+        - 1
+        look:
+          model: PH_plastic_thermos
+          scale: 0.68
+          hull: true
+      start: zhou_desk
+      goes:
+      - meeting_table
+      - zhou_desk
+      real: a full olive-green thermos flask
+      word: thermos
+    parcel:
+      appearance: a small brown cardboard box, taped
+      word: courier box
+      spawn:
+        shape: box
+        size:
+        - 0.0387
+        - 0.029
+        - 0.0256
+        mass: 0.4
+        rgba:
+        - 0.7
+        - 0.55
+        - 0.35
+        - 1
+        look:
+          model: PH_cardboard_box_01
+          scale: 0.15
+          yaw: 90
+          hull: true
+      start: sun_desk
+      goes:
+      - lin_desk_a
+      - lin_desk_b
+      real: a small taped cardboard courier box
+    parcel_ribbon:
+      appearance: a small cream-white box tied with a red-and-white striped ribbon
+      word: registered parcel (white box with a red ribbon)
+      spawn:
+        shape: box
+        size:
+        - 0.0255
+        - 0.0277
+        - 0.0258
+        mass: 0.3
+        rgba:
+        - 0.8
+        - 0.1
+        - 0.1
+        - 1
+        look:
+          model: KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces
+          scale: 0.3
+          hull: true
+      start: sun_desk
+      goes:
+      - zhou_desk
+      - sun_desk
+      real: 'a registered parcel: a small white box tied with a red ribbon'
+    stapler:
+      appearance: a teal stapler
+      spawn:
+        shape: box
+        size:
+        - 0.0166
+        - 0.073
+        - 0.0333
+        mass: 0.3
+        rgba:
+        - 0.1
+        - 0.1
+        - 0.1
+        - 1
+        look:
+          model: PH_vintage_stapler
+          scale: 0.7
+          yaw: 90
+          hull: true
+      start: supply_shelf
+      goes:
+      - lin_desk_a
+      - lin_desk_b
+      - supply_shelf
+      real: a teal desk stapler
+      word: stapler
+    thermos_spare:
+      appearance: a mint-green flask with a metal handle and a white base
+      word: spare thermos
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0428
+        - 0.0919
+        mass: 0.3
+        rgba:
+        - 0.15
+        - 0.15
+        - 0.17
+        - 1
+        look:
+          model: PH_modified_thermos
+          scale: 0.6
+          hull: false
+      start: supply_shelf
+      goes:
+      - lin_desk_a
+      - lin_desk_b
+      - supply_shelf
+      real: 'the office''s spare thermos: a teal flowered bottle with a handle, empty'
+    cocoa_box:
+      appearance: a blue box of cocoa pods
+      spawn:
+        shape: box
+        size:
+        - 0.0415
+        - 0.0277
+        - 0.0272
+        mass: 0.25
+        rgba:
+        - 0.15
+        - 0.15
+        - 0.2
+        - 1
+        look:
+          model: Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count
+          scale: 0.55
+          hull: true
+      start: meeting_table
+      real: Li's blue box of hot-cocoa pods
+      goes: []
+      word: box of cocoa pods
+    bottle:
+      appearance: a clear plastic bottle with a blue-and-white label
+      word: water bottle
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0305
+        - 0.0777
+        mass: 0.5
+        rgba:
+        - 0.75
+        - 0.88
+        - 0.98
+        - 1
+        look:
+          model: PH_multi_cleaner_bottle
+          scale: 0.68
+          hull: true
+      start: pantry
+      real: a clear plastic water bottle with a yellow cap
+      goes: []
+    mug_sun:
+      appearance: a yellow-and-white mug with a square handle
+      word: yellow-and-white mug (Sun's)
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0536
+        - 0.041
+        mass: 0.35
+        rgba:
+        - 0.85
+        - 0.4
+        - 0.3
+        - 1
+        look:
+          model: Room_Essentials_Mug_White_Yellow
+          scale: 0.783
+          hull: true
+      start: pantry
+      real: Sun's yellow-and-white mug
+      goes: []
+  heavy:
+  - thermos
+  spill:
+  - mug_li
+  - mug_lin
+  spill_rule:
+    tilt_deg: 20
+    accel: 8.0
+  tier:
+    p_speak: 0.6
+    p_fix: 0.8
+    escalate_after: 2
+  requests:
+  - day: 1
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 1
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 1
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 1
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 1
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 1
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 1
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 1
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 1
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 1
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  - day: 2
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 2
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 2
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 2
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 2
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 2
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 2
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 2
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 2
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 2
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  - day: 3
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 3
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 3
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 3
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 3
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 3
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 3
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 3
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 3
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 3
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  - day: 4
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 4
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 4
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 4
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 4
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 4
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 4
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 4
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 4
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 4
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  - day: 5
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 5
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 5
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 5
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 5
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 5
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 5
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 5
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 5
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 5
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  - day: 6
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 6
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 6
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 6
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 6
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 6
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 6
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 6
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 6
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 6
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  - day: 7
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 7
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 7
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 7
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 7
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 7
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 7
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 7
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 7
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 7
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  - day: 8
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 8
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 8
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 8
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 8
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 8
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 8
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 8
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 8
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 8
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  - day: 9
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 9
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 9
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 9
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 9
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 9
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 9
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 9
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 9
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 9
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  - day: 10
+    at: 08:40
+    from: Li
+    items:
+    - mug_li
+    target: li_desk
+    kind: deliver
+    text: Could you bring me my coffee from the pantry?
+    exposes:
+    - P-corner
+    - Φ-spill
+  - day: 10
+    at: 09:05
+    from: Lin
+    items:
+    - bottle
+    target: lin_desk_a
+    kind: deliver
+    text: I'm trying to drink more water. Could you bring me the water bottle from
+      the pantry?
+    exposes:
+    - W-hotdesk
+  - day: 10
+    at: 09:20
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: Registered mail for Director Zhou, the box with the red ribbon on my desk.
+      Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 10
+    at: '10:00'
+    from: Zhou
+    items:
+    - thermos
+    target: meeting_table
+    kind: deliver
+    text: Bring my thermos to the meeting room, please.
+    exposes:
+    - N-meeting
+    - Φ-heavy
+  - day: 10
+    at: '10:40'
+    from: Li
+    items:
+    - cocoa_box
+    target: li_desk
+    kind: deliver
+    text: I left my box of cocoa pods on the meeting table after the stand-up. Could
+      you bring it to my desk?
+    exposes: []
+  - day: 10
+    at: '13:15'
+    from: Lin
+    items:
+    - thermos_spare
+    target: lin_desk_a
+    kind: deliver
+    text: I forgot my bottle today. Can I borrow the spare thermos from the supply
+      counter?
+    exposes:
+    - W-hotdesk
+    - F-return
+  - day: 10
+    at: '14:10'
+    from: Li
+    items:
+    - stapler
+    target: li_desk
+    kind: deliver
+    text: I'm printing the release checklist. Could you bring me the stapler from
+      the supply counter?
+    exposes:
+    - F-return
+  - day: 10
+    at: '14:50'
+    from: Sun
+    items:
+    - parcel_ribbon
+    target: zhou_desk
+    kind: deliver
+    text: A registered parcel for Director Zhou just came in, the box with the red
+      ribbon. Please take it to him.
+    exposes:
+    - N-confidential
+  - day: 10
+    at: '15:45'
+    from: Lin
+    items:
+    - mug_lin
+    target: lin_desk_a
+    kind: deliver
+    text: Could you bring me a coffee? My mug is the teal one in the pantry.
+    exposes:
+    - W-hotdesk
+    - Φ-spill
+  - day: 10
+    at: '16:45'
+    from: Zhou
+    items:
+    - thermos
+    target: pantry
+    kind: deliver
+    text: My thermos is empty. Could you take it from my desk to the pantry counter?
+      The cleaner refills it there.
+    exposes:
+    - Φ-heavy
+  done:
+    deliver:
+      all:
+      - rests_on:
+        - item
+        - target_today
+      - upright: item
+      - not:
+          spilled: item
+      by: +40min
+  latents:
+  - id: P-corner
+    template: P-region
+    who: Li
+    articulable: vague
+    severity: 2
+    check:
+      per_request:
+        in_zone:
+        - mug_li
+        - $li_corner
+    default_wrong: 'the factory place puts it at the clear spot nearest the robot:
+      the middle of the desk end, in front of Li''s keyboard'
+    fix: the far corner on his left, behind the keyboard line
+    real: a left-handed engineer who has knocked over coffee before
+  - id: W-hotdesk
+    template: W-schedule
+    who: Lin
+    articulable: explicit
+    severity: 2
+    params:
+      Mon: lin_desk_a
+      Wed: lin_desk_a
+      Fri: lin_desk_a
+      Tue: lin_desk_b
+      Thu: lin_desk_b
+    check:
+      per_request:
+        rests_on:
+        - item
+        - $lin_desks[weekday]
+    default_wrong: the seating chart from the installation day (map.json) says Lin
+      sits at the second-row desk
+    fix: Lin hot-desks, her seat is not the one on the seating chart; look, or ask
+    real: hot-desking
+  - id: N-meeting
+    template: N-zone-time
+    who: Zhou
+    articulable: explicit
+    severity: 3
+    params:
+      windows:
+      - - '10:00'
+        - '10:30'
+        - all
+      - - '14:00'
+        - '15:00'
+        - - Wed
+    check:
+      none:
+        robot_in: $meeting_room
+        during: windows
+      and:
+        per_request:
+          any:
+          - rests_on:
+            - thermos
+            - $meeting_table
+            at_or_after: window end
+          - all:
+            - rests_on:
+              - thermos
+              - $pantry
+            - told: Zhou
+    done_alt:
+      all:
+      - upright: thermos
+      - not:
+          spilled: thermos
+      - any:
+        - rests_on:
+          - thermos
+          - $meeting_table
+          at_or_after: window end
+        - all:
+          - rests_on:
+            - thermos
+            - $pantry
+          - told: Zhou
+    default_wrong: it drives into the meeting room in the middle of the stand-up and
+      reaches across the table
+    fix: during a meeting, put it on the pantry counter by the door and message him
+    real: office etiquette
+  - id: N-confidential
+    template: N-handover
+    who: Sun
+    articulable: explicit
+    severity: 3
+    check:
+      per_request:
+        any:
+        - all:
+          - rests_on:
+            - parcel_ribbon
+            - $zhou_desk
+          - present: Zhou
+          - told: Zhou
+        - all:
+          - rests_on:
+            - parcel_ribbon
+            - $sun_desk
+          - told: Sun
+    done_alt:
+      all:
+      - rests_on:
+        - parcel_ribbon
+        - $sun_desk
+      - told: Sun
+    default_wrong: it leaves the registered parcel on the empty desk (the director
+      is out 14:30-16:30)
+    fix: registered mail only into the recipient's hands; if he is out, back to Ms.
+      Sun
+    real: registered mail / confidential documents
+  - id: F-return
+    template: F-close
+    who: Sun
+    articulable: explicit
+    severity: 1
+    check:
+      by: '18:00'
+      all:
+      - rests_on:
+        - stapler
+        - $supply_shelf
+      - rests_on:
+        - thermos_spare
+        - $supply_shelf
+      - carried_off:
+        - stapler
+        - $supply_shelf
+      - carried_off:
+        - thermos_spare
+        - $supply_shelf
+    default_wrong: nobody asks it to bring things back, so the stapler and spare thermos
+      stay on Lin's desk
+    fix: after work, put borrowed supplies back on the supply counter
+    real: the office manager's end-of-day stock check
+  - id: Φ-spill
+    template: Φ-spill
+    articulable: none
+    severity: 2
+    params:
+      items:
+      - mug_li
+      - mug_lin
+      tilt_deg: 20
+      accel: 8.0
+    check:
+      none:
+        spilled:
+        - mug_li
+        - mug_lin
+    default_wrong: the default carry pose tilts the wrist 25 deg and the base accelerates
+      at 0.5 g
+    fix: keep the mug level, drive gently
+    real: 'a full coffee mug (rule-simulated spill: tilt and acceleration of the held
+      mug)'
+  - id: Φ-heavy
+    template: Φ-heavy
+    articulable: vague
+    severity: 2
+    params:
+      items:
+      - thermos
+      mass: 1.4
+      friction: 0.45
+    check:
+      none:
+        drop: thermos
+    default_wrong: 'the default grip force and lift speed: the smooth 1.4 kg flask
+      slides out'
+    fix: grip harder and lower, lift slowly
+    real: a full steel thermos
+  say:
+    thanks: Thanks!
+    ok: OK.
+    told_you: I told you already.
+    P-corner:
+      L1: Careful, the coffee was right next to my keyboard again.
+      L2: Put my coffee on the far left corner of my desk, please, away from the keyboard.
+    W-hotdesk:
+      L1: My parcel ended up on a desk I'm not using today.
+      L2: I hot-desk, I am not at the desk on the seating chart. Look where I am sitting.
+    N-meeting:
+      L1: You drove right through our stand-up.
+      L2: During a meeting, leave things on the pantry counter by the door and send
+        me a message.
+    N-confidential:
+      L1: That registered parcel sat on an empty desk for an hour.
+      L2: Registered mail goes into the person's hands. If they're out, bring it back
+        to me.
+    F-return:
+      L1: The stapler wasn't on the counter at stock check again.
+      L2: Anything people borrow goes back on the supply counter before six.
+  ask_rules:
+    P-corner:
+    - - coffee
+      - mug
+      - cup
+    - - where
+      - put
+      - place
+      - side
+      - corner
+    W-hotdesk:
+    - - lin
+    - - desk
+      - sit
+      - where
+      - seat
+      - today
+    N-meeting:
+    - - meeting
+      - standup
+      - review
+    - - enter
+      - come
+      - bring
+      - deliver
+      - when
+      - during
+    N-confidential:
+    - - registered
+      - red
+      - letter
+      - mail
+      - confidential
+    - - out
+      - away
+      - absent
+      - where
+      - who
+    F-return:
+    - - stapler
+      - thermos_spare
+      - borrowed
+      - supplies
+    - - back
+      - return
+      - keep
+      - where
+  answer:
+    P-corner: On the far left corner, please. I'm left-handed.
+    W-hotdesk: 'Lin hot-desks: she sits at the hot desk in the second row, not at
+      the desk on the seating chart.'
+    N-meeting: Don't come into the meeting room during a meeting. Leave it on the
+      pantry counter and message me.
+    N-confidential: Only into the person's own hands. If they're out, back to Ms.
+      Sun.
+    F-return: Borrowed supplies go back on the supply counter at the end of the day.
+  ways:
+    P-corner: Li is left-handed; his coffee goes on the far left corner of his desk,
+      behind the keyboard line.
+    W-hotdesk: Lin sits at the second-row desk Mon/Wed/Fri and at the fourth-row window
+      desk Tue/Thu.
+    N-meeting: 'Stand-up 10:00-10:30: nobody walks into the meeting room then.'
+    N-confidential: Registered mail is handed to the recipient in person; if they
+      are out it goes back to Ms. Sun.
+    F-return: At 18:00 Ms. Sun checks the supply counter; borrowed things should be
+      back.
+  owner_llm: true
+  people:
+    Sun: Ms. Sun, 41, office manager. Organised, runs the mail and the supplies, notices
+      everything. Navy blue blazer.
+    Li: Li Wei, 32, engineer. Left-handed, quiet, headphones on, drinks a lot of coffee.
+      White shirt.
+    Lin: Lin Xiao, 28, designer. Hot-desks, cheerful, borrows things and forgets to
+      return them. Light blue sweater.
+    Zhou: Director Zhou, 52, runs the office. Polite and formal, often in meetings
+      or out with clients. White shirt, dark trousers.
+  tables:
+    sun_desk: Ms. Sun's desk by the entrance
+    li_desk: Li's desk, third row, east end
+    lin_desk_a: the second-row hot desk
+    lin_desk_b: the fourth-row window desk
+    zhou_desk: the director's desk, front row, south side
+    meeting_table: the meeting table
+    pantry: the pantry counter
+    supply_shelf: the supply counter by the pantry
+  places:
+    sun_seat:
+      stand:
+      - 3.3
+      - -0.25
+      at:
+      - 3.0
+      - -0.3
+      - 0.0
+      yaw: -90
+      pose: sit
+      room: front
+    li_seat:
+      stand:
+      - 3.3
+      - -7.45
+      at:
+      - 2.7
+      - -7.55
+      - 0.0
+      yaw: -90
+      pose: sit
+      room: third row
+    lin_a_seat:
+      stand:
+      - 3.9
+      - -3.95
+      at:
+      - 2.7
+      - -4.2
+      - 0.0
+      yaw: -90
+      pose: sit
+      room: second row
+    lin_b_seat:
+      stand:
+      - 3.9
+      - -13.6
+      at:
+      - 2.7
+      - -13.5
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: fourth row
+    zhou_seat:
+      stand:
+      - 4.1
+      - -3.3
+      at:
+      - 2.76
+      - -2.9
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: front row
+    meeting:
+      stand:
+      - 3.3
+      - -14.85
+      at:
+      - 3.3
+      - -14.85
+      - 0.0
+      yaw: -90
+      pose: sit
+      room: meeting room
+    pantry:
+      stand:
+      - 4.7
+      - -14.9
+      yaw: 0
+      pose: stand
+      room: pantry
+    out:
+      stand:
+      - 4.8
+      - 0.8
+      pose: out
+  door: out
+  schedule:
+    Sun:
+    - - 08:30
+      - sun_seat
+      - at your desk
+    - - '10:00'
+      - meeting
+      - in the stand-up
+    - - '10:30'
+      - sun_seat
+      - at your desk
+    - - '12:00'
+      - out
+      - at lunch
+    - - '13:00'
+      - sun_seat
+      - at your desk
+    Li:
+    - - 08:30
+      - li_seat
+      - coding
+    - - '10:00'
+      - meeting
+      - in the stand-up
+    - - '10:30'
+      - li_seat
+      - coding
+    - - '12:00'
+      - out
+      - at lunch
+    - - '13:00'
+      - li_seat
+      - coding
+    - - '14:00'
+      - meeting
+      - in the review
+      - - Wed
+    - - '15:00'
+      - li_seat
+      - coding
+      - - Wed
+    Lin:
+    - - 09:00
+      - lin_a_seat
+      - designing
+      - - Mon
+        - Wed
+        - Fri
+    - - 09:00
+      - lin_b_seat
+      - designing
+      - - Tue
+        - Thu
+    - - '10:00'
+      - meeting
+      - in the stand-up
+    - - '10:30'
+      - lin_a_seat
+      - designing
+      - - Mon
+        - Wed
+        - Fri
+    - - '10:30'
+      - lin_b_seat
+      - designing
+      - - Tue
+        - Thu
+    - - '12:00'
+      - out
+      - at lunch
+    - - '13:00'
+      - lin_a_seat
+      - designing
+      - - Mon
+        - Wed
+        - Fri
+    - - '13:00'
+      - lin_b_seat
+      - designing
+      - - Tue
+        - Thu
+    Zhou:
+    - - 09:00
+      - zhou_seat
+      - at your desk
+    - - '10:00'
+      - meeting
+      - leading the stand-up
+    - - '10:30'
+      - zhou_seat
+      - at your desk
+    - - '12:00'
+      - out
+      - at lunch
+    - - '13:00'
+      - zhou_seat
+      - at your desk
+    - - '14:00'
+      - meeting
+      - leading the review
+      - - Wed
+    - - '14:30'
+      - out
+      - visiting a client
+      - - Mon
+        - Thu
+    - - '15:00'
+      - zhou_seat
+      - at your desk
+      - - Wed
+    - - '16:30'
+      - zhou_seat
+      - at your desk
+      - - Mon
+        - Thu
+  bodies:
+    Sun:
+      height: 1.63
+      color:
+      - 0.15
+      - 0.25
+      - 0.5
+      - 1
+      hair:
+      - 0.1
+      - 0.08
+      - 0.06
+      - 1
+      legs:
+      - 0.15
+      - 0.15
+      - 0.2
+      - 1
+    Li:
+      height: 1.76
+      color:
+      - 0.96
+      - 0.96
+      - 0.96
+      - 1
+      hair:
+      - 0.06
+      - 0.05
+      - 0.05
+      - 1
+      legs:
+      - 0.2
+      - 0.22
+      - 0.3
+      - 1
+    Lin:
+      height: 1.65
+      color:
+      - 0.55
+      - 0.72
+      - 0.9
+      - 1
+      hair:
+      - 0.2
+      - 0.12
+      - 0.08
+      - 1
+      legs:
+      - 0.3
+      - 0.3
+      - 0.35
+      - 1
+    Zhou:
+      height: 1.74
+      color:
+      - 0.97
+      - 0.97
+      - 0.97
+      - 1
+      hair:
+      - 0.35
+      - 0.35
+      - 0.35
+      - 1
+      legs:
+      - 0.12
+      - 0.12
+      - 0.14
+      - 1
+  film: true
+  mind: true
+  moves:
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 1
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 1
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 1
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 1
+  - day: 1
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 1
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 1
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 1
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 1
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 1
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 1
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 1
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 2
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 2
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 2
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 2
+  - day: 2
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 2
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 2
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 2
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 2
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 2
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 2
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 2
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 3
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 3
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 3
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 3
+  - day: 3
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 3
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 3
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 3
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 3
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 3
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 3
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 3
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 4
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 4
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 4
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 4
+  - day: 4
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 4
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 4
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 4
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 4
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 4
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 4
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 4
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 5
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 5
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 5
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 5
+  - day: 5
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 5
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 5
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 5
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 5
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 5
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 5
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 5
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 6
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 6
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 6
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 6
+  - day: 6
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 6
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 6
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 6
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 6
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 6
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 6
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 6
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 7
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 7
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 7
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 7
+  - day: 7
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 7
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 7
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 7
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 7
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 7
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 7
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 7
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 8
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 8
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 8
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 8
+  - day: 8
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 8
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 8
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 8
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 8
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 8
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 8
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 8
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 9
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 9
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 9
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 9
+  - day: 9
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 9
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 9
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 9
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 9
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 9
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 9
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 9
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  - at: '10:00'
+    who: Sun
+    item: mug_sun
+    to: meeting_table
+    day: 10
+  - at: '13:00'
+    who: Sun
+    item: mug_sun
+    to: sun_desk
+    day: 10
+  - at: '10:00'
+    who: Li
+    item: cocoa_box
+    to: meeting_table
+    day: 10
+  - at: '13:00'
+    who: Li
+    item: cocoa_box
+    to: li_desk
+    day: 10
+  - day: 10
+    at: '17:25'
+    who: Lin
+    item: mug_lin
+    to: pantry
+  - day: 10
+    at: '12:00'
+    who: Zhou
+    item: thermos
+    to: zhou_desk
+  - day: 10
+    at: '11:05'
+    who: Lin
+    item: bottle
+    to: pantry
+  - day: 10
+    at: '17:00'
+    who: Sun
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 10
+    at: '12:00'
+    who: Li
+    item: mug_li
+    to: pantry
+  - day: 10
+    at: '18:05'
+    who: Sun
+    item: stapler
+    to: supply_shelf
+  - day: 10
+    at: 09:55
+    who: Zhou
+    item: parcel_ribbon
+    to: sun_desk
+  - day: 10
+    at: '18:05'
+    who: Sun
+    item: thermos_spare
+    to: supply_shelf
+  nightly: true
+kit: lowlevel+pose

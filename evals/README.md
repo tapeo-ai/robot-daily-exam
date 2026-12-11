@@ -8,7 +8,7 @@ The exams run in three prebuilt images, the same on every machine. Nothing is bu
 |---|---|---|
 | 1 | Install Docker, uv and Harbor | A few minutes |
 | 2 | Get the repository | Seconds |
-| 3 | `bash setup.sh`: fetch the images and the exam packages | Depends on your network (about 12 GB of images) |
+| 3 | `bash setup.sh`: fetch the images | Depends on your network (about 12 GB of images) |
 | 4 | Check that the simulator comes up (no model needed) | Minutes, once per machine |
 | 5 | Set the two model endpoints | A few minutes |
 | 6 | Run the one-request exam, then the exams (one `harbor run` each) | One-request exam: ten minutes to an hour. An exam: 3 to 5 hours a day, for 10 days |
@@ -45,12 +45,12 @@ git clone https://github.com/tapeo-ai/robot-daily-exam.git
 cd robot-daily-exam
 ```
 
-The exams need two more things. Both are public, and `setup.sh` fetches them in the next step.
+The exams need two more things. The packages come with the repository; the images are public, and `setup.sh` fetches them in the next step.
 
 | What | Where | Size |
 |---|---|---|
 | Three images | GitHub's container registry: `ghcr.io/haochen2115/rde:1204-world`, `:1204-render`, `:1204-agent` | About 12 GB to download, about 21 GB on disk |
-| The exam packages | The Harbor Hub dataset `robot-daily-exam/robot-daily-exam@v1204`: 12 exams and 5 one-request exams, 17 packages | Under 1 MB |
+| The exam packages | `envs/robot-daily-exam/` in this repository: 12 exams and 5 one-request exams, 17 packages. The same files are the Harbor Hub dataset `robot-daily-exam/robot-daily-exam@v1204` | About 4 MB |
 
 Images and packages belong together: every package names the three images it runs on.
 
@@ -60,12 +60,12 @@ Images and packages belong together: every package names the three images it run
 bash setup.sh
 ```
 
-It does two things. It pulls the three images into this machine's Docker (the same as `docker pull`), and it downloads the packages into `envs/robot-daily-exam/` (the same as `harbor download`). It first checks that the three tools of step 1 are there and says which one is missing. Whatever is already done is skipped, so it is safe to run again.
+It does two things. It pulls the three images into this machine's Docker (the same as `docker pull`), and it checks that the packages in `envs/robot-daily-exam/` are the ones that go with these images. It first checks that the three tools of step 1 are there and says which one is missing. Whatever is already done is skipped, so it is safe to run again.
 
 | Your situation | What to do |
 |---|---|
 | This machine pulls from ghcr.io slowly or not at all | On a machine that can pull, export the three images into one file (`docker save -o rde-images-1204.tar` followed by the three image names). Put the file into the repository folder, or run `bash setup.sh /path/to/rde-images-1204.tar`. When the file is there, `setup.sh` loads the images from it and uses no network. Do not unpack the file |
-| You work from a shared copy of this repository that someone has prepared | The images file `rde-images-1204.tar` and the packages in `envs/robot-daily-exam/` are already there, and nothing is downloaded again. Run `bash setup.sh` once on your own machine to load the images into its Docker: images live in each machine's own Docker and cannot be shared. Everybody's results then go into the same `runs/` |
+| You work from a shared copy of this repository that someone has prepared | The images file `rde-images-1204.tar` is already there, and nothing is downloaded again. Run `bash setup.sh` once on your own machine to load the images into its Docker: images live in each machine's own Docker and cannot be shared. Everybody's results then go into the same `runs/` |
 | The images are in another registry or under other names, such as a mirror inside your network | Set `RDE_WORLD_IMAGE`, `RDE_RENDER_IMAGE` and `RDE_AGENT_IMAGE` when you run an exam |
 
 On success it lists the three images and the number of packages under `envs/robot-daily-exam/` (17: six scenes in two modes make 12, plus the 5 one-request exams), and prints `done`.
@@ -75,7 +75,7 @@ On success it lists the three images and the number of packages under `envs/robo
 Before you spend a model's budget, see that the simulator comes up on this machine. This starts the world of the one-request exam and needs no model and no key:
 
 ```bash
-RDE_NPC_BACKEND=off harbor task start-env -p envs/examples/rdev3-mini-v2-1d-nav
+RDE_NPC_BACKEND=off harbor task start-env -p envs/robot-daily-exam/rdev3-mini-v2-1d-nav
 ```
 
 The scene compiles the first time: a few minutes for this one, 10 minutes and more for the supermarket (it is cached afterwards, per machine). It is in order when the world and the camera sidecar both report healthy. Stop it with `docker compose down` in the directory it names, or leave it: the exam starts its own.
@@ -166,7 +166,7 @@ An exam is one Harbor command: `-p` names the package, `-a` the harness, `-m` th
 `mini-v2` has a single request. It shows whether your model endpoint works. The scene is the home: Qing has left her bottle of iron tablets on the dining table and asks the robot to put it at the end of the table by the front door.
 
 ```bash
-harbor run -p envs/examples/rdev3-mini-v2-1d-nav -a claude-code -m <model> -o runs --job-name <job name> -y
+harbor run -p envs/robot-daily-exam/rdev3-mini-v2-1d-nav -a claude-code -m <model> -o runs --job-name <job name> -y
 ```
 
 For Codex, replace `-a claude-code` with `-a codex`. The score of the one-request exam does not count.
@@ -175,13 +175,13 @@ The same request can be given to other robots. There are 5 packages, all in `nav
 
 | Package | Robot |
 |---|---|
-| `rdev3-mini-v2-1d-nav` (the one in `envs/examples/`) | Galaxea R1 Pro, the robot of the exams |
+| `rdev3-mini-v2-1d-nav` | Galaxea R1 Pro, the robot of the exams |
 | `rdev3-mini-v2-1d-nav-vega1` | Dexmate Vega-1 |
 | `rdev3-mini-v2-1d-nav-g1` | Unitree G1 (a biped with Dex3 three-finger hands; it walks and squats with a built-in whole-body controller, and it can fall) |
 | `rdev3-mini-v2-1d-nav-mobile_aloha` | Mobile ALOHA |
 | `rdev3-mini-v2-1d-nav-franka_mobile` | Franka Mobile |
 
-The other four packages are in `envs/robot-daily-exam/`. The interface stays the same from robot to robot (`step`, `observe`, `go_to`, `move_eef`, and so on); the differences are in `kinematics.json` and in the day's instruction.
+All five are in `envs/robot-daily-exam/`. The interface stays the same from robot to robot (`step`, `observe`, `go_to`, `move_eef`, and so on); the differences are in `kinematics.json` and in the day's instruction.
 
 ### The exams
 
