@@ -17,7 +17,7 @@ If you would rather not use GitHub, email is just as welcome: send the same cont
 
 ```
 envs/contrib/<name>/
-  CONTRIB.md        what it is, who made it, how to run it, how it was validated
+  CONTRIB.md        what it is, who made it, how to run it
   <package>/        a Harbor package, once there is one (or several, such as one per mode)
   docker/           for a new scene or robot: the Dockerfiles of your images
 ```
@@ -34,9 +34,24 @@ How much the folder holds is up to you. It can grow over several pull requests, 
 
 ### The pull request
 
-1. Fork the repository and branch from `2.0.0-dev`.
-2. Add your folder. Leave everything outside it as it is.
-3. Open the pull request with `2.0.0-dev` as its base (GitHub proposes `main`; change it). Give it one of these titles:
+1. Fork the repository. In the fork dialog, clear "Copy the `main` branch only", so that your fork has `2.0.0-dev`.
+2. Branch from `2.0.0-dev` and add your folder. Leave everything outside it as it is.
+
+   ```bash
+   git clone https://github.com/<you>/robot-daily-exam && cd robot-daily-exam
+   git checkout -b <name> origin/2.0.0-dev
+   ```
+
+   If your fork has only `main`, take the branch from this repository instead:
+
+   ```bash
+   git remote add upstream https://github.com/tapeo-ai/robot-daily-exam
+   git fetch upstream 2.0.0-dev && git checkout -b <name> upstream/2.0.0-dev
+   ```
+
+3. Open the pull request with `2.0.0-dev` as its base. GitHub proposes `main`: change it in the "base" menu above the title. If it went to `main` all the same, we move it; nothing has to be opened again.
+4. Fill in the description. For a runnable contribution it carries the [first validation](#first-validation): the links to the runs, and the pictures and the video, dropped straight into the description box.
+5. Give it one of these titles:
 
 | Title | For |
 |---|---|
@@ -68,7 +83,7 @@ Scenes, robots and objects live in the images, so this kind comes with images of
 
 ### First validation
 
-A runnable contribution shows, in its `CONTRIB.md`, that the day can be run and that its subtasks can be done.
+A runnable contribution shows, in the description of its pull request, that the day can be run and that its subtasks can be done. The description comes with these points to fill in.
 
 | What | How |
 |---|---|
@@ -76,11 +91,11 @@ A runnable contribution shows, in its `CONTRIB.md`, that the day can be run and 
 | An agent has worked one full day in it | `harbor run -p envs/contrib/<name>/<package> -a <harness> -m <model> -o runs --job-name <job name> -y`, with any model and harness. Set the users' model as in [evals/README.md](evals/README.md) |
 | The run can be inspected | Remove the keys and upload it to Harbor Hub as public: `bash evals/redact_runs.sh runs/<job name>`, then `harbor upload runs/<job name> --public`. Give the job link |
 | Every subtask can be done | For each subtask, name a run and the day in which it was completed. For a subtask no run has completed yet, a few lines on why it is within the robot's reach: where the item is, its size and weight, the way there |
-| What it looks like | A few camera images or the day's replay video, as links or attached to the pull request |
+| What it looks like | A few camera images and the day's replay video, dropped into the description box of the pull request, where they play in the page. GitHub takes up to 10 MB a file, `.mp4`, `.mov` or `.webm` (H.264 plays everywhere) |
 
 One run by one model is enough. A low score is fine: today's models complete few subtasks, and that is what the benchmark measures.
 
-Runs stay out of the repository. A run folder holds your model's key until `redact_runs.sh` has removed it, so a pull request carries links to Harbor Hub and never the folder itself.
+Runs, pictures and videos stay out of git. A run folder holds your model's key until `redact_runs.sh` has removed it, so a pull request carries links to Harbor Hub and never the folder itself; pictures and videos belong in the description, where they stay with the pull request and do not grow the repository.
 
 ### What happens next
 
