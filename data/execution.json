@@ -1,12 +1,9 @@
 {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-12",
   "currency": "CNY",
   "usdToCny": 7,
   "daysPerModelMode": 60,
-  "daysPerSceneMode": {
-    "motors": 140,
-    "nav": 130
-  },
+  "daysPerSceneMode": 140,
   "modelCosts": {
     "gpt-6.2-astra": {
       "label": "gpt-6.2-astra",
@@ -65,7 +62,8 @@
     },
     "kimi-k3--claude-code": {
       "label": "kimi-k3--claude-code",
-      "motors": 120.45408
+      "motors": 120.45408,
+      "nav": 128.25171
     },
     "qwen3.8-27b--claude-code": {
       "label": "qwen3.8-27b--claude-code",
@@ -81,7 +79,7 @@
   "executionMinutes": {
     "home": {
       "nav": {
-        "wall": 130,
+        "wall": 132,
         "robot": 12.4
       },
       "motors": {
@@ -91,8 +89,8 @@
     },
     "office": {
       "nav": {
-        "wall": 93,
-        "robot": 12.0
+        "wall": 96,
+        "robot": 12.1
       },
       "motors": {
         "wall": 111,
@@ -101,8 +99,8 @@
     },
     "hospital": {
       "nav": {
-        "wall": 97,
-        "robot": 15.8
+        "wall": 100,
+        "robot": 17.4
       },
       "motors": {
         "wall": 99,
@@ -111,8 +109,8 @@
     },
     "library": {
       "nav": {
-        "wall": 107,
-        "robot": 13.9
+        "wall": 109,
+        "robot": 14.3
       },
       "motors": {
         "wall": 114,
@@ -121,8 +119,8 @@
     },
     "restaurant": {
       "nav": {
-        "wall": 94,
-        "robot": 14.8
+        "wall": 97,
+        "robot": 15.1
       },
       "motors": {
         "wall": 119,
@@ -131,7 +129,7 @@
     },
     "supermarket": {
       "nav": {
-        "wall": 123,
+        "wall": 127,
         "robot": 13.8
       },
       "motors": {
@@ -141,8 +139,8 @@
     },
     "all": {
       "nav": {
-        "wall": 107,
-        "robot": 13.8
+        "wall": 110,
+        "robot": 14.2
       },
       "motors": {
         "wall": 123,
@@ -196,7 +194,8 @@
       "nav": 7290791
     },
     "kimi-k3--claude-code": {
-      "motors": 12445514
+      "motors": 12445514,
+      "nav": 13328934
     },
     "qwen3.8-27b--claude-code": {
       "motors": 16601778,
@@ -322,6 +321,10 @@
       "motors": {
         "wall": 139.7570409,
         "robot": 15.3275139
+      },
+      "nav": {
+        "wall": 146.0240643,
+        "robot": 19.1985556
       }
     },
     "qwen3.8-27b--claude-code": {
