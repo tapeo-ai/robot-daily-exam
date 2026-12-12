@@ -1,0 +1,358 @@
+{
+ "venue": "library",
+ "scene": "/drawn/scenes/g_MVSYCXYKTKJ66AABAAAAADI8/scene.usdc",
+ "materials": "/drawn/scenes/g_MVSYCXYKTKJ66AABAAAAADI8/materials_512.json",
+ "light_scale": 0.0025,
+ "texture_limit": 512,
+ "hide": [
+  "hdr_sphere",
+  "person"
+ ],
+ "robot": "/drawn/robots/r1pro",
+ "engine": "CYCLES",
+ "remove": [
+  "desk_6946560",
+  "plant_c6f9670",
+  "other_5732ad0",
+  "laptop_99c1230",
+  "box_3560290",
+  "couch_e611690",
+  "other_038a4e0",
+  "other_1f05190",
+  "other_412fa30",
+  "other_852d170",
+  "other_e669de0",
+  "other_ec20730",
+  "other_f8db7a0",
+  "plant_1f3dbf0",
+  "plant_4898480",
+  "plant_c086ae0"
+ ],
+ "samples": 8,
+ "items": {
+  "lit_2": {
+   "shape": "box",
+   "size": [
+    0.0841,
+    0.0202,
+    0.0562
+   ],
+   "mass": 0.4,
+   "rgba": [
+    0.15,
+    0.5,
+    0.4,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book",
+    "obj": "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book/model.obj",
+    "tex": "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book/texture.png",
+    "scale": 0.8,
+    "pos": [
+     -0.084172,
+     0.0028380000000000002,
+     -0.00038080000000002834
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book/model_collision_0.obj"
+    ],
+    "half": [
+     0.0841,
+     0.0202,
+     0.0562
+    ]
+   },
+   "real": "the diet book 'Eat to Live', the book Xiaoyu reserved, standing on its long edge"
+  },
+  "hist_1": {
+   "shape": "box",
+   "size": [
+    0.0841,
+    0.0202,
+    0.0562
+   ],
+   "mass": 0.4,
+   "rgba": [
+    0.6,
+    0.25,
+    0.15,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/GSO_book_red",
+    "obj": "/drawn/objects/GSO_book_red/model.obj",
+    "tex": "/drawn/objects/GSO_book_red/texture.png",
+    "scale": 0.8,
+    "pos": [
+     -0.084172,
+     0.0028380000000000002,
+     -0.00038080000000002834
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/GSO_book_red/model_collision_0.obj"
+    ],
+    "half": [
+     0.0841,
+     0.0202,
+     0.0562
+    ]
+   },
+   "real": "a paperback book, the nutrition guide volume one (red cover), standing on its long edge"
+  },
+  "hist_2": {
+   "shape": "box",
+   "size": [
+    0.0841,
+    0.0202,
+    0.0562
+   ],
+   "mass": 0.4,
+   "rgba": [
+    0.45,
+    0.3,
+    0.1,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/GSO_book_blue",
+    "obj": "/drawn/objects/GSO_book_blue/model.obj",
+    "tex": "/drawn/objects/GSO_book_blue/texture.png",
+    "scale": 0.8,
+    "pos": [
+     -0.084172,
+     0.0028380000000000002,
+     -0.00038080000000002834
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/GSO_book_blue/model_collision_0.obj"
+    ],
+    "half": [
+     0.0841,
+     0.0202,
+     0.0562
+    ]
+   },
+   "real": "a paperback book, the nutrition guide volume two (blue cover), standing on its long edge"
+  },
+  "art_1": {
+   "shape": "box",
+   "size": [
+    0.0841,
+    0.0202,
+    0.0562
+   ],
+   "mass": 1.2,
+   "friction": 0.4,
+   "rgba": [
+    0.85,
+    0.75,
+    0.2,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/GSO_book_green",
+    "obj": "/drawn/objects/GSO_book_green/model.obj",
+    "tex": "/drawn/objects/GSO_book_green/texture.png",
+    "scale": 0.8,
+    "pos": [
+     -0.084172,
+     0.0028380000000000002,
+     -0.00038080000000002834
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/GSO_book_green/model_collision_0.obj"
+    ],
+    "half": [
+     0.0841,
+     0.0202,
+     0.0562
+    ]
+   },
+   "real": "a thick cookbook (the big green book), 1.2 kg, glossy plastic jacket, standing on its long edge"
+  },
+  "bag_yu": {
+   "shape": "box",
+   "size": [
+    0.1,
+    0.05,
+    0.08
+   ],
+   "mass": 0.6,
+   "rgba": [
+    0.2,
+    0.3,
+    0.5,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Jansport_School_Backpack_Blue_Streak",
+    "obj": "/drawn/objects/Jansport_School_Backpack_Blue_Streak/model.obj",
+    "tex": "/drawn/objects/Jansport_School_Backpack_Blue_Streak/texture.png",
+    "scale": 0.35,
+    "pos": [
+     -0.004264749999999995,
+     -0.0008162000000000002,
+     -0.07995065
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": false,
+    "pieces": [
+     "/drawn/objects/Jansport_School_Backpack_Blue_Streak/model_collision_0.obj",
+     "/drawn/objects/Jansport_School_Backpack_Blue_Streak/model_collision_1.obj",
+     "/drawn/objects/Jansport_School_Backpack_Blue_Streak/model_collision_2.obj",
+     "/drawn/objects/Jansport_School_Backpack_Blue_Streak/model_collision_3.obj",
+     "/drawn/objects/Jansport_School_Backpack_Blue_Streak/model_collision_4.obj",
+     "/drawn/objects/Jansport_School_Backpack_Blue_Streak/model_collision_5.obj",
+     "/drawn/objects/Jansport_School_Backpack_Blue_Streak/model_collision_6.obj",
+     "/drawn/objects/Jansport_School_Backpack_Blue_Streak/model_collision_7.obj"
+    ],
+    "half": [
+     0.0626,
+     0.0646,
+     0.077
+    ]
+   },
+   "real": "Xiaoyu's blue school bag (she is at lunch)"
+  },
+  "lunchbox": {
+   "shape": "box",
+   "size": [
+    0.0687,
+    0.026,
+    0.055
+   ],
+   "mass": 0.3,
+   "rgba": [
+    0.85,
+    0.3,
+    0.3,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Olive_Kids_Game_On_Lunch_Box",
+    "obj": "/drawn/objects/Olive_Kids_Game_On_Lunch_Box/model.obj",
+    "tex": "/drawn/objects/Olive_Kids_Game_On_Lunch_Box/texture.png",
+    "scale": 0.5,
+    "pos": [
+     -0.0003402500000000003,
+     5.374999999999998e-05,
+     -0.0550025
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Olive_Kids_Game_On_Lunch_Box/model_collision_0.obj"
+    ],
+    "half": [
+     0.0687,
+     0.026,
+     0.055
+    ]
+   },
+   "real": "Xiaoyu's lunch box, left on the holds table"
+  },
+  "bottle": {
+   "shape": "cylinder",
+   "size": [
+    0.0305,
+    0.0777
+   ],
+   "mass": 0.5,
+   "rgba": [
+    0.75,
+    0.88,
+    0.98,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_multi_cleaner_bottle",
+    "obj": "/drawn/objects/PH_multi_cleaner_bottle/model.obj",
+    "tex": "/drawn/objects/PH_multi_cleaner_bottle/texture.png",
+    "scale": 0.68,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0777
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_multi_cleaner_bottle/model_collision_0.obj"
+    ],
+    "half": [
+     0.0301,
+     0.0305,
+     0.0777
+    ]
+   },
+   "real": "Mr. Qian's clear plastic water bottle with a yellow cap"
+  }
+ },
+ "people": {
+  "Song": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_01",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  },
+  "Qian": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_09",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  },
+  "Yu": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_03",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  }
+ },
+ "device": "CPU",
+ "threads": 16,
+ "share_meshes": true
+}
