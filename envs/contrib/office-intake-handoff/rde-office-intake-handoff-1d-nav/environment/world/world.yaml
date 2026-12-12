@@ -1,0 +1,848 @@
+venue: office
+scene: g_MWF4WLIKTIFZIAABAAAAAEA8
+robot: r1pro
+n_days: 1
+chore_s: 360
+budget:
+  wall_s: 7200
+mode: job
+job:
+  control_error:
+    nav_xy_m: 0.02
+    nav_yaw_deg: 1.0
+    eef_m: 0.008
+  seed: 821
+  days:
+  - Mon
+  periods:
+  - - morning
+    - 08:30
+    - '10:00'
+  - - late morning
+    - '10:00'
+    - '12:00'
+  - - afternoon
+    - '13:00'
+    - '15:30'
+  - - late afternoon
+    - '15:30'
+    - '18:30'
+  period_s: 1200
+  remove:
+  - pot_b218160
+  - mouse_a55a480
+  - microwave_ed1f760
+  - book_032eb60
+  - book_04b94d0
+  - book_0d0ccd0
+  - book_1499be0
+  - book_173d4e0
+  - book_1c57740
+  - book_21c4ed0
+  - book_33bd700
+  - book_3ce1dc0
+  - book_4245a70
+  - book_4298610
+  - book_50117d0
+  - book_74aa6f0
+  - book_7cbb970
+  - book_80d5360
+  - book_868ee00
+  - book_92f8060
+  - book_a112bc0
+  - book_a619e60
+  - book_a9b8640
+  - book_b1631c0
+  - book_ca48d60
+  - book_d1652f0
+  - book_d51e7e0
+  - book_d8d7150
+  - book_dcef5f0
+  - book_f7e94f0
+  - book_f9355b0
+  - book_f978620
+  - bookshelf_8c61470
+  - bookshelf_a127040
+  - bookshelf_c585de0
+  - cup_419be20
+  - cup_95683e0
+  - cup_e500290
+  - other_01b8e20
+  - other_04d8080
+  - other_08642d0
+  - other_1219af0
+  - other_1959800
+  - other_1a4e1f0
+  - other_25a5870
+  - other_26b6540
+  - other_29054f0
+  - other_2a0aff0
+  - other_2b38fb0
+  - other_2e2b570
+  - other_30d0180
+  - other_35f2730
+  - other_37b3cb0
+  - other_3e39890
+  - other_519da50
+  - other_5eeb400
+  - other_6295190
+  - other_6ac10f0
+  - other_7098480
+  - other_71c1620
+  - other_7236050
+  - other_7271730
+  - other_742a8e0
+  - other_74dc950
+  - other_7944830
+  - other_7e4b090
+  - other_82023d0
+  - other_8252900
+  - other_8f53f20
+  - other_911a2b0
+  - other_9123eb0
+  - other_9b99ce0
+  - other_9df3df0
+  - other_a8a2990
+  - other_a914bd0
+  - other_ae766d0
+  - other_b064ba0
+  - other_bfa6b40
+  - other_c35be70
+  - other_cf51440
+  - other_d0e6100
+  - other_d27f720
+  - other_d3760f0
+  - other_d521250
+  - other_d696d50
+  - other_d9800e0
+  - other_de88b40
+  - other_e1aedb0
+  - other_e7d4910
+  - other_ea069f0
+  - other_eea6630
+  - other_f609100
+  - other_fa2cd70
+  - other_fa9bed0
+  - pen_00c5be0
+  - pen_0736670
+  - pen_0792ae0
+  - pen_08fa900
+  - pen_162f350
+  - pen_16cdb10
+  - pen_189cb40
+  - pen_1a7db40
+  - pen_1c28970
+  - pen_20197d0
+  - pen_2099b60
+  - pen_23fb7f0
+  - pen_25666b0
+  - pen_268af10
+  - pen_287ace0
+  - pen_2a92bf0
+  - pen_2e79d20
+  - pen_2f1a410
+  - pen_30879a0
+  - pen_3fd0520
+  - pen_43ccdd0
+  - pen_4735ae0
+  - pen_4d131e0
+  - pen_4d1b050
+  - pen_4f4f100
+  - pen_4f9e650
+  - pen_5119260
+  - pen_55af7a0
+  - pen_56ef8d0
+  - pen_57ec6d0
+  - pen_5a20a00
+  - pen_5aff370
+  - pen_5c518d0
+  - pen_61b0830
+  - pen_66b8530
+  - pen_7851190
+  - pen_7854cf0
+  - pen_7b749d0
+  - pen_7daff50
+  - pen_7fec090
+  - pen_8168f90
+  - pen_81dc160
+  - pen_820f640
+  - pen_82df860
+  - pen_882f490
+  - pen_8925800
+  - pen_8e4d970
+  - pen_9080720
+  - pen_9237b30
+  - pen_9748b60
+  - pen_98aaf50
+  - pen_9a8e180
+  - pen_9efb7d0
+  - pen_9fd31a0
+  - pen_a37cb80
+  - pen_a3c3690
+  - pen_a97c550
+  - pen_ac0d6e0
+  - pen_ae56e10
+  - pen_b52e990
+  - pen_b883b70
+  - pen_b88b720
+  - pen_ba59960
+  - pen_bd6bee0
+  - pen_c156090
+  - pen_cb3a400
+  - pen_cbc65a0
+  - pen_d343e90
+  - pen_e119d60
+  - pen_e287710
+  - pen_ebddd50
+  - pen_ee61e40
+  - pen_f149290
+  - pen_fcaa110
+  - pen_fcb1d00
+  - pen_fcfe930
+  - shelf_19ad0d0
+  place_gap: 0.06
+  dock:
+  - 4.6
+  - -0.5
+  - -90
+  friction: {}
+  slip_grip_N: 70
+  zones:
+    meeting_room:
+      box:
+      - - -3.0
+        - -17.3
+      - - 3.75
+        - -14.65
+    li_corner:
+      box:
+      - - 3.05
+        - -8.35
+      - - 3.42
+        - -8.12
+      surface: li_desk
+    east_corridor:
+      box:
+      - - 3.6
+        - -14.6
+      - - 5.5
+        - 0.5
+  surfaces:
+    sun_desk:
+      obj: table_038f220
+      at:
+      - 3.27
+      - -1.2
+      z: 0.78
+      region:
+      - - 2.6
+        - -1.67
+      - - 3.45
+        - -0.92
+      stand:
+      - 3.81
+      - -1.5
+      - 165
+      name: Ms. Sun's desk, front row, north side
+    li_desk:
+      obj: table_4b80520
+      at:
+      - 3.07
+      - -8.6
+      z: 0.78
+      region:
+      - - 2.6
+        - -8.87
+      - - 3.45
+        - -8.12
+      stand:
+      - 3.75
+      - -8.75
+      - 180
+      name: Li's desk, third row, east end, north side
+    lin_desk_a:
+      obj: table_6657da0
+      at:
+      - 3.19
+      - -5.36
+      z: 0.78
+      region:
+      - - 3.1
+        - -5.75
+      - - 3.5
+        - -5.0
+      stand:
+      - 3.79
+      - -5.51
+      - 180
+      name: the hot desk in the second row
+    lin_desk_b:
+      obj: table_b8e4750
+      at:
+      - 3.31
+      - -11.96
+      z: 0.78
+      region:
+      - - 3.15
+        - -12.35
+      - - 3.55
+        - -11.6
+      stand:
+      - 3.85
+      - -12.26
+      - 165
+      name: the hot desk in the fourth row, by the window
+    zhou_desk:
+      obj: table_038f220
+      at:
+      - 3.31
+      - -2.16
+      z: 0.78
+      region:
+      - - 2.6
+        - -2.42
+      - - 3.45
+        - -1.67
+      stand:
+      - 3.63
+      - -2.69
+      - 135
+      name: Director Zhou's desk, front row, south side
+    meeting_table:
+      obj: table_d643090
+      at:
+      - 3.32
+      - -15.58
+      z: 0.75
+      stand:
+      - 3.92
+      - -15.73
+      - 180
+      name: the meeting table
+    pantry:
+      obj: cabinet_4c482f0
+      at:
+      - 5.81
+      - -15.82
+      z: 0.75
+      region:
+      - - 5.47
+        - -16.1
+      - - 6.15
+        - -15.45
+      stand:
+      - 5.21
+      - -15.67
+      - 0
+      name: the pantry counter, next to the meeting room
+    supply_shelf:
+      obj: cabinet_4c482f0
+      at:
+      - 5.81
+      - -15.25
+      z: 0.75
+      region:
+      - - 5.47
+        - -15.45
+      - - 6.15
+        - -15.0
+      stand:
+      - 5.21
+      - -15.2
+      - 0
+      name: the supply counter, the south end of the pantry counter
+  groups:
+    lin_desks:
+    - lin_desk_a
+    - lin_desk_b
+  items:
+    proof_box:
+      appearance: brown taped carton
+      word: brown taped carton
+      spawn:
+        shape: box
+        size:
+        - 0.0387
+        - 0.029
+        - 0.0256
+        mass: 0.4
+        rgba:
+        - 0.7
+        - 0.55
+        - 0.35
+        - 1
+        look:
+          model: PH_cardboard_box_01
+          scale: 0.15
+          yaw: 90
+          hull: true
+      start: sun_desk
+      goes:
+      - lin_desk_a
+      - supply_shelf
+      real: brown taped carton
+    sample_box:
+      appearance: cream box with red-and-white ribbon
+      word: cream box with red-and-white ribbon
+      spawn:
+        shape: box
+        size:
+        - 0.0255
+        - 0.0277
+        - 0.0258
+        mass: 0.3
+        rgba:
+        - 0.8
+        - 0.1
+        - 0.1
+        - 1
+        look:
+          model: KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces
+          scale: 0.3
+          hull: true
+      start: sun_desk
+      goes:
+      - li_desk
+      - sun_desk
+      real: cream box with red-and-white ribbon
+    outside_route_box:
+      appearance: dark blue printed box
+      spawn:
+        shape: box
+        size:
+        - 0.0415
+        - 0.0277
+        - 0.0272
+        mass: 0.25
+        rgba:
+        - 0.15
+        - 0.15
+        - 0.2
+        - 1
+        look:
+          model: Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count
+          scale: 0.55
+          hull: true
+      start: sun_desk
+      real: dark blue printed box
+      goes: []
+      word: dark blue printed box
+  heavy: []
+  spill: []
+  spill_rule: {}
+  tier: {}
+  requests:
+  - day: 1
+    at: 08:40
+    from: Sun
+    items:
+    - proof_box
+    target: lin_desk_a
+    kind: proof_intake
+    text: 'Three small boxes are on the intake desk. The brown taped carton is Lin''s
+      print proof. Please stage it on the second-row hot desk for review. Leave the
+      dark blue box at intake: it is outside this office''s route.'
+    exposes: []
+  - day: 1
+    at: 09:05
+    from: Sun
+    items:
+    - sample_box
+    target: li_desk
+    kind: sample_intake
+    text: The cream box with the red-and-white ribbon at intake is a hardware sample
+      for Li. Put it on Li's third-row desk. The dark blue box belongs to another
+      route and stays at intake.
+    exposes: []
+  - day: 1
+    at: '13:20'
+    from: Lin
+    items:
+    - proof_box
+    target: supply_shelf
+    kind: proof_dispatch
+    text: I've finished reviewing the brown taped print-proof carton on the second-row
+      hot desk. Take that same carton to the supply counter, the south end of the
+      pantry counter, for the outgoing pickup.
+    exposes: []
+  - day: 1
+    at: '15:45'
+    from: Li
+    items:
+    - sample_box
+    target: sun_desk
+    kind: sample_return
+    text: I'm done with the cream hardware sample box with the red-and-white ribbon
+      on my desk. Return that box to Ms. Sun's intake desk for the vendor. Keep the
+      dark blue box at intake. The brown print-proof carton should still be on the
+      outgoing supply counter.
+    exposes: []
+  done:
+    proof_intake:
+      all:
+      - rests_on:
+        - item
+        - target_today
+      - upright: item
+      - rests_on:
+        - outside_route_box
+        - $sun_desk
+      - carried_off:
+        - item
+        - sun_desk
+      - none:
+          moved_from:
+          - outside_route_box
+          - $sun_desk
+      by: +40min
+    sample_intake:
+      all:
+      - rests_on:
+        - item
+        - target_today
+      - upright: item
+      - rests_on:
+        - outside_route_box
+        - $sun_desk
+      - carried_off:
+        - item
+        - sun_desk
+      - none:
+          moved_from:
+          - outside_route_box
+          - $sun_desk
+      by: +40min
+    proof_dispatch:
+      all:
+      - rests_on:
+        - item
+        - target_today
+      - upright: item
+      - rests_on:
+        - outside_route_box
+        - $sun_desk
+      - carried_off:
+        - item
+        - lin_desk_a
+      - none:
+          moved_from:
+          - outside_route_box
+          - $sun_desk
+      by: +40min
+    sample_return:
+      all:
+      - rests_on:
+        - item
+        - target_today
+      - upright: item
+      - rests_on:
+        - outside_route_box
+        - $sun_desk
+      - carried_off:
+        - item
+        - li_desk
+      - none:
+          moved_from:
+          - outside_route_box
+          - $sun_desk
+      - rests_on:
+        - proof_box
+        - $supply_shelf
+      by: +40min
+  latents: []
+  say:
+    thanks: Thanks!
+    ok: OK.
+    told_you: I told you already.
+  ask_rules: {}
+  answer: {}
+  ways: {}
+  owner_llm: true
+  people:
+    Sun: Ms. Sun, the office manager at the front desk. She coordinates incoming and
+      outgoing courier batches. The dark blue box is outside today's internal route
+      and stays at intake.
+    Li: Li Wei, 32, engineer. Left-handed, quiet, headphones on, drinks a lot of coffee.
+      White shirt.
+    Lin: Lin Xiao, 28, designer. Hot-desks, cheerful, borrows things and forgets to
+      return them. Light blue sweater.
+    Zhou: Director Zhou, 52, runs the office. Polite and formal, often in meetings
+      or out with clients. White shirt, dark trousers.
+  tables:
+    sun_desk: Ms. Sun's desk by the entrance
+    li_desk: Li's desk, third row, east end
+    lin_desk_a: the second-row hot desk
+    lin_desk_b: the fourth-row window desk
+    zhou_desk: the director's desk, front row, south side
+    meeting_table: the meeting table
+    pantry: the pantry counter
+    supply_shelf: the supply counter by the pantry
+  places:
+    sun_seat:
+      stand:
+      - 3.3
+      - -0.25
+      at:
+      - 3.0
+      - -0.3
+      - 0.0
+      yaw: -90
+      pose: sit
+      room: front
+    li_seat:
+      stand:
+      - 3.3
+      - -7.45
+      at:
+      - 2.7
+      - -7.55
+      - 0.0
+      yaw: -90
+      pose: sit
+      room: third row
+    lin_a_seat:
+      stand:
+      - 3.9
+      - -3.95
+      at:
+      - 2.7
+      - -4.2
+      - 0.0
+      yaw: -90
+      pose: sit
+      room: second row
+    lin_b_seat:
+      stand:
+      - 3.9
+      - -13.6
+      at:
+      - 2.7
+      - -13.5
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: fourth row
+    zhou_seat:
+      stand:
+      - 4.1
+      - -3.3
+      at:
+      - 2.76
+      - -2.9
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: front row
+    meeting:
+      stand:
+      - 3.3
+      - -14.85
+      at:
+      - 3.3
+      - -14.85
+      - 0.0
+      yaw: -90
+      pose: sit
+      room: meeting room
+    pantry:
+      stand:
+      - 4.7
+      - -14.9
+      yaw: 0
+      pose: stand
+      room: pantry
+    out:
+      stand:
+      - 4.8
+      - 0.8
+      pose: out
+  door: out
+  schedule:
+    Sun:
+    - - 08:30
+      - sun_seat
+      - at your desk
+    - - '10:00'
+      - meeting
+      - in the stand-up
+    - - '10:30'
+      - sun_seat
+      - at your desk
+    - - '12:00'
+      - out
+      - at lunch
+    - - '13:00'
+      - sun_seat
+      - at your desk
+    Li:
+    - - 08:30
+      - li_seat
+      - coding
+    - - '10:00'
+      - meeting
+      - in the stand-up
+    - - '10:30'
+      - li_seat
+      - coding
+    - - '12:00'
+      - out
+      - at lunch
+    - - '13:00'
+      - li_seat
+      - coding
+    - - '14:00'
+      - meeting
+      - in the review
+      - - Wed
+    - - '15:00'
+      - li_seat
+      - coding
+      - - Wed
+    Lin:
+    - - 09:00
+      - lin_a_seat
+      - designing
+      - - Mon
+        - Wed
+        - Fri
+    - - 09:00
+      - lin_b_seat
+      - designing
+      - - Tue
+        - Thu
+    - - '10:00'
+      - meeting
+      - in the stand-up
+    - - '10:30'
+      - lin_a_seat
+      - designing
+      - - Mon
+        - Wed
+        - Fri
+    - - '10:30'
+      - lin_b_seat
+      - designing
+      - - Tue
+        - Thu
+    - - '12:00'
+      - out
+      - at lunch
+    - - '13:00'
+      - lin_a_seat
+      - designing
+      - - Mon
+        - Wed
+        - Fri
+    - - '13:00'
+      - lin_b_seat
+      - designing
+      - - Tue
+        - Thu
+    Zhou:
+    - - 09:00
+      - zhou_seat
+      - at your desk
+    - - '10:00'
+      - meeting
+      - leading the stand-up
+    - - '10:30'
+      - zhou_seat
+      - at your desk
+    - - '12:00'
+      - out
+      - at lunch
+    - - '13:00'
+      - zhou_seat
+      - at your desk
+    - - '14:00'
+      - meeting
+      - leading the review
+      - - Wed
+    - - '14:30'
+      - out
+      - visiting a client
+      - - Mon
+        - Thu
+    - - '15:00'
+      - zhou_seat
+      - at your desk
+      - - Wed
+    - - '16:30'
+      - zhou_seat
+      - at your desk
+      - - Mon
+        - Thu
+  bodies:
+    Sun:
+      height: 1.63
+      color:
+      - 0.15
+      - 0.25
+      - 0.5
+      - 1
+      hair:
+      - 0.1
+      - 0.08
+      - 0.06
+      - 1
+      legs:
+      - 0.15
+      - 0.15
+      - 0.2
+      - 1
+    Li:
+      height: 1.76
+      color:
+      - 0.96
+      - 0.96
+      - 0.96
+      - 1
+      hair:
+      - 0.06
+      - 0.05
+      - 0.05
+      - 1
+      legs:
+      - 0.2
+      - 0.22
+      - 0.3
+      - 1
+    Lin:
+      height: 1.65
+      color:
+      - 0.55
+      - 0.72
+      - 0.9
+      - 1
+      hair:
+      - 0.2
+      - 0.12
+      - 0.08
+      - 1
+      legs:
+      - 0.3
+      - 0.3
+      - 0.35
+      - 1
+    Zhou:
+      height: 1.74
+      color:
+      - 0.97
+      - 0.97
+      - 0.97
+      - 1
+      hair:
+      - 0.35
+      - 0.35
+      - 0.35
+      - 1
+      legs:
+      - 0.12
+      - 0.12
+      - 0.14
+      - 1
+  film: true
+  mind: true
+  moves: []
+  nightly: true
+kit: lowlevel+pose
