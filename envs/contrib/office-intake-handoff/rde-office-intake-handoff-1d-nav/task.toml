@@ -2,7 +2,7 @@ schema_version = "1.3"
 multi_step_reward_strategy = "mean"
 
 [task]
-name = "rde-office-intake-handoff-1d-nav"
+name = "2018cx/rde-office-intake-handoff-1d-nav"
 description = "One office intake and handoff shift with two routed boxes and an unrelated box held at intake."
 keywords = ["embodied", "robot", "office", "logistics"]
 
