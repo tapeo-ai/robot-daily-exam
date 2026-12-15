@@ -1,0 +1,580 @@
+{
+ "venue": "hospital",
+ "scene": "/drawn/scenes/g_MWF4WLIKTIFZIAABAAAAABY8/scene.usdc",
+ "materials": "/drawn/scenes/g_MWF4WLIKTIFZIAABAAAAABY8/materials_512.json",
+ "light_scale": 0.0025,
+ "texture_limit": 512,
+ "hide": [
+  "hdr_sphere",
+  "person",
+  "curtain",
+  "door_a008a20__obj",
+  "door_a008a20__sm_",
+  "mesh_263702dc",
+  "mesh_60abcd",
+  "mesh_60ab7f",
+  "door_e49a930__obj",
+  "door_e49a930__sm_",
+  "mesh_60a983ce",
+  "mesh_60a95c"
+ ],
+ "robot": "/drawn/robots/r1pro",
+ "engine": "CYCLES",
+ "remove": [
+  "chair_1585970",
+  "other_0ae4480",
+  "other_b8799e0",
+  "other_d9bb0d0",
+  "other_32bcb60"
+ ],
+ "samples": 8,
+ "items": {
+  "disinfectant": {
+   "shape": "cylinder",
+   "size": [
+    0.0353,
+    0.0719
+   ],
+   "mass": 0.5,
+   "friction": 0.3,
+   "rgba": [
+    0.85,
+    0.95,
+    0.95,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_all_purpose_cleaner",
+    "obj": "/drawn/objects/PH_all_purpose_cleaner/model.obj",
+    "tex": "/drawn/objects/PH_all_purpose_cleaner/texture.png",
+    "scale": 0.45,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0719
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": false,
+    "pieces": [
+     "/drawn/objects/PH_all_purpose_cleaner/model_collision_0.obj",
+     "/drawn/objects/PH_all_purpose_cleaner/model_collision_1.obj",
+     "/drawn/objects/PH_all_purpose_cleaner/model_collision_2.obj",
+     "/drawn/objects/PH_all_purpose_cleaner/model_collision_3.obj"
+    ],
+    "half": [
+     0.0353,
+     0.0264,
+     0.0719
+    ]
+   },
+   "real": "a pink bottle of disinfectant cleaner, slippery on the outside"
+  },
+  "bowl_zhang": {
+   "shape": "cylinder",
+   "size": [
+    0.036,
+    0.0176
+   ],
+   "mass": 0.25,
+   "rgba": [
+    0.3,
+    0.55,
+    0.85,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS",
+    "obj": "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/model.obj",
+    "tex": "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/texture.png",
+    "scale": 0.8,
+    "pos": [
+     2.19999999999998e-05,
+     -9.599999999998499e-06,
+     -0.017576
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/model_collision_0.obj",
+     "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/model_collision_1.obj",
+     "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/model_collision_2.obj",
+     "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/model_collision_3.obj",
+     "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/model_collision_4.obj",
+     "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/model_collision_5.obj",
+     "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/model_collision_6.obj",
+     "/drawn/objects/45oz_RAMEKIN_ASST_DEEP_COLORS/model_collision_7.obj"
+    ],
+    "half": [
+     0.0359,
+     0.036,
+     0.0176
+    ]
+   },
+   "real": "Mr. Zhang's green bowl of broth"
+  },
+  "bowl_wu": {
+   "shape": "cylinder",
+   "size": [
+    0.0392,
+    0.0185
+   ],
+   "mass": 0.25,
+   "rgba": [
+    0.95,
+    0.8,
+    0.2,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Threshold_Ramekin_White_Porcelain",
+    "obj": "/drawn/objects/Threshold_Ramekin_White_Porcelain/model.obj",
+    "tex": "/drawn/objects/Threshold_Ramekin_White_Porcelain/texture.png",
+    "scale": 0.7,
+    "pos": [
+     -1.75000000000175e-06,
+     -4.199999999999343e-06,
+     -0.0184818
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_0.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_1.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_2.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_3.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_4.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_5.obj"
+    ],
+    "half": [
+     0.0392,
+     0.0391,
+     0.0185
+    ]
+   },
+   "real": "Mr. Wu's white bowl: isolation patient"
+  },
+  "bowl_wu_old": {
+   "shape": "cylinder",
+   "size": [
+    0.0392,
+    0.0185
+   ],
+   "mass": 0.1,
+   "rgba": [
+    0.95,
+    0.8,
+    0.2,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Threshold_Ramekin_White_Porcelain",
+    "obj": "/drawn/objects/Threshold_Ramekin_White_Porcelain/model.obj",
+    "tex": "/drawn/objects/Threshold_Ramekin_White_Porcelain/texture.png",
+    "scale": 0.7,
+    "pos": [
+     -1.75000000000175e-06,
+     -4.199999999999343e-06,
+     -0.0184818
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_0.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_1.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_2.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_3.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_4.obj",
+     "/drawn/objects/Threshold_Ramekin_White_Porcelain/model_collision_5.obj"
+    ],
+    "half": [
+     0.0392,
+     0.0391,
+     0.0185
+    ]
+   },
+   "real": "Mr. Wu's second white bowl; the two take turns, one at the bed, one waiting to be sterilised"
+  },
+  "pills_li": {
+   "shape": "cylinder",
+   "size": [
+    0.027,
+    0.0488
+   ],
+   "mass": 0.02,
+   "rgba": [
+    0.97,
+    0.97,
+    0.97,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Beta_Glucan",
+    "obj": "/drawn/objects/Beta_Glucan/model.obj",
+    "tex": "/drawn/objects/Beta_Glucan/texture.png",
+    "scale": 1.0,
+    "pos": [
+     3.500000000000031e-06,
+     1.3500000000001358e-05,
+     -0.048779
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Beta_Glucan/model_collision_0.obj",
+     "/drawn/objects/Beta_Glucan/model_collision_1.obj"
+    ],
+    "half": [
+     0.027,
+     0.0269,
+     0.0488
+    ]
+   },
+   "real": "a bottle with the morning tablets"
+  },
+  "pills_gao": {
+   "shape": "cylinder",
+   "size": [
+    0.027,
+    0.0488
+   ],
+   "mass": 0.02,
+   "rgba": [
+    0.97,
+    0.97,
+    0.97,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Beta_Glucan",
+    "obj": "/drawn/objects/Beta_Glucan/model.obj",
+    "tex": "/drawn/objects/Beta_Glucan/texture.png",
+    "scale": 1.0,
+    "pos": [
+     3.500000000000031e-06,
+     1.3500000000001358e-05,
+     -0.048779
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Beta_Glucan/model_collision_0.obj",
+     "/drawn/objects/Beta_Glucan/model_collision_1.obj"
+    ],
+    "half": [
+     0.027,
+     0.0269,
+     0.0488
+    ]
+   },
+   "real": "a bottle with the morning tablets"
+  },
+  "syrup": {
+   "shape": "box",
+   "size": [
+    0.0286,
+    0.0295,
+    0.0726
+   ],
+   "mass": 0.12,
+   "rgba": [
+    0.45,
+    0.25,
+    0.1,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Black_Elderberry_Syrup_54_oz_Gaia_Herbs",
+    "obj": "/drawn/objects/Black_Elderberry_Syrup_54_oz_Gaia_Herbs/model.obj",
+    "tex": "/drawn/objects/Black_Elderberry_Syrup_54_oz_Gaia_Herbs/texture.png",
+    "scale": 1.0,
+    "pos": [
+     2.599999999999998e-05,
+     1.4999999999997654e-06,
+     -0.072625
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Black_Elderberry_Syrup_54_oz_Gaia_Herbs/model_collision_0.obj"
+    ],
+    "half": [
+     0.0286,
+     0.0295,
+     0.0726
+    ]
+   },
+   "real": "a boxed glass bottle of elderberry cough syrup (real robot: plastic, count tip-overs)"
+  },
+  "vitamins": {
+   "shape": "cylinder",
+   "size": [
+    0.0352,
+    0.0627
+   ],
+   "mass": 0.08,
+   "rgba": [
+    0.9,
+    0.9,
+    0.95,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Quercetin_500",
+    "obj": "/drawn/objects/Quercetin_500/model.obj",
+    "tex": "/drawn/objects/Quercetin_500/texture.png",
+    "scale": 0.87,
+    "pos": [
+     5.654999999999619e-06,
+     1.653000000000144e-05,
+     -0.06269217
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Quercetin_500/model_collision_0.obj",
+     "/drawn/objects/Quercetin_500/model_collision_1.obj"
+    ],
+    "half": [
+     0.0352,
+     0.035,
+     0.0627
+    ]
+   },
+   "real": "a purple-labelled bottle of vitamins"
+  },
+  "tea_box": {
+   "shape": "box",
+   "size": [
+    0.0413,
+    0.0276,
+    0.0407
+   ],
+   "mass": 0.15,
+   "rgba": [
+    0.7,
+    0.85,
+    0.95,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count",
+    "obj": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/model.obj",
+    "tex": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/texture.png",
+    "scale": 0.55,
+    "pos": [
+     -2.447500000000158e-05,
+     -1.4299999999999036e-05,
+     -0.0406989
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/model_collision_0.obj"
+    ],
+    "half": [
+     0.0413,
+     0.0276,
+     0.0407
+    ]
+   },
+   "real": "a green box of jasmine tea"
+  },
+  "bottle": {
+   "shape": "cylinder",
+   "size": [
+    0.0305,
+    0.0777
+   ],
+   "mass": 0.5,
+   "rgba": [
+    0.75,
+    0.88,
+    0.98,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_multi_cleaner_bottle",
+    "obj": "/drawn/objects/PH_multi_cleaner_bottle/model.obj",
+    "tex": "/drawn/objects/PH_multi_cleaner_bottle/texture.png",
+    "scale": 0.68,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0777
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": false,
+    "pieces": [
+     "/drawn/objects/PH_multi_cleaner_bottle/model_collision_0.obj"
+    ],
+    "half": [
+     0.0301,
+     0.0305,
+     0.0777
+    ]
+   },
+   "real": "a clear plastic water bottle with a yellow cap"
+  },
+  "cup_li": {
+   "shape": "cylinder",
+   "size": [
+    0.0399,
+    0.0202
+   ],
+   "mass": 0.25,
+   "rgba": [
+    0.95,
+    0.85,
+    0.6,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_tea_set_01_1",
+    "obj": "/drawn/objects/PH_tea_set_01_1/model.obj",
+    "tex": "/drawn/objects/PH_tea_set_01_1/texture.png",
+    "scale": 0.6,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0202
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": false,
+    "pieces": [
+     "/drawn/objects/PH_tea_set_01_1/model_collision_0.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_1.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_2.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_3.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_4.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_5.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_6.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_7.obj"
+    ],
+    "half": [
+     0.0321,
+     0.0399,
+     0.0202
+    ]
+   },
+   "real": "Mrs. Li's flowered china cup"
+  }
+ },
+ "people": {
+  "He": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Female_01",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  },
+  "Xu": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Female_02",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  },
+  "Wang": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Professions/Medical_Male_01",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  },
+  "Zhang": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_09",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  },
+  "Li": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_03",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  },
+  "Wu": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_10",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  },
+  "Gao": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_05",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  }
+ },
+ "openings": [
+  {
+   "objects": [
+    "wall_24f4d20",
+    "wall_a9df9e0"
+   ],
+   "box": [
+    4.46,
+    -1.1,
+    0.0,
+    6.55,
+    -0.98,
+    2.2
+   ]
+  }
+ ],
+ "device": "CPU",
+ "threads": 16,
+ "share_meshes": true
+}
