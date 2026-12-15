@@ -557,18 +557,25 @@ html[data-lang="zh"] .spend-head h3 { font-weight: 600; letter-spacing: 0; }
 .pf .pf-t { fill: var(--ink-3); }
 .pf .pf-hint { fill: var(--ink-3); transition: opacity .2s; }
 .pf.has-sel .pf-hint { opacity: 0; }
-.pf .pf-front { fill: none; stroke: var(--red); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; transition: opacity .2s; }
+.pf .pf-front { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; transition: opacity .2s; }
 .pf.has-sel .pf-front { opacity: .4; }
+.pf .pf-under { fill: var(--red); opacity: .04; transition: opacity .2s; }
+.pf.has-sel .pf-under { opacity: .02; }
 .pf .pf-pt { transition: opacity .2s; }
 .pf .pf-pt.dim { opacity: .2; }
 .pf.has-sel .pf-pt.dim { opacity: .13; }
-.pf .pf-pt circle { fill: var(--surface); stroke: var(--c); stroke-width: 2; }
-.pf .pf-pt.on circle { fill: var(--c); stroke: var(--surface); }
-.pf .pf-pt.unv circle { stroke-width: 1.7; stroke-dasharray: 2.7 2.5; }
-.pf .pf-pt.unv .pf-name .n { fill: var(--ink-2); }
-.pf .pf-name .n { font: 600 13.5px var(--sans); fill: var(--ink); }
-.pf .pf-pt.on .pf-name .n { font-weight: 700; }
+.pf .pf-pt .mk { fill: var(--surface); stroke: var(--c); stroke-width: 2; stroke-linejoin: round; transition: opacity .2s; }
+.pf .pf-pt.on .mk { fill: var(--c); stroke: var(--surface); }
+.pf .pf-pt.unv .mk { stroke-width: 1.7; stroke-dasharray: 2.7 2.5; }
+/* one model under two harnesses: a thin line in the lab's colour from one point to the other */
+.pf .pf-link { stroke: var(--c); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: .1 4.6; opacity: .85; transition: opacity .2s; }
+.pf .pf-link.dim { opacity: .12; }
+.pf.has-sel .pf-link { opacity: .12; }
+.pf .pf-name { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.pf .pf-name .n { font: 500 13.5px var(--sans); fill: var(--ink-2); }
+.pf .pf-pt.on .pf-name .n { font-weight: 650; fill: var(--ink); }
 .pf .pf-harness { font: 400 12px var(--mono); fill: var(--ink-2); }
+.pf .pf-name .pf-harness { font-size: 11.5px; }
 .pf .pf-call .pf-harness { font-size: 13px; }
 .pf .pf-pt.sel .pf-name, .pf .pf-pt.sel .pf-lead { opacity: 0; }
 .pf .pf-name .v { font: 500 11.5px var(--mono); fill: var(--ink-3); font-variant-numeric: tabular-nums; }
@@ -592,7 +599,7 @@ html[data-lang="zh"] .spend-head h3 { font-weight: 600; letter-spacing: 0; }
 .pf .tip b { margin-bottom: 0; font: 600 14px/1.4 var(--sans); letter-spacing: normal; text-transform: none; color: var(--paper); }
 .pf .tip .pf-harness, .pf .tip .pf-mode { color: var(--paper-2); }
 .pf .tip .pf-mode { display: block; margin: 2px 0 6px; font: 400 11px/1.4 var(--mono); }
-.pf-leg { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; }
+.pf-leg { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 30px; margin-top: 10px; }
 .pf-orgs { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -10px; }
 .pf-orgs button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 999px; font: 500 11.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); transition: background .2s, color .2s; }
 .pf-orgs button:hover { background: rgba(22, 21, 15, .07); color: var(--ink); }
@@ -603,6 +610,7 @@ html[data-lang="zh"] .spend-head h3 { font-weight: 600; letter-spacing: 0; }
 .pf-key i.o { background: none; box-shadow: inset 0 0 0 1.5px var(--ink-2); }
 .pf-key i.l { width: 22px; height: 0; border-radius: 0; background: none; border-top: 2px solid var(--red); }
 .pf-key i.u { background: none; border: 1.5px dashed var(--ink-2); }
+.pf-key i.k { width: 22px; height: 0; border-radius: 0; background: none; border-top: 2px dotted var(--ink-3); }
 .pf-key > span[hidden] { display: none; }
 .plot .cross { stroke: var(--ink); stroke-width: 1; opacity: 0; shape-rendering: crispEdges; }
 .plot.hot .cross { opacity: .5; }

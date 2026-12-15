@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/img/mark.svg?v=20261210b" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=20261211b">
+<link rel="stylesheet" href="assets/css/main.css?v=20261215c">
 <script>
 /* language before first paint: English, unless the visitor chose Chinese before (the switch in the bar) or the address says ?lang=zh */
 (function () {
@@ -237,15 +237,15 @@
       <p class="eyebrow"><b>04</b><span lang="zh">排行榜</span><span lang="en">Leaderboard</span></p>
       <h2><span lang="zh">得分与费用、用时</span><span lang="en">Score against cost and latency</span></h2>
       <p class="lead">
-        <span lang="zh">8 个模型，6 个场景，每个场景考十天。成绩默认展示 <code>motors</code> 模式，可切换到 <code>nav</code>。得分取十天平均，满分 100。</span>
-        <span lang="en">Eight models, six scenes, ten days in each. Results are shown for the <code>motors</code> mode, with <code>nav</code> one switch away. Scores are ten-day means out of 100.</span>
+        <span lang="zh">六个场景，每个场景考十天。成绩默认展示 <code>motors</code> 模式，可切换到 <code>nav</code>。得分取十天平均，满分 100。</span>
+        <span lang="en">Six scenes, ten days in each. Results are shown for the <code>motors</code> mode, with <code>nav</code> one switch away. Scores are ten-day means out of 100.</span>
       </p>
     </header>
 
     <div class="board reveal">
       <div class="spend" id="board-spend" hidden>
         <header class="spend-head">
-          <p><span lang="zh">每个点是一个模型：越靠上得分越高，越靠左费用越低或用时越短。红线是帕累托前沿，线上的模型，没有其他模型能以更低的费用或更短的用时取得更高的得分。点击一个模型，可查看它的各项数据。</span><span lang="en">Each point is a model: higher is a better score, further left is lower cost or lower latency. The red line is the Pareto frontier. For a model on it, no other model scores higher for less. Click a model for its numbers.</span></p>
+          <p><span lang="zh">每个点是一个模型在一种智能体框架下的结果，框架写在模型名下方，同一模型的结果以虚线相连。越靠上得分越高，越靠左费用越低或用时越短。红色曲线是帕累托前沿，线上的模型，没有其他模型能以更低的费用或更短的用时取得更高的得分。点击一个模型，可查看它的各项数据。</span><span lang="en">Each point is a model under one agent harness, named under the model. A dotted line joins the results of one model. Higher is a better score, further left is lower cost or lower latency. The red curve is the Pareto frontier. For a model on it, no other model scores higher for less. Click a model for its numbers.</span></p>
         </header>
         <div class="pf-bar">
           <div class="pf-ctl">
@@ -261,7 +261,7 @@
           <div class="plot pf" id="spend-plot"></div>
           <figcaption class="pf-leg">
             <div class="pf-orgs" id="spend-orgs"></div>
-            <div class="pf-key"><span><i></i><span lang="zh">前沿上的模型</span><span lang="en">on the frontier</span></span><span><i class="o"></i><span lang="zh">其他模型</span><span lang="en">other models</span></span><span><i class="l"></i><span lang="zh">帕累托前沿</span><span lang="en">Pareto frontier</span></span><span class="k-unv" hidden><i class="u"></i><span lang="zh">未核验</span><span lang="en">unverified</span></span></div>
+            <div class="pf-key"><span><i></i><span lang="zh">前沿上的模型</span><span lang="en">on the frontier</span></span><span><i class="o"></i><span lang="zh">其他模型</span><span lang="en">other models</span></span><span><i class="l"></i><span lang="zh">帕累托前沿</span><span lang="en">Pareto frontier</span></span><span class="k-link" hidden><i class="k"></i><span lang="zh">同一模型，不同框架</span><span lang="en">same model, another harness</span></span><span class="k-unv" hidden><i class="u"></i><span lang="zh">未核验</span><span lang="en">unverified</span></span></div>
           </figcaption>
         </figure>
         <p class="board-note"><span lang="zh">得分、费用和用时均为六个场景的平均。费用按公开价格和实际用量估算。</span><span lang="en">Score, cost and latency are means of the six scenes. Latency is the wall-clock time of one day, from start to hand-in. Cost is estimated from list prices and logged usage.</span></p>
@@ -424,6 +424,6 @@ harbor upload runs/&lt;name&gt; --public</code></pre><button class="copy" type="
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20261211b" defer></script>
+<script src="assets/js/main.js?v=20261215c" defer></script>
 </body>
 </html>

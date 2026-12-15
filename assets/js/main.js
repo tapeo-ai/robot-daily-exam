@@ -998,6 +998,7 @@
       var orgs = [], orgColor = {}, pfHues = ['var(--ink)', 'var(--s2)', 'var(--s5)', 'var(--s3)', 'var(--s4)', 'var(--s6)', 'var(--s7)', 'var(--s8)'];
       lb.models.forEach(function (mo) { var o = mo.org || ''; if (orgs.indexOf(o) < 0) { orgColor[o] = pfHues[orgs.length % pfHues.length]; orgs.push(o); } });
       var hue = function (mo) { return orgColor[mo.org || '']; };
+      var pfLinkKey = $('.k-link', board);
       var pfAxes = {
         usd: {
           f: usd, fmt: fmtUsd, name: { zh: '费用', en: 'Cost' },
@@ -1011,9 +1012,9 @@
         }
       };
       /* both modes share the axes, so nothing jumps when the mode changes */
-      var pfTop = 50;
+      var pfTop = 20;
       var pfFit = function () {
-      pfTop = 50;
+      pfTop = 20;
       Object.keys(pfAxes).forEach(function (id) {
         var ax = pfAxes[id], xs = [];
         lb.modes.forEach(function (k) {
@@ -1048,8 +1049,7 @@
       var pfState = function () {
         var ax = pfAxes[pfX], best = -1, front = [];
         var set = models.map(function (mo) {
-          var harness = modelHarness(mo).toLowerCase().replace(/\s+/g, '-');
-          return { m: mo, harness: harness, x: ax.f(mo, pfMode), y: meanAll(mo, pfMode), on: false };
+          return { m: mo, harness: modelHarness(mo), base: mo.modelId || mo.id, x: ax.f(mo, pfMode), y: meanAll(mo, pfMode), on: false };
         }).filter(function (q) { return q.x > 0 && q.y != null; });
         set.slice().sort(function (p, q) { return p.x - q.x || q.y - p.y; }).forEach(function (q) { if (!q.m.unv && q.y > best) { best = q.y; q.on = true; front.push(q); } });
         return { ax: ax, set: set, front: front };
@@ -1075,17 +1075,23 @@
         var slim = W < 520;   /* a phone: names only, the numbers come with a tap */
         var m = { l: slim ? 36 : 44, r: slim ? 12 : 20, t: 28, b: 46 }, iw = W - m.l - m.r, ih = H - m.t - m.b, floor = m.t + ih;
         /* zero sits a little above the floor, so a model near zero still has room for its name */
-        var X = function (v) { return m.l + iw * sc.pos(v); }, Y = function (v) { return m.t + (ih - 30) * (1 - v / pfTop); };
+        /* with the log switch on, the score axis is logarithmic too (log(1 + v), so that zero has a place):
+           most scores are small next to the best ones, and on an even axis they would all sit in one thin band */
+        var yf = function (v) { return pfLog ? Math.log(1 + Math.max(0, v)) : v; };
+        var X = function (v) { return m.l + iw * sc.pos(v); }, Y = function (v) { return m.t + (ih - 30) * (1 - yf(v) / yf(pfTop)); };
         var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': (zh ? '得分与' + ax.name.zh : 'Score against ' + ax.name.en.toLowerCase()) + ' · ' + pfMode }, plot);
-        for (var v = 0; v <= pfTop; v += 10) {
+        var yt = [];
+        for (var v = 0; v <= pfTop; v += 10) yt.push(v);
+        if (pfLog) yt = [0, 1, 2, 5, 10, 20, 50, 100].filter(function (v) { return v <= pfTop; });
+        yt.forEach(function (v) {
           el('line', { class: 'grid', x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, svg);
           el('text', { class: 'axis', x: m.l - 10, y: Y(v) + 3.5, 'text-anchor': 'end' }, svg).textContent = v;
-        }
+        });
         sc.ticks.forEach(function (v) {
           el('line', { class: 'grid', x1: X(v), x2: X(v), y1: m.t, y2: floor }, svg);
           el('text', { class: 'axis', x: X(v), y: floor + 17, 'text-anchor': 'middle' }, svg).textContent = sc.tick(v);
         });
-        el('text', { class: 'axis pf-t', x: 0, y: 12 }, svg).textContent = zh ? '得分（满分 100）' : 'score (out of 100)';
+        el('text', { class: 'axis pf-t', x: 0, y: 12 }, svg).textContent = (zh ? '得分（满分 100）' : 'score (out of 100)') + (pfLog ? (zh ? '，对数刻度' : ', log scale') : '');
         el('text', { class: 'axis pf-t', x: W - m.r, y: floor + 38, 'text-anchor': 'end' }, svg).textContent = ax.cap[L] + (isLog ? (zh ? '，对数刻度' : ', log scale') : '');
         var hint = slim ? null : el('text', { class: 'axis pf-hint', x: m.l + 10, y: m.t + 16 }, svg);
         if (hint) hint.textContent = ax.hint[L];
@@ -1100,18 +1106,52 @@
           var n = Math.max(1, Math.round((Math.abs(x2 - x1) + Math.abs(y2 - y1)) / 7));
           for (var i = 0; i <= n; i++) { var x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n; boxes.push([x - 3, y - 3, x + 3, y + 3]); }
         };
-        var d = '', px = 0, py = 0;
-        st.front.forEach(function (q, i) {
-          if (i) { d += 'H' + q.cx.toFixed(1) + 'V' + q.cy.toFixed(1); along(px, py, q.cx, py); along(q.cx, py, q.cx, q.cy); }
-          else d = 'M' + q.cx.toFixed(1) + ' ' + q.cy.toFixed(1);
-          px = q.cx; py = q.cy;
-        });
-        d += 'H' + (W - m.r); along(px, py, W - m.r, py);
+        /* the frontier: a smooth curve through its points that never turns back down (a monotone cubic),
+           running level from the last one to the edge */
+        var d = (function (fp) {
+          var n = fp.length, sl = [], tg = [], i, out, f1 = function (v) { return v.toFixed(1); };
+          if (!n) return '';
+          for (i = 0; i < n - 1; i++) sl.push((fp[i + 1].cy - fp[i].cy) / ((fp[i + 1].cx - fp[i].cx) || 1e-6));
+          for (i = 0; i < n; i++) tg.push(n < 2 || i === n - 1 ? 0 : i === 0 ? sl[0] : sl[i - 1] * sl[i] <= 0 ? 0 : (sl[i - 1] + sl[i]) / 2);
+          for (i = 0; i < n - 1; i++) {
+            if (!sl[i]) { tg[i] = tg[i + 1] = 0; continue; }
+            var a = tg[i] / sl[i], b = tg[i + 1] / sl[i], s2 = a * a + b * b;
+            if (s2 > 9) { var k = 3 / Math.sqrt(s2); tg[i] = k * a * sl[i]; tg[i + 1] = k * b * sl[i]; }
+          }
+          out = 'M' + f1(fp[0].cx) + ' ' + f1(fp[0].cy);
+          for (i = 0; i < n - 1; i++) {
+            var p0 = fp[i], p1 = fp[i + 1], h = (p1.cx - p0.cx) / 3;
+            var c = [p0.cx, p0.cy, p0.cx + h, p0.cy + tg[i] * h, p1.cx - h, p1.cy - tg[i + 1] * h, p1.cx, p1.cy];
+            out += 'C' + f1(c[2]) + ' ' + f1(c[3]) + ' ' + f1(c[4]) + ' ' + f1(c[5]) + ' ' + f1(c[6]) + ' ' + f1(c[7]);
+            var at = function (u) {
+              var v = 1 - u;
+              return [v * v * v * c[0] + 3 * v * v * u * c[2] + 3 * v * u * u * c[4] + u * u * u * c[6], v * v * v * c[1] + 3 * v * v * u * c[3] + 3 * v * u * u * c[5] + u * u * u * c[7]];
+            };
+            for (var s = 0; s < 10; s++) { var e0 = at(s / 10), e1 = at((s + 1) / 10); along(e0[0], e0[1], e1[0], e1[1]); }   /* names keep off the curve */
+          }
+          along(fp[n - 1].cx, fp[n - 1].cy, W - m.r, fp[n - 1].cy);
+          return out + 'H' + (W - m.r);
+        })(st.front);
+        if (st.front.length) el('path', { class: 'pf-under', d: d + 'V' + floor + 'H' + st.front[0].cx.toFixed(1) + 'Z' }, svg);   /* a light tint over what the frontier beats */
         el('path', { class: 'pf-front', d: d }, svg);
+        /* one model under several harnesses: a dotted line joins its points */
+        var fam = {}, links = [], gLink = el('g', {}, svg);
+        set.forEach(function (q) { (fam[q.base] = fam[q.base] || []).push(q); });
+        Object.keys(fam).forEach(function (b) {
+          var f = fam[b].slice().sort(function (p, q) { return p.x - q.x; });
+          /* on a phone there is no room for every name: one per model, the one on the frontier or else the best; a tap tells the others */
+          var head = f.slice().sort(function (p, q) { return (q.on ? 1 : 0) - (p.on ? 1 : 0) || q.y - p.y; })[0];
+          f.forEach(function (q) { q.named = !slim || q.on || q === head; });
+          for (var i = 1; i < f.length; i++) {
+            links.push({ a: f[i - 1], b: f[i], el: el('line', { class: 'pf-link', x1: f[i - 1].cx.toFixed(1), y1: f[i - 1].cy.toFixed(1), x2: f[i].cx.toFixed(1), y2: f[i].cy.toFixed(1), style: '--c:' + hue(f[i].m) }, gLink) });
+            along(f[i - 1].cx, f[i - 1].cy, f[i].cx, f[i].cy);
+          }
+        });
+        if (pfLinkKey) pfLinkKey.hidden = !links.length;
         /* the points, the frontier's on top */
         set.slice().sort(function (p, q) { return (p.on ? 1 : 0) - (q.on ? 1 : 0); }).forEach(function (q) {
           q.g = el('g', { class: 'pf-pt' + (q.on ? ' on' : '') + (q.m.unv ? ' unv' : ''), 'data-m': q.m.id, style: '--c:' + hue(q.m) }, svg);
-          el('circle', { cx: q.cx.toFixed(1), cy: q.cy.toFixed(1), r: q.on ? 6.5 : 5 }, q.g);
+          el('circle', { class: 'mk', cx: q.cx.toFixed(1), cy: q.cy.toFixed(1), r: q.on ? 7 : 5.5 }, q.g);
         });
         var gCall = el('g', {}, svg);
         /* by each point its name, and for the frontier its number too, placed where they touch neither a point, the frontier nor another name:
@@ -1126,17 +1166,16 @@
           /* above and below, the name may also slide sideways */
           [-.38, -.2, .2, .38].forEach(function (sl, i) { spots.push([0, -r, r, 5 + i, sl]); spots.push([0, r, r, 5 + i, sl]); });
         });
-        var labs = set.map(function (q, qi) {
-          var tx = el('text', { class: 'pf-name' }, q.g), w = 0;
-          writeModelLabel(el('tspan', { class: 'n' }, tx), q);
-          if (q.on && !slim) el('tspan', { class: 'v', dx: 7 }, tx).textContent = ax.fmt(q.x);
-          try { w = tx.getBBox().width; } catch (e) {}
-          if (w > W - 10) {
-            w = W - 10;
-            tx.setAttribute('textLength', w);
-            tx.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-          }
-          return { q: q, i: qi, tx: tx, w: w || tx.textContent.length * 7, h: 16 };
+        var labs = [];
+        set.forEach(function (q, qi) {
+          if (!q.named) return;
+          var tx = el('text', { class: 'pf-name' }, q.g), w = 0, w2 = 0;
+          var l1 = el('tspan', {}, tx), l2 = q.harness ? el('tspan', { class: 'pf-harness', dy: 14 }, tx) : null;
+          el('tspan', { class: 'n' }, l1).textContent = q.m.name;
+          if (q.on && !slim) el('tspan', { class: 'v', dx: 7 }, l1).textContent = ax.fmt(q.x);
+          if (l2) l2.textContent = q.harness;
+          try { w = l1.getComputedTextLength() + (q.on && !slim ? 7 : 0); w2 = l2 ? l2.getComputedTextLength() : 0; } catch (e) {}
+          labs.push({ q: q, i: qi, tx: tx, l1: l1, l2: l2, w: Math.max(w, w2) || q.m.name.length * 7, h: l2 ? 30 : 16 });
         });
         var lead = function (q, b) {   /* from the point to the nearest edge of its name */
           var x = Math.max(b[0] + 3, Math.min(b[2] - 3, q.cx)), y = Math.max(b[1] + 2, Math.min(b[3] - 2, q.cy));
@@ -1192,7 +1231,8 @@
           var L = o[0], pick = o[1], q = L.q;
           var x = pick.sx > 0 ? pick.bx - L.w / 2 : pick.sx < 0 ? pick.bx + L.w / 2 : pick.bx;
           L.tx.setAttribute('text-anchor', pick.sx > 0 ? 'start' : pick.sx < 0 ? 'end' : 'middle');
-          L.tx.setAttribute('x', x.toFixed(1)); L.tx.setAttribute('y', (pick.by + 4.5).toFixed(1));
+          L.l1.setAttribute('x', x.toFixed(1)); if (L.l2) L.l2.setAttribute('x', x.toFixed(1));
+          L.tx.setAttribute('y', (pick.by - L.h / 2 + 12.5).toFixed(1));
           if (pick.r > 14) {
             var l = lead(q, pick.b);
             q.g.insertBefore(el('line', { class: 'pf-lead', x1: l[0].toFixed(1), y1: l[1].toFixed(1), x2: l[2].toFixed(1), y2: l[3].toFixed(1) }), L.tx);
@@ -1216,7 +1256,7 @@
             el('circle', { class: 'arc a' + i, cx: cx.toFixed(1), cy: cy.toFixed(1), r: RING[i], pathLength: 100, transform: 'rotate(-90 ' + c + ')',
               'stroke-dasharray': (Math.max(.012, Math.min(1, r[2] || 0)) * 100).toFixed(1) + ' 100' }, g);
           });
-          el('circle', { class: 'dot', cx: cx.toFixed(1), cy: cy.toFixed(1), r: 7, style: 'fill:' + hue(s.m) }, g);
+          el('circle', { class: 'dot', cx: cx.toFixed(1), cy: cy.toFixed(1), r: 7.5, style: 'fill:' + hue(s.m) }, g);
           /* the numbers, on the side with more room */
           var back = el('rect', { class: 'bg', rx: 6 }, g), tx = rows.map(function (r) {
             var t = el('text', { class: 'row' }, g);
@@ -1251,12 +1291,15 @@
           nm.setAttribute('y', (cy + 60 <= floor ? cy + 57 : cy - 47).toFixed(1));
         };
         pfApply = function () {
-          var s = pfFind(st, pfSel);
+          var s = pfFind(st, pfSel), hot = pfFind(st, pfHot);
           plot.classList.toggle('has-sel', !!s);
           set.forEach(function (q) {
-            var dim = s ? q !== s && q.m.id !== pfHot : pfHot ? q.m.id !== pfHot : !!pfOrg && (q.m.org || '') !== pfOrg;
+            /* pointing at a model keeps its other harness in view too */
+            var dim = s ? q !== s && q.m.id !== pfHot : hot ? q.base !== hot.base : !!pfOrg && (q.m.org || '') !== pfOrg;
+            q.dim = dim;
             q.g.classList.toggle('dim', dim); q.g.classList.toggle('sel', q === s);
           });
+          links.forEach(function (l) { l.el.classList.toggle('dim', l.a.dim || l.b.dim); });
           if (s !== shown) { shown = s; call(s); }
         };
         pfApply();
@@ -1311,7 +1354,7 @@
         pfXs.innerHTML = Object.keys(pfAxes).filter(function (id) { return !pfAxes[id].none; }).map(function (id) {
           return '<button type="button" role="tab" data-x="' + id + '" aria-selected="' + (id === pfX) + '">' + pfAxes[id].name[L] + '</button>';
         }).join('');
-        pfLogBtn.hidden = pfX !== 'usd'; pfLogBtn.setAttribute('aria-pressed', pfLog);
+        pfLogBtn.hidden = false; pfLogBtn.setAttribute('aria-pressed', pfLog);   /* the switch is for both axes; time alone stays even */
         pfOrgs.innerHTML = orgs.filter(function (o) { return o && models.some(function (mo) { return (mo.org || '') === o; }); }).map(function (o) {
           return '<button type="button" data-o="' + esc(o) + '" style="--c:' + orgColor[o] + '"><i></i>' + esc(o) + '</button>';
         }).join('');
