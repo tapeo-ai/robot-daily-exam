@@ -1,0 +1,40 @@
+schema_version = "1.3"
+multi_step_reward_strategy = "mean"
+
+[task]
+name = "robot-daily-exam/supermarket-cold-chain-rotation-1d-nav"
+description = "One day in a candidate Robot Daily Exam environment"
+keywords = ["embodied", "robot"]
+
+[metadata]
+world = "world.yaml"
+memory = "keep"
+days = 1
+render = "blender"
+
+[environment]
+build_timeout_sec = 5400
+allow_internet = true
+
+[agent]
+timeout_sec = 43800
+
+[verifier]
+timeout_sec = 300
+
+[[steps]]
+name = "d1"
+
+[[steps.artifacts]]
+source = "/world_logs/d1"
+service = "world"
+destination = "world/d1"
+
+[[steps.artifacts]]
+source = "/home/robot"
+destination = "workspace"
+
+[[steps.artifacts]]
+source = "/world_logs/life.json"
+service = "world"
+destination = "world/life.json"
