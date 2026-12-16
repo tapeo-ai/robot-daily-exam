@@ -1145,9 +1145,9 @@
         set.forEach(function (q) { (fam[q.base] = fam[q.base] || []).push(q); });
         Object.keys(fam).forEach(function (b) {
           var f = fam[b].slice().sort(function (p, q) { return p.x - q.x; });
-          /* on a phone there is no room for every name: one per model, the one on the frontier or else the best; a tap tells the others */
+          /* the one name a model keeps when there is no room for all of its harnesses: the frontier one, or its best */
           var head = f.slice().sort(function (p, q) { return (q.on ? 1 : 0) - (p.on ? 1 : 0) || q.y - p.y; })[0];
-          f.forEach(function (q) { q.named = !slim || q.on || q === head; });
+          f.forEach(function (q) { q.head = q === head; q.fam = f.length; });
           for (var i = 1; i < f.length; i++) {
             links.push({ a: f[i - 1], b: f[i], el: el('line', { class: 'pf-link', x1: f[i - 1].cx.toFixed(1), y1: f[i - 1].cy.toFixed(1), x2: f[i].cx.toFixed(1), y2: f[i].cy.toFixed(1), style: '--c:' + hue(f[i].m) }, gLink) });
             along(f[i - 1].cx, f[i - 1].cy, f[i].cx, f[i].cy);
@@ -1172,24 +1172,31 @@
           /* above and below, the name may also slide sideways */
           [-.38, -.2, .2, .38].forEach(function (sl, i) { spots.push([0, -r, r, 5 + i, sl]); spots.push([0, r, r, 5 + i, sl]); });
         });
-        var labs = [];
-        set.forEach(function (q, qi) {
-          if (!q.named) return;
-          var tx = el('text', { class: 'pf-name' }, q.g), w = 0, w2 = 0;
+        /* every name is built and measured once; a level then says which of them are drawn
+           and whether the harness goes on its own line under the model name */
+        var all = set.map(function (q, qi) {
+          var tx = el('text', { class: 'pf-name' }, q.g), w1 = 0, w2 = 0;
           var l1 = el('tspan', {}, tx), l2 = q.harness ? el('tspan', { class: 'pf-harness', dy: 14 }, tx) : null;
           el('tspan', { class: 'n' }, l1).textContent = q.m.name;
           if (q.on && !slim) el('tspan', { class: 'v', dx: 7 }, l1).textContent = ax.fmt(q.x);
           if (l2) l2.textContent = q.harness;
-          try { w = l1.getComputedTextLength() + (q.on && !slim ? 7 : 0); w2 = l2 ? l2.getComputedTextLength() : 0; } catch (e) {}
-          labs.push({ q: q, i: qi, tx: tx, l1: l1, l2: l2, w: Math.max(w, w2) || q.m.name.length * 7, h: l2 ? 30 : 16 });
+          try { w1 = l1.getComputedTextLength() + (q.on && !slim ? 7 : 0); w2 = l2 ? l2.getComputedTextLength() : 0; } catch (e) {}
+          return { q: q, i: qi, tx: tx, l1: l1, l2: l2, w1: w1 || q.m.name.length * 7, w2: w2 };
         });
         var lead = function (q, b) {   /* from the point to the nearest edge of its name */
           var x = Math.max(b[0] + 3, Math.min(b[2] - 3, q.cx)), y = Math.max(b[1] + 2, Math.min(b[3] - 2, q.cy));
           var dx = x - q.cx, dy = y - q.cy, dl = Math.sqrt(dx * dx + dy * dy) || 1;
           return [q.cx + dx / dl * 8, q.cy + dy / dl * 8, x, y];
         };
+        var sided = function (a, b, c, d, x, y) { return (b - d) * (x - c) - (a - c) * (y - d); };
+        var crossed = function (p, r) {   /* two leader lines that cross read as a tangle, whatever else is right */
+          var a = sided(p[0], p[1], p[2], p[3], r[0], r[1]), b = sided(p[0], p[1], p[2], p[3], r[2], r[3]);
+          var c = sided(r[0], r[1], r[2], r[3], p[0], p[1]), d = sided(r[0], r[1], r[2], r[3], p[2], p[3]);
+          return (a > 0) !== (b > 0) && (c > 0) !== (d > 0);
+        };
+        var reach = function (r) { return r > 70 ? (r - 70) * 1.8 : 0; };   /* a name far from its point costs more the further it goes */
         var place = function (order, cap) {
-          var bs = boxes.slice(), keep = boxes, names = [], total = 0, out = [];
+          var bs = boxes.slice(), keep = boxes, names = [], lns = [], total = 0, out = [];
           order.forEach(function (L) {
             if (total >= cap) return;   /* already worse than the best so far */
             var q = L.q, pick = null;
@@ -1202,39 +1209,83 @@
               var b = [bx - L.w / 2 - 3, by - L.h / 2 - 2, bx + L.w / 2 + 3, by + L.h / 2 + 2];
               var off = b[0] < leftEdge - .1 || b[2] > W - .9 || b[1] < (slim ? 20 : 1) || b[3] > floor + 1;
               var under = q.on && c[1] > .1;   /* below the point is below the frontier, where the name reads as another model's */
-              var n = (off ? 24000 : 0) + hit(names, b, -1) * 20000 + hit(bs, b, -1) * 400 + c[2] + c[3] * .8 + (under ? 300 : 0);
+              var n = (off ? 24000 : 0) + hit(names, b, -1) * 20000 + hit(bs, b, -1) * 400 + c[2] + reach(c[2]) + c[3] * .8 + (under ? 300 : 0);
               if (c[2] > 14 && (!pick || n < pick.n)) {   /* the thin line back to the point should cross nothing either */
-                var l = lead(q, b), cross = 0;
+                var l = lead(q, b), cross = 0, ci;
                 for (var s = 1; s < 6; s++) { var lx = l[0] + (l[2] - l[0]) * s / 6, ly = l[1] + (l[3] - l[1]) * s / 6; cross += hit(bs, [lx - 2, ly - 2, lx + 2, ly + 2], L.i); }
                 if (cross) n += 150;   /* less bad than one name on another */
+                for (ci = 0; ci < lns.length; ci++) if (crossed(lns[ci], l)) n += 260;
               }
               if (!pick || n < pick.n) pick = { n: n, b: b, r: c[2], sx: sx, bx: bx, by: by };
             });
             names.push(pick.b);
             bs.push(pick.b); total += (pick.n + (pick.r > 14 ? pick.r * 2 : 0)) * (q.on ? 2 : 1);   /* the frontier's names matter most */
-            if (pick.r > 14) { var l = lead(q, pick.b); boxes = bs; along(l[0], l[1], l[2], l[3]); boxes = keep; }
+            if (pick.r > 14) { var pl = lead(q, pick.b); lns.push(pl); boxes = bs; along(pl[0], pl[1], pl[2], pl[3]); boxes = keep; }
             out.push([L, pick]);
           });
           return { total: total, out: out };
         };
-        var by = function (f) { return labs.slice().sort(function (a, b) { return f(a.q, b.q); }); };
-        var orders = [
-          by(function (p, q) { return (q.on ? 1 : 0) - (p.on ? 1 : 0) || q.y - p.y; }),
-          by(function (p, q) { return q.y - p.y; }), by(function (p, q) { return p.y - q.y; }),
-          by(function (p, q) { return p.x - q.x; }), by(function (p, q) { return q.x - p.x; }),
-          by(function (p, q) { return (q.on ? 1 : 0) - (p.on ? 1 : 0) || p.x - q.x; }),
-          by(function (p, q) { return (q.on ? 1 : 0) - (p.on ? 1 : 0) || p.y - q.y; })
-        ];
-        /* and a fixed set of shuffles, the same on every draw */
-        var seed = 7, rnd = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-        for (var o = 0; o < 32; o++) {
-          var sh = labs.slice();
-          for (var si = sh.length - 1; si > 0; si--) { var sj = Math.floor(rnd() * (si + 1)), tmp = sh[si]; sh[si] = sh[sj]; sh[sj] = tmp; }
-          orders.push(sh);
+        /* what the plan actually looks like, rather than what it cost to find */
+        var gauge = function (res) {
+          var bs = [], lns = [], g = { ov: 0, cr: 0, far: 0, len: 0, max: 0 };
+          res.out.forEach(function (o) {
+            var L = o[0], pick = o[1];
+            g.ov += hit(bs, pick.b, -1); bs.push(pick.b);
+            if (pick.r > 14) {
+              var l = lead(L.q, pick.b), dx = l[2] - l[0], dy = l[3] - l[1], d = Math.sqrt(dx * dx + dy * dy);
+              g.len += d; if (d > 70) g.far++; g.max = Math.max(g.max, d);
+              for (var i = 0; i < lns.length; i++) if (crossed(lns[i], l)) g.cr++;
+              lns.push(l);
+            }
+          });
+          g.q = g.ov * 1000 + g.cr * 60 + g.far * 14 + g.len / 40;
+          return g;
+        };
+        /* how much the figure can carry is measured, not guessed: every name with its harness line,
+           then the harness line only where it tells two points apart, then one name per model,
+           then the frontier alone. The first level that comes out clean is kept, so a roomy plot
+           keeps everything and a crowded one thins itself out. */
+        var LV = [{ har: 1, cov: 2 }, { har: 0, cov: 2 }, { har: 0, cov: 1 }, { har: 0, cov: 0 }];
+        var best = null;
+        for (var lv = slim ? 1 : 0; lv < LV.length; lv++) {
+          var rule = LV[lv];
+          var labs = all.filter(function (L) { return rule.cov === 2 || (rule.cov === 1 ? (L.q.on || L.q.head) : L.q.on); })
+            .map(function (L) {
+              /* the harness stays wherever it is the only thing telling one point from another */
+              var har = !!L.l2 && (rule.har === 1 || L.q.on || L.q.fam > 1);
+              return { q: L.q, i: L.i, tx: L.tx, l1: L.l1, l2: har ? L.l2 : null, har: har,
+                       w: har ? Math.max(L.w1, L.w2) : L.w1, h: har ? 30 : 16 };
+            });
+          if (!labs.length) break;
+          var by = function (f) { return labs.slice().sort(function (a, b) { return f(a.q, b.q); }); };
+          var orders = [
+            by(function (p, q) { return (q.on ? 1 : 0) - (p.on ? 1 : 0) || q.y - p.y; }),
+            by(function (p, q) { return q.y - p.y; }), by(function (p, q) { return p.y - q.y; }),
+            by(function (p, q) { return p.x - q.x; }), by(function (p, q) { return q.x - p.x; }),
+            by(function (p, q) { return (q.on ? 1 : 0) - (p.on ? 1 : 0) || p.x - q.x; }),
+            by(function (p, q) { return (q.on ? 1 : 0) - (p.on ? 1 : 0) || p.y - q.y; })
+          ];
+          /* and a fixed set of shuffles, the same on every draw */
+          var seed = 7, rnd = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+          for (var oi = 0; oi < (best ? 10 : 24); oi++) {
+            var sh = labs.slice();
+            for (var si = sh.length - 1; si > 0; si--) { var sj = Math.floor(rnd() * (si + 1)), tmp = sh[si]; sh[si] = sh[sj]; sh[sj] = tmp; }
+            orders.push(sh);
+          }
+          var plan = null;
+          orders.forEach(function (ord) { var p = place(ord, plan ? plan.total : Infinity); if (!plan || p.total < plan.total) plan = p; });
+          var g = gauge(plan);
+          if (!best || g.q < best.g.q) best = { plan: plan, labs: labs, g: g };
+          if (!g.ov && !g.cr && g.max <= 110) break;
         }
-        var plan = null;
-        orders.forEach(function (ord) { var p = place(ord, plan ? plan.total : Infinity); if (!plan || p.total < plan.total) plan = p; });
-        plan.out.forEach(function (o) {
+        var drawn = {};
+        best.labs.forEach(function (L) { drawn[L.i] = L; });
+        all.forEach(function (L) {   /* a name the chosen level left out, and the harness line it dropped */
+          var kept = drawn[L.i];
+          if (!kept) { if (L.tx.parentNode) L.tx.parentNode.removeChild(L.tx); return; }
+          if (!kept.har && L.l2 && L.l2.parentNode) L.l2.parentNode.removeChild(L.l2);
+        });
+        best.plan.out.forEach(function (o) {
           var L = o[0], pick = o[1], q = L.q;
           var x = pick.sx > 0 ? pick.bx - L.w / 2 : pick.sx < 0 ? pick.bx + L.w / 2 : pick.bx;
           L.tx.setAttribute('text-anchor', pick.sx > 0 ? 'start' : pick.sx < 0 ? 'end' : 'middle');
