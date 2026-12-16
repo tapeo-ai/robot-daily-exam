@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-16",
   "currency": "CNY",
   "usdToCny": 7,
   "daysPerModelMode": 60,
@@ -79,6 +79,11 @@
       "label": "gemini-4-carbon",
       "nav": 211.71,
       "motors": 173.54
+    },
+    "gpt-6.3-astra": {
+      "label": "gpt-6.3-astra",
+      "motors": 133.6517,
+      "nav": 107.0788
     }
   },
   "executionMinutes": {
@@ -364,6 +369,16 @@
       "motors": {
         "wall": 130.4011111,
         "robot": 1.8137639
+      }
+    },
+    "gpt-6.3-astra": {
+      "nav": {
+        "wall": 78.6639,
+        "robot": 15.6935
+      },
+      "motors": {
+        "wall": 96.0778,
+        "robot": 17.1204
       }
     }
   }

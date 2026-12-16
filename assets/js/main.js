@@ -818,7 +818,11 @@
     var row = function (m, k) {
       if (scene !== ALL) return raw(m, scene, k);
       var out = [];
-      for (var d = 0; d < days; d++) { var v = avg(lb.scenes.map(function (sc) { return (raw(m, sc, k).score || [])[d]; })); out.push(v); }
+      for (var d = 0; d < days; d++) {
+        /* over all scenes a day counts only once all six are in, so a run still going does not show a day of two scenes as a six-scene mean */
+        var vs = lb.scenes.map(function (sc) { return (raw(m, sc, k).score || [])[d]; });
+        out.push(vs.some(function (x) { return x == null; }) ? null : avg(vs));
+      }
       return { score: out };
     };
     /* the headline number: mean of the days run; over all scenes, the mean of the six scene means */
@@ -1074,11 +1078,13 @@
         plot.textContent = '';
         var slim = W < 520;   /* a phone: names only, the numbers come with a tap */
         var m = { l: slim ? 36 : 44, r: slim ? 12 : 20, t: 28, b: 46 }, iw = W - m.l - m.r, ih = H - m.t - m.b, floor = m.t + ih;
+        /* a band above the top of the scale: the best models sit near it, and their names belong over the frontier, not under it */
+        var head = slim ? 22 : 36;
         /* zero sits a little above the floor, so a model near zero still has room for its name */
         /* with the log switch on, the score axis is logarithmic too (log(1 + v), so that zero has a place):
            most scores are small next to the best ones, and on an even axis they would all sit in one thin band */
         var yf = function (v) { return pfLog ? Math.log(1 + Math.max(0, v)) : v; };
-        var X = function (v) { return m.l + iw * sc.pos(v); }, Y = function (v) { return m.t + (ih - 30) * (1 - yf(v) / yf(pfTop)); };
+        var X = function (v) { return m.l + iw * sc.pos(v); }, Y = function (v) { return m.t + head + (ih - 30 - head) * (1 - yf(v) / yf(pfTop)); };
         var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': (zh ? '得分与' + ax.name.zh : 'Score against ' + ax.name.en.toLowerCase()) + ' · ' + pfMode }, plot);
         var yt = [];
         for (var v = 0; v <= pfTop; v += 10) yt.push(v);
@@ -1195,7 +1201,8 @@
               bx = Math.max(leftEdge + L.w / 2 + 3, Math.min(W - L.w / 2 - 4, bx));
               var b = [bx - L.w / 2 - 3, by - L.h / 2 - 2, bx + L.w / 2 + 3, by + L.h / 2 + 2];
               var off = b[0] < leftEdge - .1 || b[2] > W - .9 || b[1] < (slim ? 20 : 1) || b[3] > floor + 1;
-              var n = (off ? 24000 : 0) + hit(names, b, -1) * 20000 + hit(bs, b, -1) * 400 + c[2] + c[3] * .8;
+              var under = q.on && c[1] > .1;   /* below the point is below the frontier, where the name reads as another model's */
+              var n = (off ? 24000 : 0) + hit(names, b, -1) * 20000 + hit(bs, b, -1) * 400 + c[2] + c[3] * .8 + (under ? 300 : 0);
               if (c[2] > 14 && (!pick || n < pick.n)) {   /* the thin line back to the point should cross nothing either */
                 var l = lead(q, b), cross = 0;
                 for (var s = 1; s < 6; s++) { var lx = l[0] + (l[2] - l[0]) * s / 6, ly = l[1] + (l[3] - l[1]) * s / 6; cross += hit(bs, [lx - 2, ly - 2, lx + 2, ly + 2], L.i); }
