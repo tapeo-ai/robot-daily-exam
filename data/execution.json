@@ -82,8 +82,8 @@
     },
     "gpt-6.3-astra": {
       "label": "gpt-6.3-astra",
-      "motors": 133.6517,
-      "nav": 107.0788
+      "motors": 44.8141,
+      "nav": 39.4986
     }
   },
   "executionMinutes": {
@@ -373,12 +373,12 @@
     },
     "gpt-6.3-astra": {
       "nav": {
-        "wall": 78.6639,
-        "robot": 15.6935
+        "wall": 57.2444,
+        "robot": 16.6941
       },
       "motors": {
-        "wall": 96.0778,
-        "robot": 17.1204
+        "wall": 59.6992,
+        "robot": 15.1703
       }
     }
   }

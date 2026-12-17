@@ -5017,53 +5017,53 @@
         "nav": {
           "score": [
             72.73,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            81.82,
+            90.91,
+            90.91,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
           ],
           "done": [
             8,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            8,
+            9,
+            9,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
           ]
         },
         "motors": {
           "score": [
             63.64,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            72.73,
+            72.73,
+            63.64,
+            72.73,
+            72.73,
+            72.73,
+            81.82,
+            81.82,
+            81.82
           ],
           "done": [
             7,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            8,
+            8,
+            7,
+            8,
+            8,
+            7,
+            8,
+            8,
+            8
           ]
         }
       },
@@ -5071,53 +5071,53 @@
         "nav": {
           "score": [
             63.64,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            54.55,
+            63.64,
+            72.73,
+            72.73,
+            72.73,
+            54.55,
+            54.55,
+            54.55,
+            54.55
           ],
           "done": [
             7,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            6,
+            6,
+            7,
+            7,
+            7,
+            6,
+            6,
+            6,
+            6
           ]
         },
         "motors": {
           "score": [
             63.64,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            72.73,
+            72.73,
+            81.82,
+            81.82,
+            81.82,
+            81.82,
+            81.82,
+            81.82,
+            81.82
           ],
           "done": [
             7,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            8,
+            8,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
           ]
         }
       },
@@ -5125,53 +5125,53 @@
         "nav": {
           "score": [
             66.67,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            75.0,
+            75.0,
+            41.67,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0
           ],
           "done": [
             7,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            8,
+            8,
+            4,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
           ]
         },
         "motors": {
           "score": [
             66.67,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            75.0,
+            75.0,
+            66.67,
+            66.67,
+            66.67,
+            66.67,
+            66.67,
+            66.67,
+            66.67
           ],
           "done": [
             7,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            8,
+            8,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
           ]
         }
       },
@@ -5179,53 +5179,53 @@
         "nav": {
           "score": [
             30.0,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            50.0,
+            60.0,
+            60.0,
+            60.0,
+            60.0,
+            20.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "done": [
             3,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            5,
+            6,
+            6,
+            6,
+            6,
+            2,
+            0,
+            0,
+            0
           ]
         },
         "motors": {
           "score": [
             40.0,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            50.0,
+            50.0,
+            80.0,
+            70.0,
+            50.0,
+            60.0,
+            40.0,
+            60.0,
+            50.0
           ],
           "done": [
             4,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            5,
+            5,
+            8,
+            7,
+            5,
+            6,
+            4,
+            6,
+            5
           ]
         }
       },
@@ -5233,53 +5233,53 @@
         "nav": {
           "score": [
             54.55,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            45.45,
+            54.55,
+            54.55,
+            54.55,
+            54.55,
+            54.55,
+            45.45,
+            45.45,
+            45.45
           ],
           "done": [
             5,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            5,
+            6,
+            6,
+            6,
+            6,
+            6,
+            5,
+            5,
+            5
           ]
         },
         "motors": {
           "score": [
             54.55,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            45.45,
+            45.45,
+            45.45,
+            45.45,
+            45.45,
+            54.55,
+            27.27,
+            45.45,
+            45.45
           ],
           "done": [
             6,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            5,
+            5,
+            5,
+            5,
+            5,
+            6,
+            3,
+            5,
+            5
           ]
         }
       },
@@ -5287,53 +5287,53 @@
         "nav": {
           "score": [
             81.82,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            72.73,
+            72.73,
+            72.73,
+            63.64,
+            81.82,
+            90.91,
+            81.82,
+            81.82,
+            81.82
           ],
           "done": [
             8,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            7,
+            7,
+            7,
+            6,
+            8,
+            9,
+            8,
+            8,
+            8
           ]
         },
         "motors": {
           "score": [
             72.73,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            72.73,
+            72.73,
+            72.73,
+            72.73,
+            72.73,
+            72.73,
+            72.73,
+            72.73,
+            63.64
           ],
           "done": [
             7,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            6
           ]
         }
       }
