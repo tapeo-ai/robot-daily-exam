@@ -84,6 +84,16 @@
       "label": "gpt-6.3-astra",
       "motors": 44.8141,
       "nav": 39.4986
+    },
+    "hy4": {
+      "label": "hy4",
+      "motors": 217.83869,
+      "nav": 164.74441
+    },
+    "hy4--claude-code": {
+      "label": "hy4--claude-code",
+      "motors": 172.95254,
+      "nav": 113.50258
     }
   },
   "executionMinutes": {
@@ -218,6 +228,14 @@
     "gemini-4-carbon": {
       "nav": 3557746,
       "motors": 2838357
+    },
+    "hy4": {
+      "nav": 4968420,
+      "motors": 7919103
+    },
+    "hy4--claude-code": {
+      "nav": 3165957,
+      "motors": 3997170
     }
   },
   "modelExecutionMinutes": {
@@ -379,6 +397,26 @@
       "motors": {
         "wall": 59.6992,
         "robot": 15.1703
+      }
+    },
+    "hy4": {
+      "motors": {
+        "wall": 100.71,
+        "robot": 16.8252917
+      },
+      "nav": {
+        "wall": 74.06,
+        "robot": 10.2693889
+      }
+    },
+    "hy4--claude-code": {
+      "motors": {
+        "wall": 76.995,
+        "robot": 13.9516806
+      },
+      "nav": {
+        "wall": 62.8233333,
+        "robot": 11.3605694
       }
     }
   }
