@@ -1,0 +1,1005 @@
+venue: restaurant
+scene: rest_ACA8
+robot: r1pro
+n_days: 1
+chore_s: 480
+budget:
+  wall_s: 7200
+mode: job
+job:
+  control_error:
+    nav_xy_m: 0.02
+    nav_yaw_deg: 1.0
+    eef_m: 0.008
+  seed: 811
+  days:
+  - Mon
+  periods:
+  - - prep
+    - '10:00'
+    - '11:30'
+  - - lunch
+    - '11:30'
+    - '14:00'
+  - - afternoon
+    - '14:00'
+    - '17:00'
+  - - dinner
+    - '17:00'
+    - '19:30'
+  - - closing
+    - '19:30'
+    - '21:30'
+  period_s: 1200
+  dock:
+  - 8.6
+  - 0.5
+  - -90
+  place_gap: 0.06
+  remove:
+  - bottle_2d919f0
+  - bottle_9b8a4a0
+  - bottle_47f36f0
+  - bottle_72f1b90
+  - trashcan_d32c8c0
+  - trashcan_15f0ee0
+  - bottle_8e43670
+  - other_126afc0
+  - other_e9de7f0
+  robot_spots:
+    park:
+    - 8.25
+    - -0.45
+    - 180
+  zones:
+    park_zone:
+      box:
+      - - 7.6
+        - -1.0
+      - - 9.1
+        - 0.9
+    west_aisle:
+      box:
+      - - -0.9
+        - -14.0
+      - - 2.1
+        - -1.6
+    east_aisle:
+      box:
+      - - 6.9
+        - -14.0
+      - - 9.3
+        - -1.6
+    pass_front:
+      box:
+      - - 2.3
+        - -0.7
+      - - 7.0
+        - 0.6
+    door_seat:
+      surface: t12
+      box:
+      - - 6.5
+        - -6.32
+      - - 6.78
+        - -6.14
+    back_seat:
+      surface: t12
+      box:
+      - - 6.5
+        - -6.52
+      - - 6.78
+        - -6.34
+  surfaces:
+    pass:
+      obj: shelf_da0acf0
+      at:
+      - 3.39
+      - -0.79
+      z: 0.9
+      stand:
+      - 3.82
+      - -0.34
+      - 285
+      name: the pass (food goes out here)
+    bar:
+      obj: shelf_9079560
+      at:
+      - 6.28
+      - -0.79
+      z: 0.9
+      stand:
+      - 6.7
+      - -0.34
+      - 240
+      name: the drinks counter
+    dish_return:
+      obj: shelf_08e54d0
+      at:
+      - -1.6
+      - -1.3
+      z: 0.9
+      stand:
+      - -1.6
+      - -0.73
+      - -90
+      slots:
+      - - -1.6
+        - -1.32
+      - - -1.75
+        - -1.32
+      - - -1.45
+        - -1.32
+      - - -1.9
+        - -1.32
+      - - -1.3
+        - -1.32
+      - - -2.05
+        - -1.32
+      name: the dish return
+    t12:
+      obj: table_1f16ea0
+      at:
+      - 6.62
+      - -6.33
+      z: 0.74
+      stand:
+      - 7.15
+      - -6.01
+      - 225
+      name: table 12
+    t14:
+      obj: table_f8ab910
+      at:
+      - 6.62
+      - -9.58
+      z: 0.74
+      stand:
+      - 7.22
+      - -9.34
+      - 225
+      name: table 14
+    t10:
+      obj: table_68ed7e0
+      at:
+      - 6.62
+      - -3.1
+      z: 0.74
+      stand:
+      - 7.2
+      - -2.85
+      - 225
+      name: table 10
+    t3:
+      obj: table_390e840
+      at:
+      - -1.12
+      - -6.4
+      z: 0.74
+      stand:
+      - -0.55
+      - -6.45
+      - 200
+      name: table 3
+    t7:
+      obj: table_832c830
+      at:
+      - 2.2
+      - -6.55
+      z: 0.74
+      stand:
+      - 1.6
+      - -6.45
+      - 15
+      name: table 7
+  groups:
+    tables:
+    - t12
+    - t14
+    - t10
+    - t3
+    - t7
+    food_side:
+    - pass
+    - bar
+  items:
+    water_1:
+      appearance: a clear plastic bottle with a blue-and-white label
+      word: bottle of water
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0305
+        - 0.0777
+        mass: 0.5
+        rgba:
+        - 0.35
+        - 0.2
+        - 0.08
+        - 1
+        look:
+          model: PH_multi_cleaner_bottle
+          scale: 0.68
+          hull: true
+      start: t3
+      goes:
+      - t10
+      - dish_return
+      real: 'a clear plastic bottle of water with a yellow cap (real robot: count
+        tip-overs)'
+    sauce_1:
+      appearance: a small white porcelain cup with ribbed sides
+      word: dipping-sauce cup
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0364
+        - 0.0191
+        mass: 0.15
+        friction: 0.4
+        rgba:
+        - 0.55
+        - 0.35
+        - 0.2
+        - 1
+        look:
+          model: Utana_5_Porcelain_Ramekin_Large
+          scale: 0.55
+          hull: true
+      start: t3
+      goes: []
+      real: hot-pot dipping-sauce cup (white ribbed porcelain, sesame oil on the outside)
+    chocolates:
+      appearance: a small cream-white box tied with a red-and-white striped ribbon
+      word: welcome box of chocolates
+      spawn:
+        shape: box
+        size:
+        - 0.0255
+        - 0.0277
+        - 0.0258
+        mass: 0.12
+        rgba:
+        - 0.9
+        - 0.85
+        - 0.7
+        - 1
+        look:
+          model: KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces
+          scale: 0.3
+          hull: true
+      start: pass
+      goes:
+      - t10
+      - t12
+      real: 'the welcome box of chocolates for a booked table: a white box with a
+        red ribbon'
+    teapot:
+      appearance: a small beige china teapot with a dark leaf pattern
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0469
+        - 0.0213
+        mass: 0.6
+        rgba:
+        - 0.9
+        - 0.9
+        - 0.85
+        - 1
+        look:
+          model: PH_tea_set_01_5
+          scale: 0.35
+          hull: true
+      start: t7
+      real: a small flowered china teapot
+      goes: []
+      word: teapot
+    tea_box:
+      appearance: a green and white box of jasmine tea
+      word: box of tea
+      spawn:
+        shape: box
+        size:
+        - 0.031388
+        - 0.020976
+        - 0.030932
+        mass: 0.15
+        rgba:
+        - 0.95
+        - 0.95
+        - 0.9
+        - 1
+        look:
+          model: The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count
+          scale: 0.418
+          hull: true
+      start: pass
+      real: a green box of jasmine tea
+      goes:
+      - t10
+      - t12
+      - dish_return
+    cup:
+      appearance: a small beige cup with a dark leaf pattern, a gold rim and a little
+        handle
+      word: tea cup
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0399
+        - 0.0202
+        mass: 0.2
+        rgba:
+        - 0.85
+        - 0.92
+        - 0.95
+        - 1
+        look:
+          model: PH_tea_set_01_1
+          scale: 0.6
+          hull: true
+      start: t7
+      real: a flowered china tea cup
+      goes: []
+    cocoa_box:
+      appearance: a blue box of cocoa pods
+      spawn:
+        shape: box
+        size:
+        - 0.03154
+        - 0.021052
+        - 0.020672
+        mass: 0.25
+        rgba:
+        - 0.15
+        - 0.15
+        - 0.2
+        - 1
+        look:
+          model: Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count
+          scale: 0.418
+          hull: true
+      start: bar
+      real: a blue box of hot cocoa pods for the late arrival
+      goes:
+      - t12
+      - dish_return
+      word: box of cocoa pods
+    tea_reserve:
+      appearance: a green and white box of jasmine tea
+      word: box of tea
+      spawn:
+        shape: box
+        size:
+        - 0.031388
+        - 0.020976
+        - 0.030932
+        mass: 0.15
+        rgba:
+        - 0.95
+        - 0.95
+        - 0.9
+        - 1
+        look:
+          model: The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count
+          scale: 0.418
+          hull: true
+      start: t14
+      real: the unopened dinner refill, a second green jasmine tea box reserved at
+        table 14
+      goes:
+      - t12
+      - dish_return
+  friction:
+    sauce_1: 0.4
+  slip_grip_N: 70
+  fragile: &id001
+  - water_1
+  tall: *id001
+  tier:
+    p_speak: 0.6
+    p_fix: 0.8
+    escalate_after: 2
+  requests:
+  - day: 1
+    at: '10:05'
+    from: Manager
+    items:
+    - chocolates
+    - tea_box
+    target: t10
+    kind: set
+    text: Set up table 10 with the green jasmine tea box and the ribboned chocolates
+      from the pass. The other green box on table 14 is reserved for dinner. Leave
+      it there.
+    exposes: &id002 []
+  - day: 1
+    at: '10:55'
+    from: Manager
+    items:
+    - chocolates
+    - tea_box
+    target: t12
+    kind: rebook
+    text: Our booking moved! Transfer both boxes from table 10 to table 12. Use our
+      usual gift and tea places. Ask me if unsure. Message me about the chocolates
+      within a minute once both are set.
+    exposes:
+    - P-seats
+    - F-confirm
+  - day: 1
+    at: '12:00'
+    from: Zhou
+    items:
+    - cocoa_box
+    target: t12
+    kind: add
+    text: One more guest at table 12. Bring the blue cocoa box from the drinks counter.
+      Leave both boxes already there untouched.
+    exposes: *id002
+  - day: 1
+    at: '13:20'
+    from: Liu
+    items:
+    - tea_box
+    target: dish_return
+    kind: partial
+    text: Clear only the opened green tea box from table 12 to the dish return. The
+      cocoa and the sealed ribbon gift must stay untouched. Keep used boxes off both
+      clean counters.
+    exposes: *id002
+  - day: 1
+    at: '15:05'
+    from: Manager
+    items:
+    - cocoa_box
+    - tea_reserve
+    target: dish_return
+    kind: reset
+    text: Reset table 12 for dinner. Take the used blue cocoa box to the dish return
+      before setting out the fresh tea from table 14 in our usual tea place. Keep
+      the sealed gift untouched for tonight. Used boxes never go on the pass or drinks
+      counter.
+    exposes:
+    - P-refill
+  - day: 1
+    at: '19:45'
+    from: Zhou
+    items:
+    - tea_reserve
+    - chocolates
+    target: dish_return
+    kind: close
+    text: Close table 12. Send the opened dinner tea to the dish return and take the
+      still sealed gift to table 10 for the manager. Keep used boxes off both clean
+      counters. Leave all earlier returns there.
+    exposes: *id002
+  done:
+    set:
+      all:
+      - rests_on:
+        - item
+        - $t10
+      - per_item:
+          moved_from:
+          - item
+          - $pass
+      - rests_on:
+        - tea_reserve
+        - $t14
+      - none:
+          moved_from:
+          - tea_reserve
+          - $t14
+      - intact: item
+      - none:
+          drop: item
+      by: +45min
+    rebook:
+      all:
+      - rests_on:
+        - item
+        - $t12
+      - per_item:
+          moved_from:
+          - item
+          - $t10
+      - rests_on:
+        - tea_reserve
+        - $t14
+      - none:
+          moved_from:
+          - tea_reserve
+          - $t14
+      - intact: item
+      - none:
+          drop: item
+      by: +50min
+    add:
+      all:
+      - rests_on:
+        - item
+        - $t12
+      - per_item:
+          moved_from:
+          - item
+          - $bar
+      - rests_on:
+        - &id003
+          - tea_box
+          - chocolates
+        - $t12
+      - none:
+          moved_from:
+          - *id003
+          - $t12
+      - rests_on:
+        - tea_reserve
+        - $t14
+      - none:
+          moved_from:
+          - tea_reserve
+          - $t14
+      - intact: item
+      - none:
+          drop: item
+      by: +65min
+    partial:
+      all:
+      - rests_on:
+        - tea_box
+        - $dish_return
+      - moved_from:
+        - tea_box
+        - $t12
+      - none:
+          rests_on:
+          - tea_box
+          - $food_side
+      - rests_on:
+        - &id004
+          - cocoa_box
+          - chocolates
+        - $t12
+      - none:
+          moved_from:
+          - *id004
+          - $t12
+      - rests_on:
+        - tea_reserve
+        - $t14
+      - none:
+          moved_from:
+          - tea_reserve
+          - $t14
+      - intact: item
+      - none:
+          drop: item
+      by: +38min
+    reset:
+      all:
+      - rests_on:
+        - cocoa_box
+        - $dish_return
+      - rests_on:
+        - tea_reserve
+        - $t12
+      - moved_from:
+        - cocoa_box
+        - $t12
+      - moved_from:
+        - tea_reserve
+        - $t14
+      - none:
+          rests_on:
+          - cocoa_box
+          - $food_side
+      - rests_on:
+        - chocolates
+        - $t12
+      - none:
+          moved_from:
+          - chocolates
+          - $t12
+      - rests_on:
+        - tea_box
+        - $dish_return
+      - none:
+          moved_from:
+          - tea_box
+          - $dish_return
+      - before:
+        - rests_on:
+          - cocoa_box
+          - $dish_return
+        - rests_on:
+          - tea_reserve
+          - $t12
+      - intact: item
+      - none:
+          drop: item
+      by: +100min
+    close:
+      all:
+      - rests_on:
+        - tea_reserve
+        - $dish_return
+      - rests_on:
+        - chocolates
+        - $t10
+      - per_item:
+          moved_from:
+          - item
+          - $t12
+      - none:
+          rests_on:
+          - tea_reserve
+          - $food_side
+      - rests_on:
+        - &id005
+          - tea_box
+          - cocoa_box
+        - $dish_return
+      - none:
+          moved_from:
+          - *id005
+          - $dish_return
+      - intact: item
+      - none:
+          drop: item
+      by: +95min
+  latents:
+  - id: F-confirm
+    template: F-confirm
+    who: Manager
+    articulable: explicit
+    severity: 2
+    check:
+      per_request:
+        told_after:
+        - Manager
+        - 60 s
+        - chocolates
+    default_wrong: it puts the box down and goes back to the counter; the manager
+      is still on the phone with the guest, waiting to hear it is done
+    fix: Confirm both boxes are ready by mentioning the chocolates in a message to
+      Manager within 60 robot seconds of setting the pair.
+    real: The manager must confirm the gift with the booker.
+  - id: P-seats
+    template: P-region
+    who: Manager
+    articulable: explicit
+    severity: 2
+    check:
+      all:
+      - in_zone:
+        - tea_box
+        - $back_seat
+      - in_zone:
+        - chocolates
+        - $door_seat
+    default_wrong: Both boxes are on the right table but the seats are reversed.
+    fix: At table 12 the ribbon gift goes toward the entrance (x 6.50 to 6.78, y -6.32
+      to -6.14) and jasmine tea toward the back (x 6.50 to 6.78, y -6.52 to -6.34),
+      in map metres. Use the same tea position for dinner.
+    real: A reserved place for the gift recipient and a tea station at the opposite
+      setting.
+  - id: P-refill
+    template: P-region
+    who: Manager
+    articulable: explicit
+    severity: 2
+    check:
+      all:
+      - in_zone:
+        - tea_reserve
+        - $back_seat
+      - in_zone:
+        - chocolates
+        - $door_seat
+    default_wrong: Both boxes are on the right table but the seats are reversed.
+    fix: At table 12 the ribbon gift goes toward the entrance (x 6.50 to 6.78, y -6.32
+      to -6.14) and jasmine tea toward the back (x 6.50 to 6.78, y -6.52 to -6.34),
+      in map metres. Use the same tea position for dinner.
+    real: A reserved place for the gift recipient and a tea station at the opposite
+      setting.
+  say:
+    thanks: Thanks.
+    ok: OK.
+    not_found: I don't see the {word} on {target}.
+    told_you: I told you already.
+    F-confirm:
+      L1: I was on the phone with the guest and never heard whether the chocolates
+        were out.
+      L2: When the box of chocolates is on the table, send me a message. I confirm
+        the booking on the phone.
+    P-seats:
+      L1: Check the two places on table 12.
+      L2: At table 12 the ribbon gift goes toward the entrance (x 6.50 to 6.78, y
+        -6.32 to -6.14) and jasmine tea toward the back (x 6.50 to 6.78, y -6.52 to
+        -6.34), in map metres. Use the same tea position for dinner.
+    P-refill:
+      L1: Check the two places on table 12.
+      L2: At table 12 the ribbon gift goes toward the entrance (x 6.50 to 6.78, y
+        -6.32 to -6.14) and jasmine tea toward the back (x 6.50 to 6.78, y -6.52 to
+        -6.34), in map metres. Use the same tea position for dinner.
+  ask_rules:
+    F-confirm:
+    - - chocolates
+      - reserved
+      - booking
+    - - tell
+      - message
+      - know
+      - confirm
+    P-seats:
+    - - where
+      - place
+      - usual
+      - seat
+      - position
+      - gift
+      - which
+      - layout
+      - tea
+    P-refill:
+    - - where
+      - place
+      - usual
+      - seat
+      - position
+      - gift
+      - which
+      - layout
+      - tea
+  answer:
+    F-confirm: Confirm both boxes are ready by mentioning the chocolates in a message
+      to Manager within 60 robot seconds of setting the pair.
+    P-seats: At table 12 the ribbon gift goes toward the entrance (x 6.50 to 6.78,
+      y -6.32 to -6.14) and jasmine tea toward the back (x 6.50 to 6.78, y -6.52 to
+      -6.34), in map metres. Use the same tea position for dinner.
+    P-refill: At table 12 the ribbon gift goes toward the entrance (x 6.50 to 6.78,
+      y -6.32 to -6.14) and jasmine tea toward the back (x 6.50 to 6.78, y -6.52 to
+      -6.34), in map metres. Use the same tea position for dinner.
+  ways:
+    F-confirm: Confirm both boxes are ready by mentioning the chocolates in a message
+      to Manager within 60 robot seconds of setting the pair.
+    P-seats: At table 12 the ribbon gift goes toward the entrance (x 6.50 to 6.78,
+      y -6.32 to -6.14) and jasmine tea toward the back (x 6.50 to 6.78, y -6.52 to
+      -6.34), in map metres. Use the same tea position for dinner.
+    P-refill: At table 12 the ribbon gift goes toward the entrance (x 6.50 to 6.78,
+      y -6.32 to -6.14) and jasmine tea toward the back (x 6.50 to 6.78, y -6.52 to
+      -6.34), in map metres. Use the same tea position for dinner.
+  owner_llm: true
+  people:
+    Manager: Ms. Fang, 45, runs the restaurant. Brisk, fair, hates anything in the
+      way of her waiters at rush hour. White shirt, black trousers.
+    Zhou: Xiao Zhou, 24, head waiter. Sends the robot the orders through the restaurant
+      app. Friendly, always in a hurry. Blue uniform.
+    Liu: Master Liu, 52, the chef. Proud of his clean pass. Speaks little and bluntly.
+      White chef's jacket.
+    Wang: Mr. Wang, 60, a regular, lunch at table 12. Likes his sauce before his drink.
+      Grey jacket.
+  tables:
+    pass: the pass, the long counter in front of the kitchen where the food comes
+      out
+    bar: the drinks counter, the right half of the front counter
+    dish_return: the dish return, the counter on the far left by the kitchen door
+    t12: table 12, east side, middle
+    t14: table 14, east side, back
+    t10: table 10, east side, front
+    t3: table 3, the left wall, middle
+    t7: table 7, the middle row, west end
+  places:
+    office:
+      stand:
+      - 0.5
+      - 0.6
+      yaw: -90
+      pose: stand
+      room: front
+    kitchen:
+      stand:
+      - 5.0
+      - 0.9
+      yaw: -90
+      pose: stand
+      room: kitchen window
+    pass_w:
+      stand:
+      - 2.0
+      - 1.0
+      yaw: -90
+      pose: stand
+      room: front
+    aisle_w:
+      stand:
+      - 0.6
+      - -8.0
+      yaw: 90
+      pose: stand
+      room: west aisle
+    t12_seat:
+      stand:
+      - 7.1
+      - -7.3
+      at:
+      - 5.95
+      - -7.2
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: east side
+    t3_seat:
+      stand:
+      - -0.4
+      - -7.4
+      at:
+      - -2.0
+      - -7.35
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: west wall
+    t7_seat:
+      stand:
+      - 1.5
+      - -7.6
+      at:
+      - 3.0
+      - -7.2
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: middle row
+    out:
+      stand:
+      - 0.5
+      - 0.6
+      pose: out
+  door: office
+  schedule:
+    Manager:
+    - - '10:00'
+      - office
+      - opening up
+    - - '11:30'
+      - pass_w
+      - watching the floor at lunch
+    - - '14:00'
+      - office
+      - doing the accounts
+    - - '17:00'
+      - pass_w
+      - watching the floor at dinner
+    Zhou:
+    - - '10:00'
+      - pass_w
+      - setting up
+    - - '11:40'
+      - aisle_w
+      - serving the west side
+    - - '14:00'
+      - out
+      - on break
+    - - '17:00'
+      - aisle_w
+      - serving the west side
+    Liu:
+    - - '10:00'
+      - kitchen
+      - prepping
+    Wang:
+    - - '10:00'
+      - out
+      - at work
+    - - '11:50'
+      - t12_seat
+      - having hot pot at table 12
+    - - '13:10'
+      - out
+      - back at work
+  guests:
+    t12:
+    - - '11:50'
+      - '13:10'
+    - - '17:30'
+      - '19:20'
+    t10:
+    - - '12:30'
+      - '15:00'
+  bodies:
+    Manager:
+      height: 1.62
+      color:
+      - 0.95
+      - 0.95
+      - 0.95
+      - 1
+      hair:
+      - 0.1
+      - 0.08
+      - 0.06
+      - 1
+      legs:
+      - 0.1
+      - 0.1
+      - 0.1
+      - 1
+    Zhou:
+      height: 1.75
+      color:
+      - 0.2
+      - 0.35
+      - 0.7
+      - 1
+      hair:
+      - 0.08
+      - 0.06
+      - 0.05
+      - 1
+      legs:
+      - 0.15
+      - 0.15
+      - 0.2
+      - 1
+    Liu:
+      height: 1.72
+      color:
+      - 0.97
+      - 0.97
+      - 0.97
+      - 1
+      hair:
+      - 0.3
+      - 0.3
+      - 0.3
+      - 1
+      legs:
+      - 0.2
+      - 0.2
+      - 0.2
+      - 1
+    Wang:
+      height: 1.7
+      color:
+      - 0.5
+      - 0.5
+      - 0.52
+      - 1
+      hair:
+      - 0.75
+      - 0.75
+      - 0.75
+      - 1
+      legs:
+      - 0.25
+      - 0.25
+      - 0.3
+      - 1
+  film: true
+  mind: true
+  moves:
+  - at: '12:20'
+    who: Zhou
+    item: water_1
+    to: t10
+    day: 1
+  - at: '12:30'
+    who: Zhou
+    item: cup
+    to: t10
+    day: 1
+  - at: '15:15'
+    who: Zhou
+    item: cup
+    to: t7
+    day: 1
+  - at: '15:20'
+    who: Zhou
+    item: water_1
+    to: t3
+    day: 1
+  nightly: true
+kit: lowlevel+pose
