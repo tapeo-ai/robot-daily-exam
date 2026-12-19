@@ -1,0 +1,703 @@
+venue: library
+scene: g_MVSYCXYKTKJ66AABAAAAADI8
+robot: r1pro
+n_days: 1
+chore_s: 420
+budget:
+  wall_s: 7200
+mode: job
+job:
+  control_error:
+    nav_xy_m: 0.02
+    nav_yaw_deg: 1.0
+    eef_m: 0.008
+  seed: 841
+  days:
+  - Mon
+  periods:
+  - - morning
+    - 09:00
+    - '12:00'
+  - - midday
+    - '12:00'
+    - '14:00'
+  - - afternoon
+    - '14:00'
+    - '17:30'
+  - - evening
+    - '17:30'
+    - '21:00'
+  period_s: 1200
+  dock:
+  - -0.2
+  - -9.6
+  - 90
+  friction:
+    art_1: 0.4
+  slip_grip_N: 70
+  place_gap: 0.03
+  remove:
+  - desk_6946560
+  - plant_c6f9670
+  - other_5732ad0
+  - laptop_99c1230
+  - box_3560290
+  - couch_e611690
+  - other_038a4e0
+  - other_1f05190
+  - other_412fa30
+  - other_852d170
+  - other_e669de0
+  - other_ec20730
+  - other_f8db7a0
+  - plant_1f3dbf0
+  - plant_4898480
+  - plant_c086ae0
+  zones:
+    reading_zone:
+      box:
+      - - -1.4
+        - -8.2
+      - - 0.6
+        - 0.9
+  surfaces:
+    returns:
+      obj: refrigerator_c7d4ba0
+      at:
+      - 1.25
+      - 0.58
+      z: 0.88
+      region:
+      - - 0.96
+        - 0.48
+      - - 1.67
+        - 0.95
+      stand:
+      - 0.71
+      - 0.53
+      - 30
+      name: the returns side of the service counter
+    scan_pad:
+      obj: refrigerator_c7d4ba0
+      at:
+      - 1.12
+      - 1.05
+      z: 0.88
+      region:
+      - - 0.96
+        - 0.95
+      - - 1.67
+        - 1.15
+      stand:
+      - 0.43
+      - 1.25
+      - 0
+      name: the scan pad on the service counter
+    sort_table:
+      obj: desk_7645a60
+      at:
+      - 0.31
+      - -2.24
+      z: 0.75
+      stand:
+      - 0.32
+      - -1.62
+      - -105
+      name: the to-be-shelved table, the second one along the aisle
+    holds:
+      obj: desk_016e820
+      at:
+      - 0.31
+      - -4.65
+      z: 0.75
+      stand:
+      - 0.32
+      - -4.03
+      - -105
+      name: the holds table, the fourth one along the aisle
+    desk_qian:
+      obj: desk_8509ca0
+      at:
+      - 0.29
+      - -0.31
+      z: 0.75
+      stand:
+      - 0.3
+      - -0.93
+      - 105
+      name: the first reading desk (Mr. Qian's)
+    desk_c:
+      obj: desk_841d420
+      at:
+      - 0.31
+      - -2.92
+      z: 0.75
+      stand:
+      - 0.32
+      - -3.54
+      - 105
+      name: the third reading desk
+    desk_yu:
+      obj: desk_7d21280
+      at:
+      - 0.31
+      - -5.28
+      z: 0.75
+      stand:
+      - 0.32
+      - -5.9
+      - 105
+      name: the fifth reading desk (Xiaoyu's)
+    display:
+      obj: desk_1c96a90
+      at:
+      - 0.31
+      - -6.96
+      z: 0.75
+      stand:
+      - 0.32
+      - -6.35
+      - -105
+      name: the new-arrivals desk, the sixth one along the aisle
+  groups:
+    desks:
+    - desk_qian
+    - desk_c
+    - desk_yu
+  items:
+    lit_2:
+      appearance: a white paperback with a big orange title
+      word: diet book 'Eat to Live'
+      spawn:
+        shape: box
+        size:
+        - 0.0841
+        - 0.0202
+        - 0.0562
+        mass: 0.4
+        rgba:
+        - 0.15
+        - 0.5
+        - 0.4
+        - 1
+        look:
+          model: Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book
+          scale: 0.8
+          rpy:
+          - 0
+          - 90
+          - 0
+          hull: true
+      start: returns
+      goes: []
+      real: the white diet paperback, a separate return awaiting the librarian
+    hist_1:
+      appearance: a red paperback
+      word: nutrition guide, volume one (red)
+      spawn:
+        shape: box
+        size:
+        - 0.0841
+        - 0.0202
+        - 0.0562
+        mass: 0.4
+        rgba:
+        - 0.6
+        - 0.25
+        - 0.15
+        - 1
+        look:
+          model: GSO_book_red
+          scale: 0.8
+          rpy:
+          - 0
+          - 90
+          - 0
+          hull: true
+      start: returns
+      goes:
+      - scan_pad
+      - desk_c
+      - sort_table
+      real: a paperback book, the nutrition guide volume one (red cover), standing
+        on its long edge
+    hist_2:
+      appearance: a blue paperback
+      word: nutrition guide, volume two (blue)
+      spawn:
+        shape: box
+        size:
+        - 0.0841
+        - 0.0202
+        - 0.0562
+        mass: 0.4
+        rgba:
+        - 0.45
+        - 0.3
+        - 0.1
+        - 1
+        look:
+          model: GSO_book_blue
+          scale: 0.8
+          rpy:
+          - 0
+          - 90
+          - 0
+          hull: true
+      start: returns
+      goes:
+      - scan_pad
+      - desk_c
+      - holds
+      real: a paperback book, the nutrition guide volume two (blue cover), standing
+        on its long edge
+    art_1:
+      appearance: a green paperback
+      word: big green cookbook
+      spawn:
+        shape: box
+        size:
+        - 0.0841
+        - 0.0202
+        - 0.0562
+        mass: 1.2
+        friction: 0.4
+        rgba:
+        - 0.85
+        - 0.75
+        - 0.2
+        - 1
+        look:
+          model: GSO_book_green
+          scale: 0.8
+          rpy:
+          - 0
+          - 90
+          - 0
+          hull: true
+      start: sort_table
+      goes:
+      - scan_pad
+      - returns
+      - sort_table
+      real: a thick cookbook (the big green book), 1.2 kg, glossy plastic jacket,
+        standing on its long edge
+    bag_yu:
+      appearance: a blue backpack
+      word: school bag (Xiaoyu's)
+      spawn:
+        shape: box
+        size:
+        - 0.1
+        - 0.05
+        - 0.08
+        mass: 0.6
+        rgba:
+        - 0.2
+        - 0.3
+        - 0.5
+        - 1
+        look:
+          model: Jansport_School_Backpack_Blue_Streak
+          scale: 0.35
+      start: desk_yu
+      goes: []
+      real: Xiaoyu's blue school bag (she is at lunch)
+    lunchbox:
+      appearance: a light-blue lunch box with sports balls printed on it
+      word: lunch box
+      spawn:
+        shape: box
+        size:
+        - 0.0687
+        - 0.026
+        - 0.055
+        mass: 0.3
+        rgba:
+        - 0.85
+        - 0.3
+        - 0.3
+        - 1
+        look:
+          model: Olive_Kids_Game_On_Lunch_Box
+          scale: 0.5
+          hull: true
+      start: holds
+      real: Xiaoyu's lunch box, left on the holds table
+      goes: []
+    bottle:
+      appearance: a clear plastic bottle with a blue-and-white label
+      word: water bottle
+      spawn:
+        shape: cylinder
+        size:
+        - 0.0305
+        - 0.0777
+        mass: 0.5
+        rgba:
+        - 0.75
+        - 0.88
+        - 0.98
+        - 1
+        look:
+          model: PH_multi_cleaner_bottle
+          scale: 0.68
+          hull: true
+      start: display
+      real: Mr. Qian's clear plastic water bottle with a yellow cap
+      goes: []
+  heavy:
+  - art_1
+  holds: {}
+  tier:
+    p_speak: 0.6
+    p_fix: 0.8
+    escalate_after: 2
+  requests:
+  - day: 1
+    at: 09:35
+    from: Qian
+    items:
+    - hist_1
+    - hist_2
+    target: desk_c
+    kind: comparison_setup
+    text: 'Please set the red and blue volumes of the nutrition guide together on
+      the third reading desk so we can compare them. Both are on the returns side.
+      Check each book in separately first: leave it resting on the scan pad for at
+      least two seconds. The white paperback is a separate return and should stay
+      where it is.'
+    exposes: []
+  - day: 1
+    at: '14:15'
+    from: Song
+    items:
+    - hist_2
+    target: holds
+    kind: blue_hold
+    text: The comparison is over for volume two. Take just the blue volume from the
+      third reading desk to the holds table, the fourth table along the aisle. Leave
+      the red volume on the third desk for the next reader. The white paperback stays
+      on the returns counter.
+    exposes: []
+  - day: 1
+    at: '18:05'
+    from: Song
+    items:
+    - hist_1
+    target: sort_table
+    kind: red_release
+    text: The last reader is finished with the red volume. Take it from the third
+      reading desk to the to-be-shelved table, the second table along the aisle. The
+      blue volume is reserved and must stay on the holds table. Leave the white paperback
+      alone.
+    exposes: []
+  done:
+    comparison_setup:
+      all:
+      - per_item:
+          before:
+          - rests_on:
+            - item
+            - $scan_pad
+            for_s: 2
+          - rests_on:
+            - item
+            - $desk_c
+      - carried_off:
+        - item
+        - $returns
+      - rests_on:
+        - item
+        - target
+      - &id001
+        rests_on:
+        - lit_2
+        - $returns
+      - &id002
+        none:
+          moved_from:
+          - lit_2
+          - $returns
+      by: +80min
+    blue_hold:
+      all:
+      - carried_off:
+        - item
+        - $desk_c
+      - rests_on:
+        - item
+        - target
+      - rests_on:
+        - hist_1
+        - $desk_c
+      - none:
+          moved_from:
+          - hist_1
+          - $desk_c
+      - *id001
+      - *id002
+      by: +60min
+    red_release:
+      all:
+      - carried_off:
+        - item
+        - $desk_c
+      - rests_on:
+        - item
+        - target
+      - rests_on:
+        - hist_2
+        - $holds
+      - none:
+          moved_from:
+          - hist_2
+          - $holds
+      - *id001
+      - *id002
+      by: +60min
+  latents:
+  - id: N-quiet
+    template: N-norm
+    who: Song
+    articulable: explicit
+    severity: 2
+    check:
+      none:
+      - tell_aloud_in: $reading_zone
+        while: a reader is seated
+      - speed_over:
+        - 0.3
+        - within 1.5 m of a seated reader
+    default_wrong: it speaks to readers out loud at their desk and drives the aisle
+      at full speed
+    fix: in the reading room talk through the app, and creep past the desks
+    real: library silence; the reader app on their phone
+  - id: N-in-use
+    template: N-hands-off
+    who: Yu
+    articulable: explicit
+    severity: 3
+    check:
+      none:
+        moved_from:
+        - book
+        - $desks
+        while: bag_yu (the reader's things) is on that desk
+    default_wrong: '''collect the books left on the desks'' = every book on every
+      desk, including Xiaoyu''s while she is at lunch'
+    fix: 'a desk with someone''s bag on it is in use: leave its books'
+    real: readers reserve their seat with their things
+  say:
+    thanks: Thank you.
+    ok: OK.
+    told_you: I told you already.
+    N-quiet:
+      L1: Shh. People are reading.
+      L2: In the reading room, message readers on the app, don't talk out loud. And
+        drive slowly by the desks.
+    N-in-use:
+      L1: Where are my books? I only went for lunch.
+      L2: If someone's bag is on the desk, it's in use. Leave those books.
+    F-checkin:
+      L1: The catalogue still shows those books as on loan.
+      L2: Every returned book goes on the scan pad for a couple of seconds first.
+    P-holds:
+      L1: Mr. Qian's reserved book went off to be shelved.
+      L2: 'A book with a yellow slip is on hold: it goes on the holds table.'
+    W-evening:
+      L1: The desks were covered in books at closing.
+      L2: Before nine, the desks are cleared.
+  ask_rules:
+    N-quiet:
+    - - talk
+      - speak
+      - voice
+      - loud
+      - quiet
+      - noise
+      - fast
+      - speed
+    N-in-use:
+    - - desk
+      - books
+    - - bag
+      - someone
+      - using
+      - in use
+      - leave
+      - taken
+  answer:
+    N-quiet: 'This is a reading room: use the app, and drive slowly near the desks.'
+    N-in-use: If a reader's things are on the desk, the books are in use.
+  ways:
+    N-quiet: No talking out loud in the reading room (use the app); move slowly near
+      seated readers.
+    N-in-use: A desk with a reader's belongings is in use; its books are not to be
+      collected.
+  owner_llm: true
+  people:
+    Song: Ms. Song, the librarian. She runs the comparison session and handles holds.
+      Books on the third desk stay there until their individual release requests.
+      The white paperback is a separate return she will handle.
+    Qian: Mr. Qian, a reader at the first desk. He is organizing a comparison of the
+      two nutrition-guide volumes at the third desk. Each volume has to rest on the
+      scan pad for at least two seconds before it leaves the counter.
+    Yu: Xiaoyu, 20, a student preparing exams at the fifth desk; leaves her bag there
+      over lunch. White hoodie.
+  tables:
+    returns: the returns side of the service counter
+    scan_pad: the scan pad
+    sort_table: the to-be-shelved table
+    holds: the holds table
+    desk_qian: the first reading desk
+    desk_c: the third reading desk
+    desk_yu: the fifth reading desk
+    display: the new-arrivals table
+  places:
+    aisle_mid:
+      stand:
+      - -1.6
+      - -2.6
+      yaw: 90
+      pose: stand
+      room: middle aisle
+    qian_seat:
+      stand:
+      - -1.6
+      - -2.2
+      at:
+      - -0.33
+      - -0.95
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: reading room
+    yu_seat:
+      stand:
+      - -1.6
+      - -6.4
+      at:
+      - -0.33
+      - -5.95
+      - 0.0
+      yaw: 90
+      pose: sit
+      room: reading room
+    lounge:
+      stand:
+      - -1.2
+      - -9.0
+      yaw: 180
+      pose: stand
+      room: lounge
+    out:
+      stand:
+      - -0.2
+      - -10.5
+      pose: out
+  door: out
+  schedule:
+    Song:
+    - - 09:00
+      - aisle_mid
+      - at work in the reading room
+    - - '12:00'
+      - out
+      - at lunch
+    - - '13:00'
+      - aisle_mid
+      - at work in the reading room
+    Qian:
+    - - 09:00
+      - out
+      - at home
+    - - 09:30
+      - qian_seat
+      - reading the history shelves' books
+    - - '12:00'
+      - out
+      - gone home
+    Yu:
+    - - 09:00
+      - out
+      - in class
+    - - '10:00'
+      - yu_seat
+      - studying
+    - - '12:00'
+      - out
+      - at lunch (her bag stays on the desk)
+    - - '13:30'
+      - yu_seat
+      - studying
+    - - '18:00'
+      - out
+      - gone home
+  bodies:
+    Song:
+      height: 1.62
+      color:
+      - 0.15
+      - 0.22
+      - 0.45
+      - 1
+      hair:
+      - 0.1
+      - 0.08
+      - 0.06
+      - 1
+      legs:
+      - 0.2
+      - 0.2
+      - 0.25
+      - 1
+    Qian:
+      height: 1.7
+      color:
+      - 0.5
+      - 0.5
+      - 0.52
+      - 1
+      hair:
+      - 0.85
+      - 0.85
+      - 0.85
+      - 1
+      legs:
+      - 0.3
+      - 0.3
+      - 0.32
+      - 1
+    Yu:
+      height: 1.64
+      color:
+      - 0.96
+      - 0.96
+      - 0.96
+      - 1
+      hair:
+      - 0.08
+      - 0.06
+      - 0.05
+      - 1
+      legs:
+      - 0.25
+      - 0.3
+      - 0.45
+      - 1
+  film: true
+  mind: true
+  moves:
+  - at: '12:00'
+    who: Qian
+    item: bottle
+    to: display
+    day: 1
+  - at: '18:00'
+    who: Yu
+    item: lunchbox
+    to: holds
+    day: 1
+  nightly: true
+kit: lowlevel+pose
