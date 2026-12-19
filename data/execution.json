@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-19",
   "currency": "CNY",
   "usdToCny": 7,
   "daysPerModelMode": 60,
@@ -94,6 +94,11 @@
       "label": "hy4--claude-code",
       "motors": 172.95254,
       "nav": 113.50258
+    },
+    "gemini-4-neon": {
+      "label": "gemini-4-neon",
+      "nav": 39.86,
+      "motors": 48.67
     }
   },
   "executionMinutes": {
@@ -236,6 +241,10 @@
     "hy4--claude-code": {
       "nav": 3165957,
       "motors": 3997170
+    },
+    "gemini-4-neon": {
+      "nav": 1841774,
+      "motors": 2341033
     }
   },
   "modelExecutionMinutes": {
@@ -417,6 +426,16 @@
       "nav": {
         "wall": 62.8233333,
         "robot": 11.3605694
+      }
+    },
+    "gemini-4-neon": {
+      "nav": {
+        "wall": 132.8230556,
+        "robot": 2.8789444
+      },
+      "motors": {
+        "wall": 133.1613889,
+        "robot": 1.8569722
       }
     }
   }
