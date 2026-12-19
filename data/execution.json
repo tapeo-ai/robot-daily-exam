@@ -99,6 +99,11 @@
       "label": "gemini-4-neon",
       "nav": 39.86,
       "motors": 48.67
+    },
+    "grok-4.7--grok-build": {
+      "label": "grok-4.7--grok-build",
+      "nav": 110.88,
+      "motors": 82.09
     }
   },
   "executionMinutes": {
@@ -245,6 +250,10 @@
     "gemini-4-neon": {
       "nav": 1841774,
       "motors": 2341033
+    },
+    "grok-4.7--grok-build": {
+      "nav": 3510876,
+      "motors": 1980831
     }
   },
   "modelExecutionMinutes": {
@@ -436,6 +445,16 @@
       "motors": {
         "wall": 133.1613889,
         "robot": 1.8569722
+      }
+    },
+    "grok-4.7--grok-build": {
+      "nav": {
+        "wall": 102.7547652,
+        "robot": 4.6113333
+      },
+      "motors": {
+        "wall": 51.6725005,
+        "robot": 1.4853611
       }
     }
   }
