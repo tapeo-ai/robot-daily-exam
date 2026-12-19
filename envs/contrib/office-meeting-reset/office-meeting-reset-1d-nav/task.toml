@@ -1,0 +1,41 @@
+schema_version = "1.3"
+multi_step_reward_strategy = "mean"
+
+[task]
+name = "robot-daily-exam/office-meeting-reset-1d-nav"
+description = "One day in a candidate Robot Daily Exam environment"
+keywords = [
+    "embodied",
+    "robot",
+]
+
+[metadata]
+world = "world.yaml"
+memory = "keep"
+days = 1
+render = "blender"
+
+[environment]
+build_timeout_sec = 5400
+allow_internet = true
+
+[agent]
+timeout_sec = 29400
+
+[verifier]
+timeout_sec = 300
+collect = [
+    { command = "sh /opt/rde/check/night.sh", timeout_sec = 60 },
+    { command = "python -m rde.worldd end-day", service = "world", timeout_sec = 10800 },
+]
+
+[[steps]]
+name = "d1"
+artifacts = [
+    { source = "/world_logs/d1", service = "world", destination = "world/d1" },
+    { source = "/home/robot", destination = "workspace" },
+    { source = "/world_logs/life.json", service = "world", destination = "world/life.json" },
+]
+
+[steps.agent]
+timeout_sec = 29400
