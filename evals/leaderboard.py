@@ -38,10 +38,14 @@ def read_run(run: Path) -> dict | None:
         return None
     if not m:
         return None
+    n_days = int(m[3])
+    day_numbers = {f"d{day}": day for day in range(1, n_days + 1)}
     days = {}
     for f in run.glob("*/steps/d*/verifier/reward.json"):
+        k = day_numbers.get(f.parts[-3])
+        if k is None:
+            continue
         try:
-            k = int(f.parts[-3][1:])
             days[k] = json.loads(f.read_text())
         except (OSError, ValueError):
             continue
@@ -57,10 +61,7 @@ def read_run(run: Path) -> dict | None:
         except (OSError, ValueError):
             continue
         for s in steps:
-            try:
-                k = int(str(s.get("step_name"))[1:])
-            except ValueError:
-                continue
+            k = day_numbers.get(str(s.get("step_name")))
             if k not in days:
                 continue
             ex, ag = s.get("agent_execution") or {}, s.get("agent_result") or {}
@@ -75,7 +76,7 @@ def read_run(run: Path) -> dict | None:
         job_id = json.loads((run / "result.json").read_text()).get("id")       # Harbor Hub lists the run under this id
     except (OSError, ValueError):
         job_id = None
-    return {"run": run.name, "job_id": job_id, "package": m[0], "venue": m[2], "n_days": int(m[3]),
+    return {"run": run.name, "job_id": job_id, "package": m[0], "venue": m[2], "n_days": n_days,
             "mode": m[5], "harness": agent.get("name") or "?", "model": (agent.get("model_name") or "-").split("/")[-1],
             "days": days}
 
