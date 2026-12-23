@@ -104,6 +104,11 @@
       "label": "grok-4.7--grok-build",
       "nav": 110.88,
       "motors": 82.09
+    },
+    "claude-fable-5-2": {
+      "label": "claude-fable-5-2",
+      "motors": 95.92888,
+      "nav": 95.65315
     }
   },
   "executionMinutes": {
@@ -254,6 +259,10 @@
     "grok-4.7--grok-build": {
       "nav": 3510876,
       "motors": 1980831
+    },
+    "claude-fable-5-2": {
+      "nav": 8414913,
+      "motors": 8449783
     }
   },
   "modelExecutionMinutes": {
@@ -455,6 +464,16 @@
       "motors": {
         "wall": 51.6725005,
         "robot": 1.4853611
+      }
+    },
+    "claude-fable-5-2": {
+      "motors": {
+        "wall": 90.64393,
+        "robot": 26.6294861
+      },
+      "nav": {
+        "wall": 81.5005997,
+        "robot": 28.6130139
       }
     }
   }
