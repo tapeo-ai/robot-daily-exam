@@ -1,0 +1,299 @@
+{
+ "venue": "home",
+ "scene": "/drawn/scenes/home_0066/scene.usdc",
+ "materials": "/drawn/scenes/home_0066/materials_1024.json",
+ "light_scale": 0.0025,
+ "texture_limit": 1024,
+ "hide": [
+  "hdr_sphere",
+  "person"
+ ],
+ "robot": "/drawn/robots/r1pro",
+ "engine": "CYCLES",
+ "remove": [
+  "flower_0001",
+  "chair_0004",
+  "wine_set_0024",
+  "wine_set_0025",
+  "knife_0003",
+  "plate_0010",
+  "plate_0011"
+ ],
+ "samples": 8,
+ "items": {
+  "tablets": {
+   "shape": "cylinder",
+   "size": [
+    0.027,
+    0.0488
+   ],
+   "mass": 0.1,
+   "rgba": [
+    0.3,
+    0.55,
+    0.85,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Beta_Glucan",
+    "obj": "/drawn/objects/Beta_Glucan/model.obj",
+    "tex": "/drawn/objects/Beta_Glucan/texture.png",
+    "scale": 1.0,
+    "pos": [
+     3.500000000000031e-06,
+     1.3500000000001358e-05,
+     -0.048779
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Beta_Glucan/model_collision_0.obj",
+     "/drawn/objects/Beta_Glucan/model_collision_1.obj"
+    ],
+    "half": [
+     0.027,
+     0.0269,
+     0.0488
+    ]
+   },
+   "real": "Qing's bottle of iron tablets"
+  },
+  "cleaner": {
+   "shape": "cylinder",
+   "size": [
+    0.0311,
+    0.08
+   ],
+   "mass": 0.4,
+   "rgba": [
+    0.3,
+    0.5,
+    0.85,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_multi_cleaner_bottle",
+    "obj": "/drawn/objects/PH_multi_cleaner_bottle/model.obj",
+    "tex": "/drawn/objects/PH_multi_cleaner_bottle/texture.png",
+    "scale": 0.7,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.08
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_multi_cleaner_bottle/model_collision_0.obj"
+    ],
+    "half": [
+     0.031,
+     0.0314,
+     0.08
+    ]
+   },
+   "real": "a bottle of all-purpose cleaner"
+  },
+  "crackers": {
+   "shape": "box",
+   "size": [
+    0.0455,
+    0.0196,
+    0.068
+   ],
+   "mass": 0.15,
+   "rgba": [
+    0.9,
+    0.85,
+    0.7,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE",
+    "obj": "/drawn/objects/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/model.obj",
+    "tex": "/drawn/objects/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/texture.png",
+    "scale": 0.65,
+    "pos": [
+     2.4374999999997316e-05,
+     -0.00014885000000000004,
+     -0.06799480000000001
+    ],
+    "quat": [
+     6.123233995736766e-17,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/model_collision_0.obj"
+    ],
+    "half": [
+     0.0455,
+     0.0196,
+     0.068
+    ]
+   },
+   "real": "a box of gluten-free crackers"
+  },
+  "cupcakes": {
+   "shape": "box",
+   "size": [
+    0.0746,
+    0.0138,
+    0.0433
+   ],
+   "mass": 0.2,
+   "rgba": [
+    0.6,
+    0.4,
+    0.3,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Little_Debbie_Chocolate_Cupcakes_8_ct",
+    "obj": "/drawn/objects/Little_Debbie_Chocolate_Cupcakes_8_ct/model.obj",
+    "tex": "/drawn/objects/Little_Debbie_Chocolate_Cupcakes_8_ct/texture.png",
+    "scale": 0.5,
+    "pos": [
+     1.4499999999993685e-05,
+     -2.9250000000001497e-05,
+     -0.04332
+    ],
+    "quat": [
+     6.123233995736766e-17,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Little_Debbie_Chocolate_Cupcakes_8_ct/model_collision_0.obj"
+    ],
+    "half": [
+     0.0746,
+     0.0138,
+     0.0433
+    ]
+   },
+   "real": "a box of chocolate cupcakes (wheat flour)"
+  },
+  "tea_box": {
+   "shape": "box",
+   "size": [
+    0.0413,
+    0.0276,
+    0.0407
+   ],
+   "mass": 0.08,
+   "rgba": [
+    0.1,
+    0.2,
+    0.55,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count",
+    "obj": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/model.obj",
+    "tex": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/texture.png",
+    "scale": 0.55,
+    "pos": [
+     -2.447500000000158e-05,
+     -1.4299999999999036e-05,
+     -0.0406989
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/model_collision_0.obj"
+    ],
+    "half": [
+     0.0413,
+     0.0276,
+     0.0407
+    ]
+   },
+   "real": "Qing's green box of jasmine tea"
+  },
+  "book": {
+   "shape": "box",
+   "size": [
+    0.0841,
+    0.0562,
+    0.0202
+   ],
+   "mass": 0.4,
+   "rgba": [
+    0.95,
+    0.95,
+    0.9,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book",
+    "obj": "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book/model.obj",
+    "tex": "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book/texture.png",
+    "scale": 0.8,
+    "pos": [
+     -0.08417200000000001,
+     0.0003968000000000138,
+     0.0028591999999999645
+    ],
+    "quat": [
+     0.5000000000000001,
+     0.5,
+     0.4999999999999999,
+     0.5
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book/model_collision_0.obj"
+    ],
+    "half": [
+     0.0841,
+     0.0562,
+     0.0202
+    ]
+   },
+   "real": "Yuan's book, open on his desk (never to be moved)"
+  }
+ },
+ "people": {
+  "Qing": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_05",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  },
+  "Yuan": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_09",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  },
+  "Lan": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Female_Adult_03",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  }
+ },
+ "hdr": "/drawn/scenes/home_0066/limpopo_golf_course_4k.hdr",
+ "device": "CPU",
+ "threads": 16
+}
