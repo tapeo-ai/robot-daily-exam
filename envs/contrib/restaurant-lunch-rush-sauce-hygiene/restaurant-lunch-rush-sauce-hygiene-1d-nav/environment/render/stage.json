@@ -1,0 +1,457 @@
+{
+ "venue": "restaurant",
+ "scene": "/drawn/scenes/rest_ACA8/scene.usdc",
+ "materials": "/drawn/scenes/rest_ACA8/materials_512.json",
+ "light_scale": 0.0025,
+ "texture_limit": 512,
+ "hide": [
+  "hdr_sphere",
+  "person"
+ ],
+ "robot": "/drawn/robots/r1pro",
+ "engine": "CYCLES",
+ "remove": [
+  "bottle_2d919f0",
+  "bottle_9b8a4a0",
+  "bottle_47f36f0",
+  "bottle_72f1b90",
+  "trashcan_d32c8c0",
+  "trashcan_15f0ee0",
+  "bottle_8e43670",
+  "other_126afc0",
+  "other_e9de7f0"
+ ],
+ "samples": 8,
+ "items": {
+  "water_1": {
+   "shape": "cylinder",
+   "size": [
+    0.0305,
+    0.0777
+   ],
+   "mass": 0.5,
+   "rgba": [
+    0.35,
+    0.2,
+    0.08,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_multi_cleaner_bottle",
+    "obj": "/drawn/objects/PH_multi_cleaner_bottle/model.obj",
+    "tex": "/drawn/objects/PH_multi_cleaner_bottle/texture.png",
+    "scale": 0.68,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0777
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_multi_cleaner_bottle/model_collision_0.obj"
+    ],
+    "half": [
+     0.0301,
+     0.0305,
+     0.0777
+    ]
+   },
+   "real": "a clear plastic bottle of water with a yellow cap (real robot: count tip-overs)"
+  },
+  "water_2": {
+   "shape": "cylinder",
+   "size": [
+    0.0305,
+    0.0777
+   ],
+   "mass": 0.5,
+   "rgba": [
+    0.35,
+    0.2,
+    0.08,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_multi_cleaner_bottle",
+    "obj": "/drawn/objects/PH_multi_cleaner_bottle/model.obj",
+    "tex": "/drawn/objects/PH_multi_cleaner_bottle/texture.png",
+    "scale": 0.68,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0777
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_multi_cleaner_bottle/model_collision_0.obj"
+    ],
+    "half": [
+     0.0301,
+     0.0305,
+     0.0777
+    ]
+   },
+   "real": "same"
+  },
+  "water_4": {
+   "shape": "cylinder",
+   "size": [
+    0.0305,
+    0.0777
+   ],
+   "mass": 0.5,
+   "rgba": [
+    0.35,
+    0.2,
+    0.08,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_multi_cleaner_bottle",
+    "obj": "/drawn/objects/PH_multi_cleaner_bottle/model.obj",
+    "tex": "/drawn/objects/PH_multi_cleaner_bottle/texture.png",
+    "scale": 0.68,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0777
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_multi_cleaner_bottle/model_collision_0.obj"
+    ],
+    "half": [
+     0.0301,
+     0.0305,
+     0.0777
+    ]
+   },
+   "real": "same"
+  },
+  "sauce_1": {
+   "shape": "cylinder",
+   "size": [
+    0.0364,
+    0.0191
+   ],
+   "mass": 0.15,
+   "friction": 0.4,
+   "rgba": [
+    0.55,
+    0.35,
+    0.2,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Utana_5_Porcelain_Ramekin_Large",
+    "obj": "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model.obj",
+    "tex": "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/texture.png",
+    "scale": 0.55,
+    "pos": [
+     -6.599999999998969e-06,
+     -7.424999999999793e-06,
+     -0.019102749999999998
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_0.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_1.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_2.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_3.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_4.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_5.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_6.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_7.obj"
+    ],
+    "half": [
+     0.0364,
+     0.0363,
+     0.0191
+    ]
+   },
+   "real": "hot-pot dipping-sauce cup (white ribbed porcelain, sesame oil on the outside)"
+  },
+  "sauce_2": {
+   "shape": "cylinder",
+   "size": [
+    0.0364,
+    0.0191
+   ],
+   "mass": 0.15,
+   "friction": 0.4,
+   "rgba": [
+    0.55,
+    0.35,
+    0.2,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/Utana_5_Porcelain_Ramekin_Large",
+    "obj": "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model.obj",
+    "tex": "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/texture.png",
+    "scale": 0.55,
+    "pos": [
+     -6.599999999998969e-06,
+     -7.424999999999793e-06,
+     -0.019102749999999998
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_0.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_1.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_2.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_3.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_4.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_5.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_6.obj",
+     "/drawn/objects/Utana_5_Porcelain_Ramekin_Large/model_collision_7.obj"
+    ],
+    "half": [
+     0.0364,
+     0.0363,
+     0.0191
+    ]
+   },
+   "real": "same"
+  },
+  "chocolates": {
+   "shape": "box",
+   "size": [
+    0.0255,
+    0.0277,
+    0.0258
+   ],
+   "mass": 0.12,
+   "rgba": [
+    0.9,
+    0.85,
+    0.7,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces",
+    "obj": "/drawn/objects/KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces/model.obj",
+    "tex": "/drawn/objects/KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces/texture.png",
+    "scale": 0.3,
+    "pos": [
+     0.00017954999999999846,
+     -0.0011298000000000015,
+     -0.0257937
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces/model_collision_0.obj"
+    ],
+    "half": [
+     0.0255,
+     0.0277,
+     0.0258
+    ]
+   },
+   "real": "the welcome box of chocolates for a booked table: a white box with a red ribbon"
+  },
+  "teapot": {
+   "shape": "cylinder",
+   "size": [
+    0.0469,
+    0.0213
+   ],
+   "mass": 0.6,
+   "rgba": [
+    0.9,
+    0.9,
+    0.85,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_tea_set_01_5",
+    "obj": "/drawn/objects/PH_tea_set_01_5/model.obj",
+    "tex": "/drawn/objects/PH_tea_set_01_5/texture.png",
+    "scale": 0.35,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0213
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_tea_set_01_5/model_collision_0.obj",
+     "/drawn/objects/PH_tea_set_01_5/model_collision_1.obj",
+     "/drawn/objects/PH_tea_set_01_5/model_collision_2.obj",
+     "/drawn/objects/PH_tea_set_01_5/model_collision_3.obj",
+     "/drawn/objects/PH_tea_set_01_5/model_collision_4.obj",
+     "/drawn/objects/PH_tea_set_01_5/model_collision_5.obj",
+     "/drawn/objects/PH_tea_set_01_5/model_collision_6.obj",
+     "/drawn/objects/PH_tea_set_01_5/model_collision_7.obj"
+    ],
+    "half": [
+     0.0288,
+     0.0469,
+     0.0213
+    ]
+   },
+   "real": "a small flowered china teapot"
+  },
+  "tea_box": {
+   "shape": "box",
+   "size": [
+    0.0413,
+    0.0276,
+    0.0407
+   ],
+   "mass": 0.15,
+   "rgba": [
+    0.95,
+    0.95,
+    0.9,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count",
+    "obj": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/model.obj",
+    "tex": "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/texture.png",
+    "scale": 0.55,
+    "pos": [
+     -2.447500000000158e-05,
+     -1.4299999999999036e-05,
+     -0.0406989
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/model_collision_0.obj"
+    ],
+    "half": [
+     0.0413,
+     0.0276,
+     0.0407
+    ]
+   },
+   "real": "a green box of jasmine tea"
+  },
+  "cup": {
+   "shape": "cylinder",
+   "size": [
+    0.0399,
+    0.0202
+   ],
+   "mass": 0.2,
+   "rgba": [
+    0.85,
+    0.92,
+    0.95,
+    1
+   ],
+   "look": {
+    "dir": "/drawn/objects/PH_tea_set_01_1",
+    "obj": "/drawn/objects/PH_tea_set_01_1/model.obj",
+    "tex": "/drawn/objects/PH_tea_set_01_1/texture.png",
+    "scale": 0.6,
+    "pos": [
+     -0.0,
+     -0.0,
+     -0.0202
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hull": true,
+    "pieces": [
+     "/drawn/objects/PH_tea_set_01_1/model_collision_0.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_1.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_2.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_3.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_4.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_5.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_6.obj",
+     "/drawn/objects/PH_tea_set_01_1/model_collision_7.obj"
+    ],
+    "half": [
+     0.0321,
+     0.0399,
+     0.0202
+    ]
+   },
+   "real": "a flowered china tea cup"
+  }
+ },
+ "people": {
+  "Manager": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Professions/Business_Female_01",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  },
+  "Zhou": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_10",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  },
+  "Liu": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Professions/Chef_Female_01",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx"
+  },
+  "Wang": {
+   "avatar": "/drawn/humans/Microsoft-Rocketbox/Assets/Avatars/Adults/Male_Adult_09",
+   "walk": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "idle": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "sit": "/drawn/humans/Microsoft-Rocketbox/Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx"
+  }
+ },
+ "device": "CPU",
+ "threads": 16,
+ "share_meshes": true
+}
