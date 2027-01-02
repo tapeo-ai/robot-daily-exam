@@ -236,6 +236,7 @@ cat runs/<job name>/*/steps/d*/verifier/reward.json
 |---|---|
 | `done_rule` / `requests` | How many of the day's requests were done, judged on the final state of the world |
 | `reward` | The completion rate |
+| `error` | `1` if the verifier could not fetch the day's result. The table shows `ERR`. The CSV and `score.json` keep the flag alongside the fallback `reward` of 0, which is not a measured completion rate. |
 | `npc_completion` | The share that the people of the scene consider done |
 | `npc_satisfaction` | The people's satisfaction, 0 to 1 |
 | `drops` / `breaks` | How many times something was dropped or broken |

@@ -6,7 +6,7 @@
 runs_dir: one or more folders that hold run folders (default: runs/ of this workspace). Put everybody's runs/ side by
 side and name them all. A run is read from what Harbor and the verifier wrote: config.json (harness, model), the task
 package's name (version, venue, days, mode) and steps/d<k>/verifier/reward.json (the day's score). Days that have no
-score yet show as "..".
+score yet show as "..". A failed fetch of the day's verifier result shows as "ERR".
 A day on which some colour camera images were drawn by MuJoCo instead of the drawn venue (the render sidecar was
 down: `camera_fallbacks` in reward.json, or `render_fallback` events in the day's world log) is
 flagged "fb<N>" in its cell: its score was not obtained under the exam's normal conditions.
@@ -45,6 +45,10 @@ def read_run(run: Path) -> dict | None:
             days[k] = json.loads(f.read_text())
         except (OSError, ValueError):
             continue
+        # The verifier writes {"reward": 0, "error": 1} if it cannot fetch the day's result.
+        # Only export that numeric flag, never free-form diagnostics.
+        if days[k].pop("error", None) == 1:
+            days[k]["error"] = 1
         if "camera_fallbacks" not in days[k]:              # (not in the result: count the world log's events)
             ev = f.parents[1] / "artifacts" / "world" / f"d{k}" / "env" / "events.jsonl"
             try:
@@ -93,7 +97,7 @@ def main():
                              VENUES.index(r["venue"]) if r["venue"] in VENUES else 9, r["run"]))
     if a.pack:
         keep = ("reward", "done_rule", "requests", "npc_completion", "npc_satisfaction", "drops", "breaks",
-                "camera_fallbacks", "minutes", "cost_usd")
+                "camera_fallbacks", "minutes", "cost_usd", "error")
         out = {"format": "rde-score/1", "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "runs": [{**{x: r[x] for x in ("run", "job_id", "package", "venue", "mode", "n_days", "harness", "model")},
                          "days": [{"day": k, **{x: d[x] for x in keep if d.get(x) is not None}}
@@ -111,11 +115,15 @@ def main():
         for k in range(1, n + 1):
             d = r["days"].get(k)
             fb = (d or {}).get("camera_fallbacks") or 0
-            cells.append("" if k > r["n_days"] else ".." if d is None else
-                         f'{d.get("done_rule", "?")}/{d.get("requests", "?")} ({d.get("npc_satisfaction", 0):.2f})' +
-                         (f" fb{int(fb)}" if fb else ""))
+            if k > r["n_days"] or d is None:
+                cells.append("" if k > r["n_days"] else "..")
+                continue
+            score = "ERR" if d.get("error") else (
+                f'{d.get("done_rule", "?")}/{d.get("requests", "?")} ({d.get("npc_satisfaction", 0):.2f})')
+            cells.append(score + (f" fb{int(fb)}" if fb else ""))
         rows.append([r["mode"], r["model"], r["harness"], r["venue"], r["run"]] + cells)
     print("Each cell: requests done / requests (the people's satisfaction, 0 to 1). `..`: the day has no score yet. "
+          "`ERR`: the verifier could not fetch the day's result. "
           "`fb<N>`: N colour images of that day were drawn by MuJoCo (the render container was down), so the day "
           "was not run under normal conditions.\n")
     print("| " + " | ".join(head) + " |")
@@ -126,12 +134,12 @@ def main():
         with open(a.csv, "w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["mode", "model", "harness", "venue", "run", "day", "done_rule", "requests", "reward",
-                        "npc_completion", "npc_satisfaction", "drops", "breaks", "camera_fallbacks"])
+                        "npc_completion", "npc_satisfaction", "drops", "breaks", "camera_fallbacks", "error"])
             for r in runs:
                 for k, d in sorted(r["days"].items()):
                     w.writerow([r["mode"], r["model"], r["harness"], r["venue"], r["run"], k] +
                                [d.get(x, "") for x in ("done_rule", "requests", "reward", "npc_completion",
-                                                       "npc_satisfaction", "drops", "breaks", "camera_fallbacks")])
+                                                       "npc_satisfaction", "drops", "breaks", "camera_fallbacks", "error")])
 
 
 if __name__ == "__main__":
